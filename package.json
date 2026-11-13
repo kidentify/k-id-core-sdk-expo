@@ -1,0 +1,70 @@
+{
+  "name": "@k-id/core-expo",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Age assurance and parental consent for Expo apps, by k-ID.",
+  "keywords": [
+    "k-id",
+    "age-verification",
+    "age-assurance",
+    "parental-consent",
+    "expo",
+    "react-native"
+  ],
+  "homepage": "https://github.com/kidentify/k-id-core-sdk-expo",
+  "bugs": {
+    "email": "support@k-id.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kidentify/k-id-core-sdk-expo.git"
+  },
+  "license": "Apache-2.0",
+  "author": "k-ID <support@k-id.com>",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "react-native": "./dist/index.js",
+      "browser": "./dist/web/index.js",
+      "default": "./dist/index.js"
+    },
+    "./localizations": {
+      "types": "./dist/types/localizations.d.ts",
+      "default": "./dist/localizations.js"
+    },
+    "./app.plugin.js": "./app.plugin.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "android/build.gradle",
+    "android/src",
+    "app.plugin.js",
+    "dist",
+    "!dist/internal.*",
+    "!dist/web/internal.*",
+    "!dist/types/internal.*",
+    "expo-module.config.json",
+    "ios",
+    "PERMISSIONS.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@noble/curves": "2.3.0",
+    "@noble/hashes": "2.3.0"
+  },
+  "peerDependencies": {
+    "expo": "*",
+    "expo-application": "*",
+    "expo-crypto": "*",
+    "expo-secure-store": "*",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-native": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

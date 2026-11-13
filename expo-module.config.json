@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": {
+    "modules": ["KidAttestationModule", "KidAgeRangeModule"]
+  },
+  "android": {
+    "modules": ["com.kid.core.expo.KidAttestationModule", "com.kid.core.expo.KidAgeSignalsModule"]
+  }
+}
