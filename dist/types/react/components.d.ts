@@ -16,6 +16,9 @@ export declare function KidCollectAge({ methods, onSubmit, }?: {
     methods?: KidAgeMethod[];
     onSubmit?: (signal: AgeSignal) => void;
 }): import("react/jsx-runtime").JSX.Element | null;
+export declare function AnnouncedAlert({ message }: {
+    message: string;
+}): import("react/jsx-runtime").JSX.Element;
 type EmailStrings = KidStrings['askAnAdult'] | KidStrings['verifyAge'];
 type Submit = () => Promise<{
     ok: boolean;

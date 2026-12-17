@@ -40,7 +40,9 @@
     "asking": "Volwassene wordt gevraagd",
     "waiting": "Wachten op goedkeuring van een volwassene",
     "verifying": "Controleer uw e-mail om uw leeftijd te verifiëren",
-    "error": "Er is iets misgegaan. Probeer het opnieuw."
+    "error": "Er is iets misgegaan. Probeer het opnieuw.",
+    "ageCheckFailed": "We konden uw leeftijd niet verifiëren.",
+    "grownupDeclined": "Een volwassene heeft dit verzoek niet goedgekeurd."
   },
   "subdivisions": {
     "AU-ACT": "Australisch Hoofdstedelijk Territorium",

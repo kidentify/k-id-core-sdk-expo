@@ -649,7 +649,9 @@ var en_default = {
     asking: "Asking your grownup",
     waiting: "Waiting for your grownup to approve",
     verifying: "Check your email to verify your age",
-    error: "Something went wrong. Please try again."
+    error: "Something went wrong. Please try again.",
+    ageCheckFailed: "We could not verify your age.",
+    grownupDeclined: "Your grownup did not approve this request."
   },
   subdivisions: {
     "AU-ACT": "Australian Capital Territory",
@@ -2161,23 +2163,35 @@ function createAskWatcher(options) {
     if (attached) return attached();
     try {
       const read = await client.sessionGet(sessionId);
-      if (read.session) options.sessions?.publish(read.session);
-      return true;
+      if (!read.session) return "gone";
+      options.sessions?.publish(read.session);
+      return read.session;
     } catch (e) {
       console.error("[k-ID] could not load the session", e);
-      return false;
+      return null;
     }
   }
   async function finishGranted(sessionId, challengeId, p) {
     p.granted = true;
-    const read = await reread(sessionId);
+    const session = await reread(sessionId);
     if (!isCurrent(sessionId, challengeId)) return;
-    if (!read) {
+    if (!session) {
       p.backoff = Math.min(p.backoff * 2, MAX_POLL_BACKOFF_MS3);
       schedule(sessionId, p.backoff);
       return;
     }
     p.granted = false;
+    if (session === "gone") {
+      asks.delete(sessionId);
+      emit();
+      return;
+    }
+    const enabled = new Set(session.permissions.filter((x) => x.enabled).map((x) => x.name));
+    const stillOff = asks.get(sessionId)?.permissions.filter((name) => !enabled.has(name)) ?? [];
+    if (stillOff.length > 0) {
+      update(sessionId, { status: "fail", permissions: stillOff });
+      return;
+    }
     asks.delete(sessionId);
     emit();
   }
@@ -2196,7 +2210,7 @@ function createAskWatcher(options) {
       return false;
     }
     if (status.status === "FAIL" || status.expiresAt && now() > Date.parse(status.expiresAt)) {
-      update(sessionId, { status: "error" });
+      update(sessionId, { status: "fail" });
       return false;
     }
     return true;
@@ -2318,8 +2332,20 @@ function createSettingsController(options) {
   function commit(patch) {
     const prev = state.session;
     state = { ...state, ...patch };
+    dropSatisfiedFailure();
     emit();
     if (state.session && state.session !== prev) options.sessions?.publish(state.session);
+  }
+  function dropSatisfiedFailure() {
+    if (!state.session) return;
+    const on = new Set(state.session.permissions.filter((p) => p.enabled).map((p) => p.name));
+    const satisfied = (names) => names.length > 0 && names.every((name) => on.has(name));
+    if (local?.status === "error" && satisfied(local.permissions)) {
+      local = null;
+      state = { ...state, challenge: challengeState() };
+    }
+    const ask = asks.get(initial.sessionId);
+    if (ask?.status === "fail" && satisfied(ask.permissions)) asks.clear(initial.sessionId);
   }
   function adoptSession(session) {
     if (session === state.session || session.sessionId !== initial.sessionId) return;
@@ -2340,18 +2366,18 @@ function createSettingsController(options) {
   async function loadSession() {
     try {
       const read = await client.sessionGet(initial.sessionId, etag ?? void 0);
-      if (read.notModified) return true;
+      if (read.notModified) return state.session;
       if (!read.session) {
         commit({ error: read.notFound ?? toKidError(void 0) });
-        return true;
+        return "gone";
       }
       etag = read.etag;
       commit({ session: read.session, isLoaded: true, error: null });
-      return true;
+      return read.session;
     } catch (e) {
       console.error("[k-ID] could not load the session", e);
       commit({ error: toKidError(e) });
-      return false;
+      return null;
     }
   }
   return {
@@ -2650,6 +2676,70 @@ function createClient2({ publishableKey, baseUrl, fetchImpl, deviceKeys, locale 
   });
 }
 
+// src/react/settingsState.ts
+function verifyAgeStep(res, sentEmail) {
+  if (res.ok) return { step: "verify" };
+  const code = res.error?.code ?? "unavailable";
+  if (!sentEmail && code === "invalid_request") return { step: "email" };
+  return { step: "verify", failed: code };
+}
+function permissionRow(permission) {
+  if (permission.managedBy === "GUARDIAN") return "guardian";
+  return permission.verifiedAgeThreshold !== void 0 && !permission.enabled ? "verifyAge" : "player";
+}
+function ageCheckFailed(challenge, name, failedCode) {
+  return !failedCode && challenge.status === "fail" && challenge.challengeKind === "ageAssurance" && challenge.permissions.includes(name);
+}
+function verifyAgeAlert(challenge, name, failedCode, verifyAge, settings) {
+  if (failedCode) return failedCode === "invalid_request" ? verifyAge.invalidEmail : verifyAge.error;
+  return ageCheckFailed(challenge, name, failedCode) ? settings.ageCheckFailed : null;
+}
+var isOn = (permissions, name) => permissions.some((p) => p.name === name && p.enabled);
+function unstage(staged, permissions) {
+  const off = staged.filter((name) => !isOn(permissions, name));
+  return off.length === staged.length ? staged : off;
+}
+function settled2(status) {
+  return status === "error" || status === "fail";
+}
+function restage(failed, challengeKind, asked, staged) {
+  return failed && challengeKind === "parentalConsent" && staged.length === 0 ? asked : staged;
+}
+function afterAsk(res, asked) {
+  if (res.ok) return { staged: [], askFailed: false };
+  return { staged: asked, askFailed: true, failedCode: res.error?.code };
+}
+function keepsAskFailed(status) {
+  return status === "error";
+}
+function inFlight(challenge) {
+  return challenge.status === "sending" || challenge.status === "pending";
+}
+function isAdded(challenge, staged, name) {
+  return inFlight(challenge) ? challenge.permissions.includes(name) : staged.includes(name);
+}
+function waiting(challenge) {
+  return challenge.status === "pending" && challenge.challengeKind !== "ageAssurance";
+}
+function askDisabled(challenge, needsEmail, approverEmail) {
+  return inFlight(challenge) || needsEmail && !approverEmail;
+}
+function grownupFailure(challenge, askFailed, permissions) {
+  const failed = settled2(challenge.status);
+  const shown = askFailed || failed && challenge.challengeKind === "parentalConsent" || challenge.status === "fail" && challenge.challengeKind === null;
+  if (!shown || challenge.permissions.every((name) => isOn(permissions, name))) return null;
+  return challenge.status === "fail" ? "declined" : "failed";
+}
+function grownupMessage(failure, hasApproverEmail, failedCode, settings, askAnAdult) {
+  if (failure === "declined") return settings.grownupDeclined;
+  if (failure === null) return null;
+  if (hasApproverEmail) return settings.error;
+  return failedCode === "invalid_request" ? askAnAdult.invalidEmail : askAnAdult.error;
+}
+function announces(announced, message) {
+  return announced !== message;
+}
+
 export {
   KidError,
   localKidError,
@@ -2668,6 +2758,22 @@ export {
   isRetryableDeclareError,
   declareRetryDelayMs,
   isLiveKey,
-  createClient2 as createClient
+  createClient2 as createClient,
+  verifyAgeStep,
+  permissionRow,
+  ageCheckFailed,
+  verifyAgeAlert,
+  unstage,
+  settled2 as settled,
+  restage,
+  afterAsk,
+  keepsAskFailed,
+  inFlight,
+  isAdded,
+  waiting,
+  askDisabled,
+  grownupFailure,
+  grownupMessage,
+  announces
 };
-//# sourceMappingURL=chunk-4O4EZ65V.js.map
+//# sourceMappingURL=chunk-EN4LXOWY.js.map

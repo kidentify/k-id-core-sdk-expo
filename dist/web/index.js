@@ -3,6 +3,9 @@ import {
   JURISDICTIONS,
   KidError,
   MAX_DECLARE_ATTEMPTS,
+  afterAsk,
+  announces,
+  askDisabled,
   createAgeGateController,
   createAskWatcher,
   createClient,
@@ -10,14 +13,26 @@ import {
   createSettingsController,
   declareRetryDelayMs,
   format,
+  grownupFailure,
+  grownupMessage,
+  inFlight,
+  isAdded,
   isLiveKey,
   isRetryableDeclareError,
+  keepsAskFailed,
   localKidError,
   localizeJurisdictions,
   mergeStrings,
+  permissionRow,
+  restage,
   resumableChallengeId,
-  textDirection
-} from "./chunk-4O4EZ65V.js";
+  settled,
+  textDirection,
+  unstage,
+  verifyAgeAlert,
+  verifyAgeStep,
+  waiting
+} from "./chunk-EN4LXOWY.js";
 
 // src/react/provider.tsx
 import { useEffect as useEffect3, useMemo as useMemo5, useRef as useRef3, useState } from "react";
@@ -441,7 +456,16 @@ function KidCoreProvider({
 
 // src/react/components.tsx
 import { useEffect as useEffect4, useMemo as useMemo6, useRef as useRef4, useState as useState2, useSyncExternalStore as useSyncExternalStore4 } from "react";
-import { PanResponder, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
+import {
+  AccessibilityInfo,
+  PanResponder,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View
+} from "react-native";
 import { Fragment, jsx as jsx4, jsxs } from "react/jsx-runtime";
 var DEFAULT_AGE_METHOD_PREFERENCE = ["age-slider", "date-of-birth"];
 function isAgeMethod(method) {
@@ -697,6 +721,16 @@ function KidCollectAge({
     /* @__PURE__ */ jsx4(KidButton, { label: t.submit, disabled: age === void 0, onPress: submit })
   ] });
 }
+function AnnouncedAlert({ message }) {
+  const el = useEl();
+  const announced = useRef4(null);
+  useEffect4(() => {
+    if (!announces(announced.current, message)) return;
+    announced.current = message;
+    AccessibilityInfo.announceForAccessibility(message);
+  }, [message]);
+  return /* @__PURE__ */ jsx4(Text, { accessibilityRole: "alert", style: el("danger"), children: message });
+}
 function ChallengeEmailForm({
   strings: t,
   name,
@@ -744,7 +778,7 @@ function ChallengeEmailForm({
       }
     ),
     /* @__PURE__ */ jsx4(KidButton, { label: busy ? t.submitting : t.submit, disabled: busy || !email, onPress: () => void submit() }),
-    error ? /* @__PURE__ */ jsx4(Text, { accessibilityRole: "alert", style: el("danger"), children: error }) : null
+    error ? /* @__PURE__ */ jsx4(AnnouncedAlert, { message: error }) : null
   ] });
 }
 function GateEmailForm({
@@ -883,12 +917,6 @@ import { Fragment as Fragment3, jsx as jsx6, jsxs as jsxs3 } from "react/jsx-run
 function usePermissionName(name) {
   return useKidStrings().permissions[name]?.name ?? name;
 }
-function verifyAgeStep(res, sentEmail) {
-  if (res.ok) return { step: "verify" };
-  const code = res.error?.code ?? "unavailable";
-  if (!sentEmail && code === "invalid_request") return { step: "email" };
-  return { step: "verify", failed: code };
-}
 function PlayerRow({ permission }) {
   const t = useKidStrings().settings;
   const el = useEl();
@@ -925,7 +953,7 @@ function PlayerRow({ permission }) {
           }
         )
       ] }),
-      failed ? /* @__PURE__ */ jsx6(Text2, { accessibilityRole: "alert", style: el("danger"), children: t.error }) : null
+      failed ? /* @__PURE__ */ jsx6(AnnouncedAlert, { message: t.error }) : null
     ] })
   ] });
 }
@@ -939,6 +967,7 @@ function VerifyAgeRow({ permission, disabled }) {
   const email = useRef5("");
   const name = format(t.enabledLabel, { permission: usePermissionName(permission.name) });
   const mine = challenge.challengeKind === "ageAssurance" && challenge.permissions.includes(permission.name);
+  const alert = verifyAgeAlert(challenge, permission.name, failedCode, strings.verifyAge, t);
   async function request(playerEmail) {
     setStep("sending");
     setFailedCode(void 0);
@@ -981,7 +1010,7 @@ function VerifyAgeRow({ permission, disabled }) {
           onPress: () => void request()
         }
       ),
-      failedCode ? /* @__PURE__ */ jsx6(Text2, { accessibilityRole: "alert", style: el("danger"), children: failedCode === "invalid_request" ? strings.verifyAge.invalidEmail : strings.verifyAge.error }) : null
+      alert ? /* @__PURE__ */ jsx6(AnnouncedAlert, { message: alert }) : null
     ] })
   ] });
 }
@@ -1014,25 +1043,27 @@ function KidPermissionSettings() {
   const el = useEl();
   const v = useKidVariables();
   const { permissions, isLoaded, error, hasApproverEmail, upgrade, challenge } = useKidPermissionSettings();
-  const [staged, setStaged] = useState3([]);
+  const [stagedNames, setStaged] = useState3([]);
   const [approverEmail, setApproverEmail] = useState3("");
   const [failedCode, setFailedCode] = useState3();
   const [asking, setAsking] = useState3(false);
   const [askFailed, setAskFailed] = useState3(false);
+  const failed = settled(challenge.status);
   useEffect5(() => {
-    if (challenge.status === "error" && challenge.challengeKind === "parentalConsent")
-      setStaged((s) => s.length > 0 ? s : challenge.permissions);
-  }, [challenge.status, challenge.challengeKind, challenge.permissions]);
+    setStaged((s) => restage(failed, challenge.challengeKind, challenge.permissions, s));
+  }, [failed, challenge.challengeKind, challenge.permissions]);
   useEffect5(() => {
-    if (challenge.status !== "error") setAskFailed(false);
-  }, [challenge.status]);
-  if (error && !isLoaded)
-    return /* @__PURE__ */ jsx6(Text2, { accessibilityRole: "alert", style: el("danger"), children: t.error });
+    if (!keepsAskFailed(challenge.status)) setAskFailed(false);
+  }, [challenge.status, askFailed]);
+  useEffect5(() => {
+    setStaged((s) => unstage(s, permissions));
+  }, [permissions, stagedNames]);
+  if (error && !isLoaded) return /* @__PURE__ */ jsx6(AnnouncedAlert, { message: t.error });
   if (!isLoaded) return null;
-  const inFlight = challenge.status === "sending" || challenge.status === "pending";
-  const isAdded = (name) => inFlight ? challenge.permissions.includes(name) : staged.includes(name);
+  const staged = unstage(stagedNames, permissions);
+  const inFlight2 = inFlight(challenge);
   const toggle = (name) => setStaged((s) => s.includes(name) ? s.filter((n) => n !== name) : [...s, name]);
-  const needsEmail = !hasApproverEmail && !inFlight;
+  const needsEmail = !hasApproverEmail && !inFlight2;
   async function ask() {
     if (staged.length === 0) return;
     const names = staged;
@@ -1040,29 +1071,36 @@ function KidPermissionSettings() {
     setAsking(true);
     const res = await upgrade(names, hasApproverEmail ? void 0 : approverEmail);
     setAsking(false);
-    setFailedCode(res.ok ? void 0 : res.error?.code);
+    const next = afterAsk(res, names);
+    setFailedCode(next.failedCode);
     if (!res.ok) {
-      setStaged(names);
-      setAskFailed(true);
+      setStaged(next.staged);
+      setAskFailed(next.askFailed);
     }
   }
-  const waiting = challenge.status === "pending" && challenge.challengeKind !== "ageAssurance";
-  const grownupFailed = askFailed || challenge.status === "error" && challenge.challengeKind === "parentalConsent";
-  const ctaLabel = asking ? t.asking : waiting ? t.waiting : t.askGrownup;
+  const waiting2 = waiting(challenge);
+  const message = grownupMessage(
+    grownupFailure(challenge, askFailed, permissions),
+    hasApproverEmail,
+    failedCode,
+    t,
+    strings.askAnAdult
+  );
+  const ctaLabel = asking ? t.asking : waiting2 ? t.waiting : t.askGrownup;
   return /* @__PURE__ */ jsxs3(Fragment3, { children: [
     permissions.filter((p) => p.managedBy !== "PROHIBITED").map(
-      (p) => p.managedBy === "GUARDIAN" ? /* @__PURE__ */ jsx6(
+      (p) => permissionRow(p) === "guardian" ? /* @__PURE__ */ jsx6(
         GuardianRow,
         {
           permission: p,
-          added: isAdded(p.name),
-          disabled: inFlight,
+          added: isAdded(challenge, staged, p.name),
+          disabled: inFlight2,
           onToggle: () => toggle(p.name)
         },
         p.name
-      ) : p.verifiedAgeThreshold !== void 0 && !p.enabled ? /* @__PURE__ */ jsx6(VerifyAgeRow, { permission: p, disabled: inFlight || staged.length > 0 }, p.name) : /* @__PURE__ */ jsx6(PlayerRow, { permission: p }, p.name)
+      ) : permissionRow(p) === "verifyAge" ? /* @__PURE__ */ jsx6(VerifyAgeRow, { permission: p, disabled: inFlight2 || staged.length > 0 }, p.name) : /* @__PURE__ */ jsx6(PlayerRow, { permission: p }, p.name)
     ),
-    staged.length > 0 || asking || waiting ? /* @__PURE__ */ jsxs3(View2, { style: el("askForm"), children: [
+    staged.length > 0 || asking || waiting2 ? /* @__PURE__ */ jsxs3(View2, { style: el("askForm"), children: [
       needsEmail ? /* @__PURE__ */ jsxs3(Fragment3, { children: [
         /* @__PURE__ */ jsx6(Text2, { style: el("label"), children: strings.askAnAdult.title }),
         /* @__PURE__ */ jsx6(Text2, { style: el("muted"), children: strings.askAnAdult.description }),
@@ -1087,12 +1125,12 @@ function KidPermissionSettings() {
         KidButton,
         {
           label: ctaLabel,
-          disabled: inFlight || needsEmail && !approverEmail,
+          disabled: askDisabled(challenge, needsEmail, approverEmail),
           onPress: () => void ask()
         }
       )
     ] }) : null,
-    grownupFailed ? /* @__PURE__ */ jsx6(Text2, { accessibilityRole: "alert", style: el("danger"), children: hasApproverEmail ? t.error : failedCode === "invalid_request" ? strings.askAnAdult.invalidEmail : strings.askAnAdult.error }) : null
+    message ? /* @__PURE__ */ jsx6(AnnouncedAlert, { message }) : null
   ] });
 }
 function KidSettings() {
@@ -1105,7 +1143,7 @@ function KidSettings() {
 }
 
 // src/version.ts
-var SDK_VERSION = "1.0.0";
+var SDK_VERSION = "1.0.1";
 export {
   DEFAULT_STRINGS,
   JURISDICTIONS,

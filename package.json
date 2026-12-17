@@ -1,6 +1,6 @@
 {
   "name": "@k-id/core-expo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "description": "Age assurance and parental consent for Expo apps, by k-ID.",
   "keywords": [
@@ -53,8 +53,8 @@
     "LICENSE"
   ],
   "dependencies": {
-    "@noble/curves": "2.3.0",
-    "@noble/hashes": "2.3.0"
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.4.0"
   },
   "peerDependencies": {
     "expo": "*",

@@ -40,7 +40,9 @@
     "asking": "Yetişkine soruluyor",
     "waiting": "Yetişkinin onayı bekleniyor",
     "verifying": "Yaşınızı doğrulamak için e-postanızı kontrol edin",
-    "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin."
+    "error": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+    "ageCheckFailed": "Yaşınızı doğrulayamadık.",
+    "grownupDeclined": "Yetişkin bu isteği onaylamadı."
   },
   "subdivisions": {
     "AU-ACT": "Avustralya Başkent Bölgesi",

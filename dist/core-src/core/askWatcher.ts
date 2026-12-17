@@ -1,5 +1,5 @@
 import type { PermissionName } from '../catalog/permissions'
-import type { ChallengeStatus, Client } from '../client'
+import type { ChallengeStatus, Client, Session } from '../client'
 import { createChallengeWatch, type ChallengeWatch } from './challengeStream'
 import type { SessionStore } from './sessionStore'
 import type { ChallengeKind } from './types'
@@ -7,9 +7,10 @@ import type { ChallengeKind } from './types'
 const MIN_POLL_INTERVAL_MS = 30000
 const MAX_POLL_BACKOFF_MS = 300000
 
-/** A grownup ask that was emailed and is waiting on an answer; `error` once it failed or expired. */
+/** A grownup ask that was emailed and is waiting on an answer; `fail` once it failed, expired, or passed with asked
+ * permissions still off. */
 export type PendingAsk = {
-  status: 'pending' | 'error'
+  status: 'pending' | 'fail'
   challengeId: string
   permissions: PermissionName[]
   challengeKind: ChallengeKind | null
@@ -22,6 +23,9 @@ export function settingsChallengeKindOf(type: string | undefined): ChallengeKind
   if (type === 'CHALLENGE_SESSION_UPGRADE' || type.includes('PARENTAL_CONSENT')) return 'parentalConsent'
   return null
 }
+
+/** A re-read of the session: the session read, `'gone'` once k-ID no longer has it, or null when the read failed. */
+export type SessionReread = Session | 'gone' | null
 
 export type AskWatcherOptions = {
   client: Client
@@ -48,8 +52,8 @@ export interface AskWatcher {
   ): void
   clear(sessionId: string): void
   /** While attached, a granted ask is re-read through `reread`, so a mounted settings screen keeps its own read.
-   * `reread` resolves false when the read failed, to be retried. */
-  attach(sessionId: string, reread: () => Promise<boolean>): () => void
+   * A failed re-read is retried; a gone session clears the ask. */
+  attach(sessionId: string, reread: () => Promise<SessionReread>): () => void
   start(): void
   stop(): void
 }
@@ -66,7 +70,7 @@ export function createAskWatcher(options: AskWatcherOptions): AskWatcher {
   let started = false
   const asks = new Map<string, PendingAsk>()
   const polling = new Map<string, Polling>()
-  const rereads = new Map<string, () => Promise<boolean>>()
+  const rereads = new Map<string, () => Promise<SessionReread>>()
   const streamed = new Map<string, string>()
   const fallbackDelays = new Map<string, number>()
 
@@ -122,30 +126,43 @@ export function createAskWatcher(options: AskWatcherOptions): AskWatcher {
   // A poll or stream result for an ask the session has since replaced is dropped, so it never lands on the new one.
   const isCurrent = (sessionId: string, challengeId: string) => asks.get(sessionId)?.challengeId === challengeId
 
-  async function reread(sessionId: string): Promise<boolean> {
+  async function reread(sessionId: string): Promise<SessionReread> {
     const attached = rereads.get(sessionId)
     if (attached) return attached()
     try {
       const read = await client.sessionGet(sessionId)
-      if (read.session) options.sessions?.publish(read.session)
-      return true
+      if (!read.session) return 'gone'
+      options.sessions?.publish(read.session)
+      return read.session
     } catch (e) {
       console.error('[k-ID] could not load the session', e)
-      return false
+      return null
     }
   }
 
   // The grant only counts once the granted session reached the store, so a failed read is retried, not dropped.
+  // A PASS can still leave asked permissions off (the grownup switched them off); those settle as fail.
   async function finishGranted(sessionId: string, challengeId: string, p: Polling) {
     p.granted = true
-    const read = await reread(sessionId)
+    const session = await reread(sessionId)
     if (!isCurrent(sessionId, challengeId)) return
-    if (!read) {
+    if (!session) {
       p.backoff = Math.min(p.backoff * 2, MAX_POLL_BACKOFF_MS)
       schedule(sessionId, p.backoff)
       return
     }
     p.granted = false
+    if (session === 'gone') {
+      asks.delete(sessionId)
+      emit()
+      return
+    }
+    const enabled = new Set(session.permissions.filter((x) => x.enabled).map((x) => x.name))
+    const stillOff = asks.get(sessionId)?.permissions.filter((name) => !enabled.has(name)) ?? []
+    if (stillOff.length > 0) {
+      update(sessionId, { status: 'fail', permissions: stillOff })
+      return
+    }
     asks.delete(sessionId)
     emit()
   }
@@ -165,7 +182,7 @@ export function createAskWatcher(options: AskWatcherOptions): AskWatcher {
       return false
     }
     if (status.status === 'FAIL' || (status.expiresAt && now() > Date.parse(status.expiresAt))) {
-      update(sessionId, { status: 'error' })
+      update(sessionId, { status: 'fail' })
       return false
     }
     return true

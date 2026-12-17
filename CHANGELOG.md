@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1
+
+- **Breaking:** `SettingsChallengeStatus` has a new `fail` value for a sent request that failed, expired, wasn't approved, or passed with an asked permission still off. `error` now only means the request couldn't be sent.
+- `<KidSettings>` shows why a request failed, such as "We could not verify your age.", in every locale and to screen readers.
+- Updated Google Play Age Signals from 0.0.4 to 0.0.6. A device Play reports as unsupported gets the age gate, as with any other Age Signals error.
+
 ## 1.0.0
 
 First public release.

@@ -4,8 +4,9 @@ import { type AskWatcher } from './askWatcher';
 import type { SessionStore } from './sessionStore';
 import type { ChallengeKind } from './types';
 /** The grownup-ask sub-flow: mint one settings challenge for a batch of permissions, email the grownup, poll
- * to completion. `sending` = minting/emailing; `pending` = polling; `error` = the ask failed (re-askable). */
-export type SettingsChallengeStatus = 'idle' | 'sending' | 'pending' | 'error';
+ * to completion. `sending` = minting/emailing; `pending` = polling; `error` = the player's own request failed and nothing
+ * was sent; `fail` = the challenge failed, expired, or passed with asked permissions still off. Both are re-askable. */
+export type SettingsChallengeStatus = 'idle' | 'sending' | 'pending' | 'error' | 'fail';
 export type SettingsChallengeState = {
     status: SettingsChallengeStatus;
     /** The permissions in the current ask, so a UI can mark those rows as waiting. */

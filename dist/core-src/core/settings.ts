@@ -1,12 +1,13 @@
 import type { PermissionName } from '../catalog/permissions'
 import { KidError, toKidError, type Client, type Permission, type Session } from '../client'
-import { type AskWatcher, createAskWatcher, settingsChallengeKindOf } from './askWatcher'
+import { type AskWatcher, createAskWatcher, type SessionReread, settingsChallengeKindOf } from './askWatcher'
 import type { SessionStore } from './sessionStore'
 import type { ChallengeKind } from './types'
 
 /** The grownup-ask sub-flow: mint one settings challenge for a batch of permissions, email the grownup, poll
- * to completion. `sending` = minting/emailing; `pending` = polling; `error` = the ask failed (re-askable). */
-export type SettingsChallengeStatus = 'idle' | 'sending' | 'pending' | 'error'
+ * to completion. `sending` = minting/emailing; `pending` = polling; `error` = the player's own request failed and nothing
+ * was sent; `fail` = the challenge failed, expired, or passed with asked permissions still off. Both are re-askable. */
+export type SettingsChallengeStatus = 'idle' | 'sending' | 'pending' | 'error' | 'fail'
 
 export type SettingsChallengeState = {
   status: SettingsChallengeStatus
@@ -120,8 +121,22 @@ export function createSettingsController(options: SettingsOptions): SettingsCont
   function commit(patch: Partial<SettingsState>) {
     const prev = state.session
     state = { ...state, ...patch }
+    dropSatisfiedFailure()
     emit()
     if (state.session && state.session !== prev) options.sessions?.publish(state.session)
+  }
+  // Once every permission a failure asked for is on, it is dropped, so switching one off later does not bring the old
+  // failure back. Runs before the emit so listeners never see the dropped failure.
+  function dropSatisfiedFailure() {
+    if (!state.session) return
+    const on = new Set(state.session.permissions.filter((p) => p.enabled).map((p) => p.name))
+    const satisfied = (names: PermissionName[]) => names.length > 0 && names.every((name) => on.has(name))
+    if (local?.status === 'error' && satisfied(local.permissions)) {
+      local = null
+      state = { ...state, challenge: challengeState() }
+    }
+    const ask = asks.get(initial.sessionId)
+    if (ask?.status === 'fail' && satisfied(ask.permissions)) asks.clear(initial.sessionId)
   }
   function adoptSession(session: Session) {
     if (session === state.session || session.sessionId !== initial.sessionId) return
@@ -141,23 +156,23 @@ export function createSettingsController(options: SettingsOptions): SettingsCont
     syncChallenge()
   }
 
-  async function loadSession(): Promise<boolean> {
+  async function loadSession(): Promise<SessionReread> {
     try {
       const read = await client.sessionGet(initial.sessionId, etag ?? undefined)
-      if (read.notModified) return true
+      if (read.notModified) return state.session
       // sessionGet returns a null session for a not_found sessionId (deliberate for the age gate, where a
       // stale id is a normal resume). Here sessionId is a required input, so a missing session is a failure.
       if (!read.session) {
         commit({ error: read.notFound ?? toKidError(undefined) })
-        return true
+        return 'gone'
       }
       etag = read.etag
       commit({ session: read.session, isLoaded: true, error: null })
-      return true
+      return read.session
     } catch (e) {
       console.error('[k-ID] could not load the session', e)
       commit({ error: toKidError(e) })
-      return false
+      return null
     }
   }
 

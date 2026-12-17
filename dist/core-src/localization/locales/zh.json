@@ -40,7 +40,9 @@
     "asking": "正在询问大人",
     "waiting": "正在等待大人批准",
     "verifying": "请查看你的电子邮件以验证你的年龄",
-    "error": "发生错误。请重试。"
+    "error": "发生错误。请重试。",
+    "ageCheckFailed": "无法验证你的年龄。",
+    "grownupDeclined": "大人没有批准这项请求。"
   },
   "subdivisions": {
     "AU-ACT": "澳大利亚首都领地",

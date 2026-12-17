@@ -40,7 +40,9 @@
     "asking": "Demande à un adulte en cours",
     "waiting": "En attente de l'accord d'un adulte",
     "verifying": "Consultez votre courriel pour vérifier votre âge",
-    "error": "Une erreur s'est produite. Veuillez réessayer."
+    "error": "Une erreur s'est produite. Veuillez réessayer.",
+    "ageCheckFailed": "Nous n'avons pas pu vérifier votre âge.",
+    "grownupDeclined": "Un adulte n'a pas approuvé cette demande."
   },
   "subdivisions": {
     "AU-ACT": "Territoire de la capitale australienne",

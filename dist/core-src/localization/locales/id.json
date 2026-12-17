@@ -40,7 +40,9 @@
     "asking": "Menanyakan orang dewasa",
     "waiting": "Menunggu persetujuan orang dewasa",
     "verifying": "Periksa email Anda untuk memverifikasi usia Anda",
-    "error": "Terjadi kesalahan. Silakan coba lagi."
+    "error": "Terjadi kesalahan. Silakan coba lagi.",
+    "ageCheckFailed": "Kami tidak dapat memverifikasi usia Anda.",
+    "grownupDeclined": "Orang dewasa tidak menyetujui permintaan ini."
   },
   "subdivisions": {
     "AU-ACT": "Wilayah Ibu Kota Australia",

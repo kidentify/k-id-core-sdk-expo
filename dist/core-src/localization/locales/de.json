@@ -40,7 +40,9 @@
     "asking": "Erwachsene Person wird gefragt",
     "waiting": "Warten auf die Zustimmung der erwachsenen Person",
     "verifying": "Prüfen Sie Ihre E-Mails, um Ihr Alter zu verifizieren",
-    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    "error": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "ageCheckFailed": "Wir konnten Ihr Alter nicht verifizieren.",
+    "grownupDeclined": "Die erwachsene Person hat diese Anfrage nicht genehmigt."
   },
   "subdivisions": {
     "AU-ACT": "Australisches Hauptstadtterritorium",

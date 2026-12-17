@@ -14,7 +14,13 @@ export {
   type SettingsOptions,
   type SettingsState,
 } from './settings'
-export { createAskWatcher, type AskWatcher, type AskWatcherOptions, type PendingAsk } from './askWatcher'
+export {
+  createAskWatcher,
+  type AskWatcher,
+  type AskWatcherOptions,
+  type PendingAsk,
+  type SessionReread,
+} from './askWatcher'
 export { createSessionStore, type SessionStore } from './sessionStore'
 export {
   createVerifyAgeController,

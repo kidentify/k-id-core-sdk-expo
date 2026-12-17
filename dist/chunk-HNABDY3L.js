@@ -41,7 +41,9 @@ var en_default = {
     asking: "Asking your grownup",
     waiting: "Waiting for your grownup to approve",
     verifying: "Check your email to verify your age",
-    error: "Something went wrong. Please try again."
+    error: "Something went wrong. Please try again.",
+    ageCheckFailed: "We could not verify your age.",
+    grownupDeclined: "Your grownup did not approve this request."
   },
   subdivisions: {
     "AU-ACT": "Australian Capital Territory",
@@ -334,4 +336,4 @@ var en = { ...en_default, permissions: en_default2 };
 export {
   en
 };
-//# sourceMappingURL=chunk-5TAKDYKV.js.map
+//# sourceMappingURL=chunk-HNABDY3L.js.map

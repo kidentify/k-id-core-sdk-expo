@@ -1,6 +1,6 @@
 import {
   en
-} from "./chunk-5TAKDYKV.js";
+} from "./chunk-HNABDY3L.js";
 
 // ../core-sdk-js/src/localization/locales/ar.json
 var ar_default = {
@@ -45,7 +45,9 @@ var ar_default = {
     asking: "\u062C\u0627\u0631\u064D \u0633\u0624\u0627\u0644 \u0634\u062E\u0635 \u0628\u0627\u0644\u063A",
     waiting: "\u0641\u064A \u0627\u0646\u062A\u0638\u0627\u0631 \u0645\u0648\u0627\u0641\u0642\u0629 \u0627\u0644\u0634\u062E\u0635 \u0627\u0644\u0628\u0627\u0644\u063A",
     verifying: "\u0631\u0627\u062C\u0639 \u0628\u0631\u064A\u062F\u0643 \u0627\u0644\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0644\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u0639\u0645\u0631\u0643",
-    error: "\u062D\u062F\u062B \u062E\u0637\u0623 \u0645\u0627. \u0627\u0644\u0631\u062C\u0627\u0621 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649."
+    error: "\u062D\u062F\u062B \u062E\u0637\u0623 \u0645\u0627. \u0627\u0644\u0631\u062C\u0627\u0621 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
+    ageCheckFailed: "\u0644\u0645 \u0646\u062A\u0645\u0643\u0646 \u0645\u0646 \u0627\u0644\u062A\u062D\u0642\u0642 \u0645\u0646 \u0639\u0645\u0631\u0643.",
+    grownupDeclined: "\u0644\u0645 \u064A\u0648\u0627\u0641\u0642 \u0627\u0644\u0634\u062E\u0635 \u0627\u0644\u0628\u0627\u0644\u063A \u0639\u0644\u0649 \u0647\u0630\u0627 \u0627\u0644\u0637\u0644\u0628."
   },
   subdivisions: {
     "AU-ACT": "\u0625\u0642\u0644\u064A\u0645 \u0627\u0644\u0639\u0627\u0635\u0645\u0629 \u0627\u0644\u0623\u0633\u062A\u0631\u0627\u0644\u064A\u0629",
@@ -176,7 +178,9 @@ var de_default = {
     asking: "Erwachsene Person wird gefragt",
     waiting: "Warten auf die Zustimmung der erwachsenen Person",
     verifying: "Pr\xFCfen Sie Ihre E-Mails, um Ihr Alter zu verifizieren",
-    error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    error: "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    ageCheckFailed: "Wir konnten Ihr Alter nicht verifizieren.",
+    grownupDeclined: "Die erwachsene Person hat diese Anfrage nicht genehmigt."
   },
   subdivisions: {
     "AU-ACT": "Australisches Hauptstadtterritorium",
@@ -307,7 +311,9 @@ var en_GB_default = {
     asking: "Asking your grownup",
     waiting: "Waiting for your grownup to approve",
     verifying: "Check your email to verify your age",
-    error: "Something went wrong. Please try again."
+    error: "Something went wrong. Please try again.",
+    ageCheckFailed: "We could not verify your age.",
+    grownupDeclined: "Your grownup did not approve this request."
   },
   subdivisions: {
     "AU-ACT": "Australian Capital Territory",
@@ -438,7 +444,9 @@ var es_MX_default = {
     asking: "Preguntando a un adulto",
     waiting: "Esperando la aprobaci\xF3n de un adulto",
     verifying: "Revisa tu correo electr\xF3nico para verificar tu edad",
-    error: "Algo sali\xF3 mal. Por favor, int\xE9ntalo de nuevo."
+    error: "Algo sali\xF3 mal. Por favor, int\xE9ntalo de nuevo.",
+    ageCheckFailed: "No pudimos verificar tu edad.",
+    grownupDeclined: "Un adulto no aprob\xF3 esta solicitud."
   },
   subdivisions: {
     "AU-ACT": "Territorio de la Capital Australiana",
@@ -569,7 +577,9 @@ var es_default = {
     asking: "Preguntando a un adulto",
     waiting: "Esperando la aprobaci\xF3n de un adulto",
     verifying: "Revisa tu correo electr\xF3nico para verificar tu edad",
-    error: "Algo sali\xF3 mal. Int\xE9ntelo nuevamente."
+    error: "Algo sali\xF3 mal. Int\xE9ntelo nuevamente.",
+    ageCheckFailed: "No pudimos verificar tu edad.",
+    grownupDeclined: "Un adulto no aprob\xF3 esta solicitud."
   },
   subdivisions: {
     "AU-ACT": "Territorio de la Capital Australiana",
@@ -700,7 +710,9 @@ var fr_CA_default = {
     asking: "Demande \xE0 un adulte en cours",
     waiting: "En attente de l'accord d'un adulte",
     verifying: "Consultez votre courriel pour v\xE9rifier votre \xE2ge",
-    error: "Une erreur s'est produite. Veuillez r\xE9essayer."
+    error: "Une erreur s'est produite. Veuillez r\xE9essayer.",
+    ageCheckFailed: "Nous n'avons pas pu v\xE9rifier votre \xE2ge.",
+    grownupDeclined: "Un adulte n'a pas approuv\xE9 cette demande."
   },
   subdivisions: {
     "AU-ACT": "Territoire de la capitale australienne",
@@ -831,7 +843,9 @@ var fr_default = {
     asking: "Demande \xE0 un adulte en cours",
     waiting: "En attente de l'accord d'un adulte",
     verifying: "Consultez vos e-mails pour v\xE9rifier votre \xE2ge",
-    error: "Une erreur s'est produite. Veuillez r\xE9essayer."
+    error: "Une erreur s'est produite. Veuillez r\xE9essayer.",
+    ageCheckFailed: "Nous n'avons pas pu v\xE9rifier votre \xE2ge.",
+    grownupDeclined: "Un adulte n'a pas approuv\xE9 cette demande."
   },
   subdivisions: {
     "AU-ACT": "Territoire de la capitale australienne",
@@ -962,7 +976,9 @@ var hi_default = {
     asking: "\u0915\u093F\u0938\u0940 \u092C\u0921\u093C\u0947 \u0938\u0947 \u092A\u0942\u091B\u093E \u091C\u093E \u0930\u0939\u093E \u0939\u0948",
     waiting: "\u092C\u0921\u093C\u0947 \u0915\u0940 \u092E\u0902\u091C\u093C\u0942\u0930\u0940 \u0915\u093E \u0907\u0902\u0924\u091C\u093C\u093E\u0930 \u0939\u0948",
     verifying: "\u0905\u092A\u0928\u0940 \u0909\u092E\u094D\u0930 \u0915\u0940 \u092A\u0941\u0937\u094D\u091F\u093F \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0905\u092A\u0928\u093E \u0908\u092E\u0947\u0932 \u0926\u0947\u0916\u0947\u0902",
-    error: "\u0915\u0941\u091B \u0917\u0932\u0924 \u0939\u0941\u0906\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964"
+    error: "\u0915\u0941\u091B \u0917\u0932\u0924 \u0939\u0941\u0906\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964",
+    ageCheckFailed: "\u0939\u092E \u0906\u092A\u0915\u0940 \u0909\u092E\u094D\u0930 \u0915\u0940 \u092A\u0941\u0937\u094D\u091F\u093F \u0928\u0939\u0940\u0902 \u0915\u0930 \u0938\u0915\u0947\u0964",
+    grownupDeclined: "\u092C\u0921\u093C\u0947 \u0928\u0947 \u0907\u0938 \u0905\u0928\u0941\u0930\u094B\u0927 \u0915\u094B \u092E\u0902\u091C\u093C\u0942\u0930\u0940 \u0928\u0939\u0940\u0902 \u0926\u0940\u0964"
   },
   subdivisions: {
     "AU-ACT": "\u0911\u0938\u094D\u091F\u094D\u0930\u0947\u0932\u093F\u092F\u093E\u0908 \u0930\u093E\u091C\u0927\u093E\u0928\u0940 \u0915\u094D\u0937\u0947\u0924\u094D\u0930",
@@ -1093,7 +1109,9 @@ var id_default = {
     asking: "Menanyakan orang dewasa",
     waiting: "Menunggu persetujuan orang dewasa",
     verifying: "Periksa email Anda untuk memverifikasi usia Anda",
-    error: "Terjadi kesalahan. Silakan coba lagi."
+    error: "Terjadi kesalahan. Silakan coba lagi.",
+    ageCheckFailed: "Kami tidak dapat memverifikasi usia Anda.",
+    grownupDeclined: "Orang dewasa tidak menyetujui permintaan ini."
   },
   subdivisions: {
     "AU-ACT": "Wilayah Ibu Kota Australia",
@@ -1224,7 +1242,9 @@ var it_default = {
     asking: "Richiesta a un adulto in corso",
     waiting: "In attesa dell'approvazione di un adulto",
     verifying: "Controlla la tua email per verificare la tua et\xE0",
-    error: "Si \xE8 verificato un errore. Riprova."
+    error: "Si \xE8 verificato un errore. Riprova.",
+    ageCheckFailed: "Non \xE8 stato possibile verificare la tua et\xE0.",
+    grownupDeclined: "Un adulto non ha approvato questa richiesta."
   },
   subdivisions: {
     "AU-ACT": "Territorio della Capitale Australiana",
@@ -1355,7 +1375,9 @@ var ja_default = {
     asking: "\u5927\u4EBA\u306E\u4EBA\u306B\u78BA\u8A8D\u4E2D",
     waiting: "\u5927\u4EBA\u306E\u4EBA\u306E\u627F\u8A8D\u3092\u5F85\u3063\u3066\u3044\u307E\u3059",
     verifying: "\u5E74\u9F62\u3092\u78BA\u8A8D\u3059\u308B\u306B\u306F\u3001\u30E1\u30FC\u30EB\u3092\u3054\u78BA\u8A8D\u304F\u3060\u3055\u3044",
-    error: "\u4F55\u304B\u554F\u984C\u304C\u767A\u751F\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002"
+    error: "\u4F55\u304B\u554F\u984C\u304C\u767A\u751F\u3057\u307E\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
+    ageCheckFailed: "\u5E74\u9F62\u3092\u78BA\u8A8D\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002",
+    grownupDeclined: "\u5927\u4EBA\u306E\u4EBA\u304C\u3053\u306E\u30EA\u30AF\u30A8\u30B9\u30C8\u3092\u627F\u8A8D\u3057\u307E\u305B\u3093\u3067\u3057\u305F\u3002"
   },
   subdivisions: {
     "AU-ACT": "\u30AA\u30FC\u30B9\u30C8\u30E9\u30EA\u30A2\u9996\u90FD\u7279\u5225\u5730\u57DF",
@@ -1486,7 +1508,9 @@ var ko_default = {
     asking: "\uC5B4\uB978\uC5D0\uAC8C \uBB3C\uC5B4\uBCF4\uB294 \uC911",
     waiting: "\uC5B4\uB978\uC758 \uC2B9\uC778\uC744 \uAE30\uB2E4\uB9AC\uB294 \uC911",
     verifying: "\uB098\uC774\uB97C \uC778\uC99D\uD558\uB824\uBA74 \uC774\uBA54\uC77C\uC744 \uD655\uC778\uD574 \uC8FC\uC138\uC694",
-    error: "\uBB38\uC81C\uAC00 \uBC1C\uC0DD\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574\uC8FC\uC138\uC694."
+    error: "\uBB38\uC81C\uAC00 \uBC1C\uC0DD\uD588\uC2B5\uB2C8\uB2E4. \uB2E4\uC2DC \uC2DC\uB3C4\uD574\uC8FC\uC138\uC694.",
+    ageCheckFailed: "\uC5F0\uB839\uC744 \uC778\uC99D\uD558\uC9C0 \uBABB\uD588\uC5B4\uC694.",
+    grownupDeclined: "\uC5B4\uB978\uC774 \uC774 \uC694\uCCAD\uC744 \uC2B9\uC778\uD558\uC9C0 \uC54A\uC558\uC5B4\uC694."
   },
   subdivisions: {
     "AU-ACT": "\uC624\uC2A4\uD2B8\uB808\uC77C\uB9AC\uC544 \uC218\uB3C4 \uC900\uC8FC",
@@ -1617,7 +1641,9 @@ var ms_default = {
     asking: "Sedang bertanya kepada orang dewasa",
     waiting: "Menunggu kelulusan orang dewasa",
     verifying: "Semak e-mel anda untuk mengesahkan umur anda",
-    error: "Sesuatu telah berlaku. Sila cuba lagi."
+    error: "Sesuatu telah berlaku. Sila cuba lagi.",
+    ageCheckFailed: "Kami tidak dapat mengesahkan umur anda.",
+    grownupDeclined: "Orang dewasa tidak meluluskan permintaan ini."
   },
   subdivisions: {
     "AU-ACT": "Wilayah Ibu Kota Australia",
@@ -1748,7 +1774,9 @@ var nl_default = {
     asking: "Volwassene wordt gevraagd",
     waiting: "Wachten op goedkeuring van een volwassene",
     verifying: "Controleer uw e-mail om uw leeftijd te verifi\xEBren",
-    error: "Er is iets misgegaan. Probeer het opnieuw."
+    error: "Er is iets misgegaan. Probeer het opnieuw.",
+    ageCheckFailed: "We konden uw leeftijd niet verifi\xEBren.",
+    grownupDeclined: "Een volwassene heeft dit verzoek niet goedgekeurd."
   },
   subdivisions: {
     "AU-ACT": "Australisch Hoofdstedelijk Territorium",
@@ -1879,7 +1907,9 @@ var pt_BR_default = {
     asking: "Pedindo a um adulto",
     waiting: "Aguardando a aprova\xE7\xE3o de um adulto",
     verifying: "Confira seu e-mail para verificar sua idade",
-    error: "Algo deu errado. Tente novamente."
+    error: "Algo deu errado. Tente novamente.",
+    ageCheckFailed: "N\xE3o foi poss\xEDvel verificar sua idade.",
+    grownupDeclined: "Um adulto n\xE3o aprovou esta solicita\xE7\xE3o."
   },
   subdivisions: {
     "AU-ACT": "Territ\xF3rio da Capital Australiana",
@@ -2010,7 +2040,9 @@ var pt_default = {
     asking: "A pedir a um adulto",
     waiting: "A aguardar a aprova\xE7\xE3o de um adulto",
     verifying: "Consulte o seu email para verificar a sua idade",
-    error: "Algo deu errado. Tente novamente."
+    error: "Algo deu errado. Tente novamente.",
+    ageCheckFailed: "N\xE3o foi poss\xEDvel verificar a sua idade.",
+    grownupDeclined: "Um adulto n\xE3o aprovou este pedido."
   },
   subdivisions: {
     "AU-ACT": "Territ\xF3rio da Capital Australiana",
@@ -2141,7 +2173,9 @@ var ru_default = {
     asking: "\u0421\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u0435\u043C \u0432\u0437\u0440\u043E\u0441\u043B\u043E\u0433\u043E",
     waiting: "\u041E\u0436\u0438\u0434\u0430\u0435\u043C \u043E\u0434\u043E\u0431\u0440\u0435\u043D\u0438\u044F \u0432\u0437\u0440\u043E\u0441\u043B\u043E\u0433\u043E",
     verifying: "\u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u044D\u043B\u0435\u043A\u0442\u0440\u043E\u043D\u043D\u0443\u044E \u043F\u043E\u0447\u0442\u0443, \u0447\u0442\u043E\u0431\u044B \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0432\u043E\u0437\u0440\u0430\u0441\u0442",
-    error: "\u0427\u0442\u043E-\u0442\u043E \u043F\u043E\u0448\u043B\u043E \u043D\u0435 \u0442\u0430\u043A. \u041F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430, \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443."
+    error: "\u0427\u0442\u043E-\u0442\u043E \u043F\u043E\u0448\u043B\u043E \u043D\u0435 \u0442\u0430\u043A. \u041F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430, \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443.",
+    ageCheckFailed: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u044C \u0432\u0430\u0448 \u0432\u043E\u0437\u0440\u0430\u0441\u0442.",
+    grownupDeclined: "\u0412\u0437\u0440\u043E\u0441\u043B\u044B\u0439 \u043D\u0435 \u043E\u0434\u043E\u0431\u0440\u0438\u043B \u044D\u0442\u043E\u0442 \u0437\u0430\u043F\u0440\u043E\u0441."
   },
   subdivisions: {
     "AU-ACT": "\u0410\u0432\u0441\u0442\u0440\u0430\u043B\u0438\u0439\u0441\u043A\u0430\u044F \u0441\u0442\u043E\u043B\u0438\u0447\u043D\u0430\u044F \u0442\u0435\u0440\u0440\u0438\u0442\u043E\u0440\u0438\u044F",
@@ -2272,7 +2306,9 @@ var th_default = {
     asking: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E16\u0E32\u0E21\u0E1C\u0E39\u0E49\u0E43\u0E2B\u0E0D\u0E48",
     waiting: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E23\u0E2D\u0E43\u0E2B\u0E49\u0E1C\u0E39\u0E49\u0E43\u0E2B\u0E0D\u0E48\u0E2D\u0E19\u0E38\u0E21\u0E31\u0E15\u0E34",
     verifying: "\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E2D\u0E1A\u0E2D\u0E35\u0E40\u0E21\u0E25\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E40\u0E1E\u0E37\u0E48\u0E2D\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19\u0E2D\u0E32\u0E22\u0E38\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
-    error: "\u0E40\u0E01\u0E34\u0E14\u0E02\u0E49\u0E2D\u0E1C\u0E34\u0E14\u0E1E\u0E25\u0E32\u0E14\u0E1A\u0E32\u0E07\u0E2D\u0E22\u0E48\u0E32\u0E07 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"
+    error: "\u0E40\u0E01\u0E34\u0E14\u0E02\u0E49\u0E2D\u0E1C\u0E34\u0E14\u0E1E\u0E25\u0E32\u0E14\u0E1A\u0E32\u0E07\u0E2D\u0E22\u0E48\u0E32\u0E07 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
+    ageCheckFailed: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19\u0E2D\u0E32\u0E22\u0E38\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13\u0E44\u0E14\u0E49",
+    grownupDeclined: "\u0E1C\u0E39\u0E49\u0E43\u0E2B\u0E0D\u0E48\u0E44\u0E21\u0E48\u0E2D\u0E19\u0E38\u0E21\u0E31\u0E15\u0E34\u0E04\u0E33\u0E02\u0E2D\u0E19\u0E35\u0E49"
   },
   subdivisions: {
     "AU-ACT": "\u0E40\u0E02\u0E15\u0E19\u0E04\u0E23\u0E2B\u0E25\u0E27\u0E07\u0E2D\u0E2D\u0E2A\u0E40\u0E15\u0E23\u0E40\u0E25\u0E35\u0E22",
@@ -2403,7 +2439,9 @@ var tr_default = {
     asking: "Yeti\u015Fkine soruluyor",
     waiting: "Yeti\u015Fkinin onay\u0131 bekleniyor",
     verifying: "Ya\u015F\u0131n\u0131z\u0131 do\u011Frulamak i\xE7in e-postan\u0131z\u0131 kontrol edin",
-    error: "Bir \u015Feyler ters gitti. L\xFCtfen tekrar deneyin."
+    error: "Bir \u015Feyler ters gitti. L\xFCtfen tekrar deneyin.",
+    ageCheckFailed: "Ya\u015F\u0131n\u0131z\u0131 do\u011Frulayamad\u0131k.",
+    grownupDeclined: "Yeti\u015Fkin bu iste\u011Fi onaylamad\u0131."
   },
   subdivisions: {
     "AU-ACT": "Avustralya Ba\u015Fkent B\xF6lgesi",
@@ -2534,7 +2572,9 @@ var zh_Hant_default = {
     asking: "\u6B63\u5728\u8A62\u554F\u5927\u4EBA",
     waiting: "\u6B63\u5728\u7B49\u5F85\u5927\u4EBA\u6838\u51C6",
     verifying: "\u8ACB\u67E5\u770B\u4F60\u7684\u96FB\u5B50\u90F5\u4EF6\u4EE5\u9A57\u8B49\u4F60\u7684\u5E74\u9F61",
-    error: "\u767C\u751F\u932F\u8AA4\u3002\u8ACB\u518D\u8A66\u4E00\u6B21\u3002"
+    error: "\u767C\u751F\u932F\u8AA4\u3002\u8ACB\u518D\u8A66\u4E00\u6B21\u3002",
+    ageCheckFailed: "\u7121\u6CD5\u9A57\u8B49\u4F60\u7684\u5E74\u9F61\u3002",
+    grownupDeclined: "\u5927\u4EBA\u6C92\u6709\u6838\u51C6\u9019\u9805\u8ACB\u6C42\u3002"
   },
   subdivisions: {
     "AU-ACT": "\u6FB3\u5927\u5229\u4E9E\u9996\u90FD\u7279\u5340",
@@ -2665,7 +2705,9 @@ var zh_default = {
     asking: "\u6B63\u5728\u8BE2\u95EE\u5927\u4EBA",
     waiting: "\u6B63\u5728\u7B49\u5F85\u5927\u4EBA\u6279\u51C6",
     verifying: "\u8BF7\u67E5\u770B\u4F60\u7684\u7535\u5B50\u90AE\u4EF6\u4EE5\u9A8C\u8BC1\u4F60\u7684\u5E74\u9F84",
-    error: "\u53D1\u751F\u9519\u8BEF\u3002\u8BF7\u91CD\u8BD5\u3002"
+    error: "\u53D1\u751F\u9519\u8BEF\u3002\u8BF7\u91CD\u8BD5\u3002",
+    ageCheckFailed: "\u65E0\u6CD5\u9A8C\u8BC1\u4F60\u7684\u5E74\u9F84\u3002",
+    grownupDeclined: "\u5927\u4EBA\u6CA1\u6709\u6279\u51C6\u8FD9\u9879\u8BF7\u6C42\u3002"
   },
   subdivisions: {
     "AU-ACT": "\u6FB3\u5927\u5229\u4E9A\u9996\u90FD\u9886\u5730",

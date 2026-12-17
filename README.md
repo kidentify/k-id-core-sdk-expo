@@ -5,6 +5,9 @@ verification, and a settings menu where players manage their permissions, as dro
 hooks for your own UI. It shares `@k-id/core-react`'s surface, names, and behavior; a web-only React app uses
 `@k-id/core-react` instead.
 
+Set it up with the [Expo guide](https://docs.k-id.com/kai/expo) on docs.k-id.com, and see the [Kai
+overview](https://docs.k-id.com/kai/overview) for how Kai works.
+
 ## Keys and app ids
 
 The SDK works with a test key (`kgp_test_...`) and a live key (`kgp_live_...`). k-ID answers only the apps listed on
@@ -39,7 +42,9 @@ pass `age`. It needs the SDK's native module, so not in Expo Go.
   `com.apple.developer.declared-age-range` entitlement it needs.
 - **Android:** Google Play Age Signals. Play answers with your app's own age ranges if you set them on the Age signals
   page in Play Console, or with its default ranges. It answers only for an app installed from Google Play, or sideloaded
-  on a device signed in as a license tester, and only where Play offers age signals.
+  on a device signed in as a license tester, and only where Play offers age signals. The gate also asks for the age
+  after an error, on an unsupported device, or on `VERIFICATION_REQUIRED`, which means Play has not verified the
+  player's age in a region where sharing it is mandatory. Your app is not told which one happened.
 - **Web:** no platform gives an age range, so the gate asks for the age.
 
 ## Requirements
@@ -308,7 +313,9 @@ anything you omit. Read and drive the flow with hooks:
   as `upgrade(names, approverEmail)`; `<KidSettings>` does this for you. `challenge`
   (`{ status, permissions, challengeId, challengeKind }`) is the in-flight ask, for a custom waiting view;
   `challengeKind` is `'parentalConsent'` while it waits on the grownup and `'ageAssurance'` while it waits on the
-  player's own age check, and `null` until known. `change` / `upgrade` return `{ ok, error? }` (see [Errors](#errors)).
+  player's own age check, and `null` until known. `challenge.status` is `'error'` when the request fails to send, and
+  `'fail'` when the challenge fails, expires, or passes with requested permissions still off. `change` / `upgrade`
+  return `{ ok, error? }` (see [Errors](#errors)).
 
 Two steps `<KidCollectAge>` / `<KidAskAnAdult>` handle for you in Tiers 1-2, you drive yourself here:
 

@@ -49,6 +49,8 @@ export type KidStrings = {
     /** Shown in place of `waiting` while the player's own age check is out. */
     verifying: string
     error: string
+    ageCheckFailed: string
+    grownupDeclined: string
   }
   /** Subdivision names keyed by ISO 3166-2 code, without the country. */
   subdivisions: Record<string, string>

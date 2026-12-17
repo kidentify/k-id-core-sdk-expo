@@ -40,7 +40,9 @@
     "asking": "Richiesta a un adulto in corso",
     "waiting": "In attesa dell'approvazione di un adulto",
     "verifying": "Controlla la tua email per verificare la tua età",
-    "error": "Si è verificato un errore. Riprova."
+    "error": "Si è verificato un errore. Riprova.",
+    "ageCheckFailed": "Non è stato possibile verificare la tua età.",
+    "grownupDeclined": "Un adulto non ha approvato questa richiesta."
   },
   "subdivisions": {
     "AU-ACT": "Territorio della Capitale Australiana",
