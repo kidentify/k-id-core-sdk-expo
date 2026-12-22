@@ -1,19 +1,25 @@
 import type { PermissionName } from '../catalog/permissions'
-import type { ChallengeStatus, Client, Session } from '../client'
+import { toKidError, type ChallengeStatus, type Client, type KidError, type Session } from '../client'
 import { createChallengeWatch, type ChallengeWatch } from './challengeStream'
+import { parentCodeOf } from './parentCode'
 import type { SessionStore } from './sessionStore'
-import type { ChallengeKind } from './types'
+import type { ChallengeKind, ParentCode } from './types'
 
 const MIN_POLL_INTERVAL_MS = 30000
 const MAX_POLL_BACKOFF_MS = 300000
 
-/** A grownup ask that was emailed and is waiting on an answer; `fail` once it failed, expired, or passed with asked
- * permissions still off. */
+/** A grownup ask waiting on an answer, emailed or shown as a code; `fail` once it failed, expired, or passed with
+ * asked permissions still off. */
 export type PendingAsk = {
   status: 'pending' | 'fail'
   challengeId: string
   permissions: PermissionName[]
   challengeKind: ChallengeKind | null
+  parentCode: ParentCode | null
+  /** False while the ask is shown only as a code, so an email can still be sent for it. */
+  emailed: boolean
+  /** Why the last email for this ask failed, while it still waits; null once one is sent or none failed. */
+  sendError: KidError | null
 }
 
 /** The kind of a settings challenge, from its server type; null while the type is unknown. */
@@ -49,8 +55,22 @@ export interface AskWatcher {
     permissions: PermissionName[],
     delay?: number,
     challengeKind?: ChallengeKind | null,
+    parentCode?: ParentCode | null,
+    emailed?: boolean,
   ): void
   clear(sessionId: string): void
+  /** Starts a new ask on the session and returns its generation: from then on, only the newest one owns the session's
+   * ask, and an older call may return its result but changes nothing. */
+  begin(sessionId: string): number
+  /** Whether `generation` is still the session's newest ask. */
+  owns(sessionId: string, generation: number): boolean
+  /** Gets a new parent code for the session's ask, if it is still `challengeId`. One request runs per challenge: a
+   * second call while it runs gets the same result, so an older response can never replace a newer code. */
+  refreshParentCode(sessionId: string, challengeId: string): Promise<{ ok: boolean; error?: KidError }>
+  /** Records why an email for the session's ask failed, or null once one is sent, if it is still `challengeId`. */
+  setSendError(sessionId: string, challengeId: string, error: KidError | null): void
+  /** Records that the session's ask was emailed, if it is still `challengeId` and pending; returns whether it was. */
+  markEmailed(sessionId: string, challengeId: string): boolean
   /** While attached, a granted ask is re-read through `reread`, so a mounted settings screen keeps its own read.
    * A failed re-read is retried; a gone session clears the ask. */
   attach(sessionId: string, reread: () => Promise<SessionReread>): () => void
@@ -73,6 +93,8 @@ export function createAskWatcher(options: AskWatcherOptions): AskWatcher {
   const rereads = new Map<string, () => Promise<SessionReread>>()
   const streamed = new Map<string, string>()
   const fallbackDelays = new Map<string, number>()
+  const generations = new Map<string, number>()
+  const refreshing = new Map<string, Promise<{ ok: boolean; error?: KidError }>>()
 
   const listeners = new Set<() => void>()
   function emit() {
@@ -129,11 +151,22 @@ export function createAskWatcher(options: AskWatcherOptions): AskWatcher {
   async function reread(sessionId: string): Promise<SessionReread> {
     const attached = rereads.get(sessionId)
     if (attached) return attached()
+    const store = options.sessions
     try {
-      const read = await client.sessionGet(sessionId)
-      if (!read.session) return 'gone'
-      options.sessions?.publish(read.session)
-      return read.session
+      // In the store's order: a response older than one already committed is dropped, then read once more, since
+      // the dropped one may hold the grant the newer read missed. A read dropped both times answers with the
+      // committed session, which a request sent after it brought in; never with the dropped read.
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const ticket = store?.order.take(sessionId) ?? 0
+        const read = await client.sessionGet(sessionId)
+        if (!read.session) return 'gone'
+        if (!store) return read.session
+        if (store.order.admit(sessionId, ticket)) {
+          store.publish(read.session)
+          return read.session
+        }
+      }
+      return store?.current(sessionId) ?? null
     } catch (e) {
       console.error('[k-ID] could not load the session', e)
       return null
@@ -220,14 +253,56 @@ export function createAskWatcher(options: AskWatcherOptions): AskWatcher {
       listeners.add(listener)
       return () => listeners.delete(listener)
     },
-    watch(sessionId, challengeId, permissions, delay, challengeKind = null) {
-      asks.set(sessionId, { status: 'pending', challengeId, permissions, challengeKind })
+    watch(sessionId, challengeId, permissions, delay, challengeKind = null, parentCode = null, emailed = true) {
+      asks.set(sessionId, {
+        status: 'pending',
+        challengeId,
+        permissions,
+        challengeKind,
+        parentCode,
+        emailed,
+        sendError: null,
+      })
       const p = pollingFor(sessionId)
       p.backoff = interval
       p.granted = false
       stopTimer(p)
       emit()
       watchAsk(sessionId, delay ?? interval)
+    },
+    begin(sessionId) {
+      const generation = (generations.get(sessionId) ?? 0) + 1
+      generations.set(sessionId, generation)
+      emit()
+      return generation
+    },
+    owns: (sessionId, generation) => generations.get(sessionId) === generation,
+    refreshParentCode(sessionId, challengeId) {
+      const running = refreshing.get(challengeId)
+      if (running) return running
+      const refresh = (async (): Promise<{ ok: boolean; error?: KidError }> => {
+        const res = await client
+          .challengeGenerateOtp(challengeId)
+          .catch((e: unknown): { ok: false; error: KidError } => ({ ok: false, error: toKidError(e) }))
+        if (!res.ok) {
+          console.error('[k-ID] could not get a new parent code', res.error)
+          return res
+        }
+        const parentCode = parentCodeOf(res.otp)
+        if (parentCode && asks.get(sessionId)?.challengeId === challengeId) update(sessionId, { parentCode })
+        return { ok: true }
+      })().finally(() => refreshing.delete(challengeId))
+      refreshing.set(challengeId, refresh)
+      return refresh
+    },
+    setSendError(sessionId, challengeId, sendError) {
+      if (asks.get(sessionId)?.challengeId === challengeId) update(sessionId, { sendError })
+    },
+    markEmailed(sessionId, challengeId) {
+      const ask = asks.get(sessionId)
+      if (ask?.challengeId !== challengeId || ask.status !== 'pending') return false
+      update(sessionId, { emailed: true, sendError: null })
+      return true
     },
     clear(sessionId) {
       const p = polling.get(sessionId)

@@ -123,6 +123,21 @@ declare function baseStyles(v: AppearanceVariables): Readonly<{
         alignItems: "flex-end";
         gap: number;
     };
+    parentCode: {
+        fontFamily: string;
+        color: string;
+        fontSize: number;
+        fontWeight: "500";
+        letterSpacing: number;
+        textAlign: "center";
+    } | {
+        fontFamily?: undefined;
+        color: string;
+        fontSize: number;
+        fontWeight: "500";
+        letterSpacing: number;
+        textAlign: "center";
+    };
     pill: {
         fontFamily: string;
         paddingVertical: number;

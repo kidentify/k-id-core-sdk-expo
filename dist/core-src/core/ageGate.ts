@@ -9,7 +9,8 @@ import {
   type Session,
 } from '../client'
 import { createChallengeWatch } from './challengeStream'
-import type { SessionStore } from './sessionStore'
+import { parentCodeOf } from './parentCode'
+import { createSessionOrder, type SessionStore } from './sessionStore'
 import type { AgeGateState, AgeGateStep, ChallengeKind, KidStatus, RawChallengeStatus, Requirements } from './types'
 import { createVerifyAgeController, type VerifyAgeController } from './verifyAge'
 
@@ -54,6 +55,8 @@ export interface AgeGateController {
   setEmail(email: string): void
   /** Send the challenge email. Valid only after a challenge exists; re-callable to re-send a correction. */
   submit(): Promise<{ ok: boolean; error?: KidError }>
+  /** Replace an expired parent code with a new one for the same challenge. Valid only while `parentCode` is set. */
+  refreshParentCode(): Promise<{ ok: boolean; error?: KidError }>
   /** Re-read the session (permissions change out of band). */
   refreshSession(): Promise<void>
   /** The integration config could not be declared: surface `error`. */
@@ -133,6 +136,11 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
   let checkAttempts = 0
   let warnedLock = false
   let etag: string | null = null
+  const order = options.sessions?.order ?? createSessionOrder()
+  // One code request per challenge: a second refresh while it runs gets its result, so an older code never returns.
+  let refreshing: { challengeId: string; result: Promise<{ ok: boolean; error?: KidError }> } | null = null
+  let repairing = false
+  let repairAgain = false
   let backoff = interval
   let timer: unknown = null
   const platformAgeSignal = options.platformAgeSignal ?? client.platformAgeSignal
@@ -162,6 +170,7 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
     claimToken: null,
     rawChallengeStatus: initial.challengeId ? 'pending' : null,
     expiresAt: null,
+    parentCode: null,
     requirements: null,
     emailProvided: initial.email !== undefined,
     error: null,
@@ -188,6 +197,9 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
           etag = null
           commit({ session })
         },
+        order,
+        // A dropped confirming read is repaired here, so the session it may have missed still reaches the gate.
+        onDropped: () => repair(sessionId),
         pollIntervalMs: options.pollIntervalMs,
         now: options.now,
         setTimer: options.setTimer,
@@ -254,6 +266,8 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
   function commit(patch: Partial<AgeGateState>) {
     const prev = state.session
     const next = { ...state, ...patch }
+    // The code stays until the grownup answers, since they may still scan it after the email goes out.
+    if (next.status !== 'running' && next.status !== 'pending') next.parentCode = null
     state = { ...next, step: computeStep(next) }
     syncVerifyAge()
     emit()
@@ -289,9 +303,13 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
     scheduleWithinDeadline(stream.start(state.challengeId) ? Infinity : delay)
   }
   function rearm() {
-    if (polling || timer !== null || stream.active || !state.challengeId || state.status !== 'pending') return
+    if (polling || timer !== null || stream.active || !state.challengeId || !watching()) return
     backoff = interval
     watch(0)
+  }
+  // A grownup with the player can approve by QR code or code before any email is sent.
+  function watching(): boolean {
+    return state.status === 'pending' || (state.status === 'running' && state.parentCode !== null)
   }
   function scheduleWithinDeadline(delay: number) {
     if (state.expiresAt) {
@@ -376,9 +394,14 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
         return
       }
       if (res.status === 'PASS') {
+        // The check mints this session, so no other request for it can be in flight: its ticket is taken as its id
+        // first arrives, and an older copy still never replaces a newer one in the store.
+        const minted = res.session
+          ? admitRead(res.session.sessionId, order.take(res.session.sessionId), { session: res.session, etag: null })
+          : null
         commit({
           status: 'pass',
-          session: res.session ?? null,
+          session: minted,
           sessionId: res.session?.sessionId ?? null,
           challengeId: null,
           claimToken: res.claimToken ?? null,
@@ -394,7 +417,9 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
           challengeKind: kind,
           rawChallengeStatus: 'pending',
           claimToken: res.claimToken ?? null,
+          parentCode: kind === 'parentalConsent' ? parentCodeOf(res.challenge) : null,
         })
+        if (state.parentCode) watch(interval)
         return
       }
       fail(
@@ -441,6 +466,9 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
       .challengeSendEmail(challengeId, email)
       .catch((e: unknown): { ok: false; error: KidError } => ({ ok: false, error: toKidError(e) }))
     if (res.ok) {
+      // A grownup may have answered by code, or the challenge ended, while the email was in flight; that stands.
+      const live = state.challengeId === challengeId && (state.status === 'running' || state.status === 'pending')
+      if (!live) return { ok: true }
       backoff = interval
       commit({ status: 'pending', rawChallengeStatus: 'pending' })
       watch(interval)
@@ -448,6 +476,33 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
     }
     console.error('[k-ID] could not send the challenge email', res.error)
     return { ok: false, error: res.error }
+  }
+
+  function refreshParentCode(): Promise<{ ok: boolean; error?: KidError }> {
+    const challengeId = state.challengeId
+    if (!challengeId || !state.parentCode)
+      return Promise.resolve({ ok: false, error: localKidError('invalid_request') })
+    if (refreshing?.challengeId === challengeId) return refreshing.result
+    const result = requestParentCode(challengeId).finally(() => {
+      if (refreshing?.result === result) refreshing = null
+    })
+    refreshing = { challengeId, result }
+    return result
+  }
+
+  async function requestParentCode(challengeId: string): Promise<{ ok: boolean; error?: KidError }> {
+    const res = await client
+      .challengeGenerateOtp(challengeId)
+      .catch((e: unknown): { ok: false; error: KidError } => ({ ok: false, error: toKidError(e) }))
+    if (!res.ok) {
+      console.error('[k-ID] could not get a new parent code', res.error)
+      return res
+    }
+    const parentCode = parentCodeOf(res.otp)
+    if (parentCode && state.challengeId === challengeId && (state.status === 'running' || state.status === 'pending')) {
+      commit({ parentCode })
+    }
+    return { ok: true }
   }
 
   async function poll() {
@@ -465,6 +520,9 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
     if (!challengeId) return
     try {
       const status = await client.challengeGetStatus(challengeId)
+      // Another poll or the stream may have settled the challenge, or a new one began, while this read was out.
+      const live = state.challengeId === challengeId && (state.status === 'running' || state.status === 'pending')
+      if (!live) return
       backoff = interval
       if (await handleStatus(status)) scheduleWithinDeadline(stream.active ? Infinity : interval)
     } catch (e) {
@@ -483,9 +541,9 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
       const sessionId = status.sessionId ?? state.sessionId ?? null
       let session = state.session
       if (sessionId) {
+        const ticket = order.take(sessionId)
         const read = await client.sessionGet(sessionId)
-        etag = read.etag
-        session = read.session ?? session
+        session = admitRead(sessionId, ticket, read) ?? session
       }
       stopTimer()
       stream.stop()
@@ -508,25 +566,79 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
     return true
   }
 
-  async function refreshSession() {
-    const sessionId = state.sessionId
-    if (!sessionId) return
+  // A session read in the client's order: a response older than a commit already made gives way to the committed
+  // copy (the session store's, else the gate's own), so the gate never publishes an older session over it. A
+  // dropped read may still have seen a later server change, so one repair read follows. The etag moves only with a
+  // commit.
+  function admitRead(
+    sessionId: string,
+    ticket: number,
+    read: { session: Session | null; etag: string | null },
+  ): Session | null {
+    if (!read.session) return null
+    if (order.admit(sessionId, ticket)) {
+      etag = read.etag
+      return read.session
+    }
+    // After the caller has committed, so the repaired session lands on the gate's session.
+    queueMicrotask(() => repair(sessionId))
+    return options.sessions?.current(sessionId) ?? (state.sessionId === sessionId ? state.session : null)
+  }
+
+  // One repair read in flight, and at most one more pass when another response is dropped meanwhile.
+  function repair(sessionId: string) {
+    if (repairing) {
+      repairAgain = true
+      return
+    }
+    repairing = true
+    void (async () => {
+      try {
+        do {
+          repairAgain = false
+          // Caught per pass, so a failed read still leaves the pass another drop asked for.
+          try {
+            await readSession(sessionId)
+          } catch (e) {
+            console.error('[k-ID] could not re-read the session', e)
+          }
+        } while (repairAgain)
+      } finally {
+        repairing = false
+      }
+    })()
+  }
+
+  // In the client's session order: a response older than one already committed is dropped and repaired, since it may
+  // hold a change the newer read missed. The etag moves only with a commit.
+  async function readSession(sessionId: string) {
+    const ticket = order.take(sessionId)
     const read = await client.sessionGet(sessionId, etag ?? undefined).catch((e: unknown) => {
       throw toKidError(e)
     })
-    if (read.notModified) return
+    if (read.notModified || !read.session) return
+    if (!order.admit(sessionId, ticket)) {
+      repair(sessionId)
+      return
+    }
     etag = read.etag
-    if (read.session) commit({ session: read.session })
+    if (state.sessionId === sessionId) commit({ session: read.session })
+  }
+
+  async function refreshSession() {
+    const sessionId = state.sessionId
+    if (sessionId) await readSession(sessionId)
   }
 
   async function resume() {
     if (initial.sessionId) {
       try {
+        const ticket = order.take(initial.sessionId)
         const read = await client.sessionGet(initial.sessionId)
-        etag = read.etag
-        if (read.session) {
-          commit({ status: 'pass', rawChallengeStatus: 'pass', session: read.session, sessionId: initial.sessionId })
-          fetchSessionRequirements(read.session)
+        const session = admitRead(initial.sessionId, ticket, read)
+        if (session) {
+          commit({ status: 'pass', rawChallengeStatus: 'pass', session, sessionId: initial.sessionId })
+          fetchSessionRequirements(session)
           return
         }
         fail('error', 'resumed session not found')
@@ -601,7 +713,8 @@ export function createAgeGateController(options: AgeGateOptions): AgeGateControl
       emit()
     },
     submit,
-    refreshSession,
+    refreshParentCode,
+    refreshSession: () => refreshSession(),
     declarationFailed(error) {
       commit({ status: 'error', error: toKidError(error) })
     },

@@ -3,7 +3,6 @@ import {
   JURISDICTIONS,
   KidError,
   MAX_DECLARE_ATTEMPTS,
-  afterAsk,
   announces,
   askDisabled,
   createAgeGateController,
@@ -19,23 +18,23 @@ import {
   isAdded,
   isLiveKey,
   isRetryableDeclareError,
-  keepsAskFailed,
   localKidError,
   localizeJurisdictions,
   mergeStrings,
   permissionRow,
+  qrRuns,
+  refreshedCodeFocus,
   restage,
   resumableChallengeId,
-  settled,
   textDirection,
   unstage,
   verifyAgeAlert,
   verifyAgeStep,
   waiting
-} from "./chunk-EN4LXOWY.js";
+} from "./chunk-VYRLTPEZ.js";
 
 // src/react/provider.tsx
-import { useEffect as useEffect3, useMemo as useMemo5, useRef as useRef3, useState } from "react";
+import { useEffect as useEffect4, useMemo as useMemo5, useRef as useRef3, useState as useState2 } from "react";
 
 // ../core-sdk-js/src/react/context.ts
 import { createContext, useContext, useMemo, useSyncExternalStore } from "react";
@@ -85,7 +84,9 @@ function useKidAgeGate() {
     sessionId: state.sessionId,
     error: state.error,
     requirements: state.requirements,
-    submit: controller.submit
+    submit: controller.submit,
+    parentCode: state.parentCode,
+    refreshParentCode: controller.refreshParentCode
   };
 }
 var BEFORE_SESSION = {
@@ -151,6 +152,7 @@ function useKidPermissionSettings() {
     hasApproverEmail: state.session?.hasApproverEmail !== false,
     upgrade: controller.upgrade,
     challenge: state.challenge,
+    refreshParentCode: controller.refreshParentCode,
     refresh: controller.refresh
   };
 }
@@ -161,6 +163,22 @@ function useKidChallenge() {
     status: state.rawChallengeStatus,
     expiresAt: state.expiresAt
   };
+}
+
+// ../core-sdk-js/src/react/parentCode.ts
+import { useEffect, useState } from "react";
+var MAX_TIMEOUT_MS = 2 ** 31 - 1;
+function useParentCodeExpired(parentCode) {
+  const expiresAt = parentCode?.expiresAt ? Date.parse(parentCode.expiresAt) : Number.NaN;
+  const [expired, setExpired] = useState(() => Date.now() >= expiresAt);
+  useEffect(() => {
+    const remaining = expiresAt - Date.now();
+    setExpired(remaining <= 0);
+    if (!(remaining > 0)) return;
+    const timer = setTimeout(() => setExpired(true), Math.min(remaining, MAX_TIMEOUT_MS));
+    return () => clearTimeout(timer);
+  }, [expiresAt]);
+  return expired;
 }
 
 // ../core-sdk-js/src/react/slots.ts
@@ -177,7 +195,7 @@ function collectSlots(children, types) {
 }
 
 // ../core-sdk-js/src/react/sessionProvider.tsx
-import { useEffect, useMemo as useMemo2, useRef, useSyncExternalStore as useSyncExternalStore3 } from "react";
+import { useEffect as useEffect2, useMemo as useMemo2, useRef, useSyncExternalStore as useSyncExternalStore3 } from "react";
 import { jsx } from "react/jsx-runtime";
 function KidSessionProvider({
   jurisdiction,
@@ -200,7 +218,7 @@ function KidSessionProvider({
     });
   }
   const controller = controllerRef.current;
-  useEffect(() => {
+  useEffect2(() => {
     if (declarationStatus === "error") {
       controller.declarationFailed(declarationError);
       return;
@@ -210,7 +228,7 @@ function KidSessionProvider({
     return () => controller.destroy();
   }, [controller, declarationStatus, declarationError]);
   const ageKey = JSON.stringify(age ?? null);
-  useEffect(() => {
+  useEffect2(() => {
     controller.configure({ jurisdiction, age, email });
   }, [controller, jurisdiction, ageKey, email]);
   const outChallengeId = useSyncExternalStore3(
@@ -224,14 +242,14 @@ function KidSessionProvider({
     () => controller.getState().sessionId
   );
   const firedChallenge = useRef(null);
-  useEffect(() => {
+  useEffect2(() => {
     if (outChallengeId && outChallengeId !== firedChallenge.current) {
       firedChallenge.current = outChallengeId;
       onChallenge?.(outChallengeId);
     }
   }, [outChallengeId, onChallenge]);
   const firedSession = useRef(null);
-  useEffect(() => {
+  useEffect2(() => {
     if (outSessionId && outSessionId !== firedSession.current) {
       firedSession.current = outSessionId;
       onSession?.(outSessionId);
@@ -243,7 +261,7 @@ function KidSessionProvider({
     () => controller.getState().claimToken
   );
   const firedClaim = useRef(null);
-  useEffect(() => {
+  useEffect2(() => {
     if (outClaimToken && outClaimToken !== firedClaim.current) {
       firedClaim.current = outClaimToken;
       onClaim?.(outClaimToken);
@@ -254,7 +272,7 @@ function KidSessionProvider({
 }
 
 // ../core-sdk-js/src/react/settingsProvider.tsx
-import { useEffect as useEffect2, useMemo as useMemo3, useRef as useRef2 } from "react";
+import { useEffect as useEffect3, useMemo as useMemo3, useRef as useRef2 } from "react";
 import { jsx as jsx2 } from "react/jsx-runtime";
 function KidSettingsProvider({ sessionId, challengeId, onChallenge, children }) {
   const { client, sessions, asks } = useKidCoreContext();
@@ -271,7 +289,7 @@ function KidSettingsProvider({ sessionId, challengeId, onChallenge, children }) 
     });
   }
   const controller = controllerRef.current;
-  useEffect2(() => {
+  useEffect3(() => {
     controller.start();
     return () => controller.destroy();
   }, [controller]);
@@ -333,6 +351,14 @@ function baseStyles(v) {
     row: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
     askForm: { gap: 12 },
     controlColumn: { alignItems: "flex-end", gap: 4 },
+    parentCode: {
+      ...font,
+      color: v.colorPrimary,
+      fontSize: 32,
+      fontWeight: "500",
+      letterSpacing: 32 * 0.2,
+      textAlign: "center"
+    },
     pill: {
       ...font,
       paddingVertical: 4,
@@ -418,15 +444,15 @@ function KidCoreProvider({
   const asksRef = useRef3(null);
   if (!asksRef.current) asksRef.current = createAskWatcher({ client, sessions });
   const asks = asksRef.current;
-  useEffect3(() => {
+  useEffect4(() => {
     asks.start();
     return () => asks.stop();
   }, [asks]);
   const declared = isLiveKey(publishableKey) ? void 0 : declare;
-  const [declarationStatus, setDeclarationStatus] = useState(declared ? "pending" : "ready");
-  const [declarationError, setDeclarationError] = useState();
+  const [declarationStatus, setDeclarationStatus] = useState2(declared ? "pending" : "ready");
+  const [declarationError, setDeclarationError] = useState2();
   const started = useRef3(false);
-  useEffect3(() => {
+  useEffect4(() => {
     if (!declared || started.current) return;
     started.current = true;
     void (async () => {
@@ -455,7 +481,7 @@ function KidCoreProvider({
 }
 
 // src/react/components.tsx
-import { useEffect as useEffect4, useMemo as useMemo6, useRef as useRef4, useState as useState2, useSyncExternalStore as useSyncExternalStore4 } from "react";
+import { useEffect as useEffect5, useMemo as useMemo6, useRef as useRef4, useState as useState3, useSyncExternalStore as useSyncExternalStore4 } from "react";
 import {
   AccessibilityInfo,
   PanResponder,
@@ -505,8 +531,8 @@ function KidSelectJurisdiction({ onSelect } = {}) {
   const el = useEl();
   const v = useKidVariables();
   const inputColors = useInputColors();
-  const [query, setQuery] = useState2("");
-  const [code, setCode] = useState2("");
+  const [query, setQuery] = useState3("");
+  const [code, setCode] = useState3("");
   const matches = useMemo6(() => {
     const q = query.trim().toLowerCase();
     if (!q) return jurisdictions;
@@ -589,7 +615,7 @@ function AgeSlider({
       onPanResponderMove: (_, gesture) => pick(startX.current + gesture.dx)
     });
   }, []);
-  const [focused, setFocused] = useState2(false);
+  const [focused, setFocused] = useState3(false);
   const shown = age ?? 1;
   const offset = `${(shown - 1) / (MAX_SLIDER_AGE - 1) * 100}%`;
   const set = (next) => onChange(Math.min(MAX_SLIDER_AGE, Math.max(1, next)));
@@ -679,8 +705,8 @@ function KidCollectAge({
   const t = useKidStrings().age;
   const el = useEl();
   const inputColors = useInputColors();
-  const [dob, setDob] = useState2("");
-  const [age, setAge] = useState2();
+  const [dob, setDob] = useState3("");
+  const [age, setAge] = useState3();
   if (state.step !== "age") return null;
   const approved = state.requirements?.approvedAgeCollectionMethods?.filter(isAgeMethod);
   if (!approved) return null;
@@ -724,7 +750,7 @@ function KidCollectAge({
 function AnnouncedAlert({ message }) {
   const el = useEl();
   const announced = useRef4(null);
-  useEffect4(() => {
+  useEffect5(() => {
     if (!announces(announced.current, message)) return;
     announced.current = message;
     AccessibilityInfo.announceForAccessibility(message);
@@ -740,9 +766,9 @@ function ChallengeEmailForm({
 }) {
   const el = useEl();
   const inputColors = useInputColors();
-  const [email, setEmail] = useState2("");
-  const [busy, setBusy] = useState2(false);
-  const [error, setError] = useState2(null);
+  const [email, setEmail] = useState3("");
+  const [busy, setBusy] = useState3(false);
+  const [error, setError] = useState3(null);
   async function submit() {
     setBusy(true);
     setError(null);
@@ -789,8 +815,8 @@ function GateEmailForm({
 }) {
   const controller = useAgeGateController();
   const state = useAgeGateState();
-  if (state.step !== step || state.emailProvided) return null;
-  return /* @__PURE__ */ jsx4(
+  const parentCode = step === "parentalConsent" ? state.parentCode : null;
+  const form = state.step === step && !state.emailProvided ? /* @__PURE__ */ jsx4(
     ChallengeEmailForm,
     {
       strings,
@@ -799,7 +825,113 @@ function GateEmailForm({
       submit: controller.submit,
       onSent
     }
+  ) : null;
+  if (!parentCode) return form;
+  return /* @__PURE__ */ jsxs(Fragment, { children: [
+    /* @__PURE__ */ jsx4(KidParentCode, { parentCode, refresh: controller.refreshParentCode }),
+    form ? /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx4(OrDivider, {}),
+      form
+    ] }) : null
+  ] });
+}
+var QR_QUIET_ZONE = 4;
+var QR_SIZE = 192;
+function QrCode({ url, label }) {
+  const { cells: size, runs } = useMemo6(() => qrRuns(url), [url]);
+  const cells = size + QR_QUIET_ZONE * 2;
+  const unit = Math.floor(QR_SIZE / cells);
+  return /* @__PURE__ */ jsx4(
+    View,
+    {
+      accessible: true,
+      accessibilityRole: "image",
+      accessibilityLabel: label,
+      testID: "kid-parent-qr",
+      style: { width: unit * cells, height: unit * cells, backgroundColor: "#fff", alignSelf: "center" },
+      children: runs.map(({ x, y, length }) => /* @__PURE__ */ jsx4(
+        View,
+        {
+          style: {
+            position: "absolute",
+            left: (x + QR_QUIET_ZONE) * unit,
+            top: (y + QR_QUIET_ZONE) * unit,
+            width: length * unit,
+            height: unit,
+            backgroundColor: "#000"
+          }
+        },
+        `${x}-${y}`
+      ))
+    }
   );
+}
+var keepUntranslated = Platform.OS === "web" ? (node) => node?.setAttribute("translate", "no") : void 0;
+function OrDivider() {
+  const t = useKidStrings().askAnAdult;
+  const el = useEl();
+  const v = useKidVariables();
+  const line = { flex: 1, height: 1, backgroundColor: v.colorBorder };
+  return /* @__PURE__ */ jsxs(View, { style: { flexDirection: "row", alignItems: "center", gap: 12 }, children: [
+    /* @__PURE__ */ jsx4(View, { style: line }),
+    /* @__PURE__ */ jsx4(Text, { style: el("muted"), children: t.or }),
+    /* @__PURE__ */ jsx4(View, { style: line })
+  ] });
+}
+function KidParentCode({ parentCode, refresh }) {
+  const t = useKidStrings().askAnAdult;
+  const el = useEl();
+  const expired = useParentCodeExpired(parentCode);
+  const [busy, setBusy] = useState3(false);
+  const [failed, setFailed] = useState3(false);
+  const [afterRefresh, setAfterRefresh] = useState3(null);
+  const buttonRef = useRef4(null);
+  const codeRef = useRef4(null);
+  const showExpired = expired || busy;
+  const codeText = `${t.codeLabel}: ${parentCode.code}`;
+  useEffect5(() => {
+    if (!afterRefresh || showExpired) return;
+    setAfterRefresh(null);
+    if (Platform.OS === "web") {
+      if (afterRefresh === "focus") codeRef.current?.focus();
+      return;
+    }
+    AccessibilityInfo.announceForAccessibility(codeText);
+  }, [afterRefresh, showExpired, codeText]);
+  async function getNewCode() {
+    if (busy) return;
+    setBusy(true);
+    setFailed(false);
+    const res = await refresh().catch(() => ({ ok: false }));
+    if (res.ok) {
+      setAfterRefresh(
+        refreshedCodeFocus(
+          Platform.OS === "web" ? {
+            web: true,
+            focusOnButton: !!buttonRef.current?.contains(document.activeElement)
+          } : { web: false }
+        )
+      );
+    }
+    setFailed(!res.ok);
+    setBusy(false);
+  }
+  return /* @__PURE__ */ jsxs(View, { style: el("card", "askAnAdult"), children: [
+    /* @__PURE__ */ jsx4(Text, { style: el("title"), children: t.codeTitle }),
+    showExpired ? /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx4(Text, { style: el("muted"), children: t.codeExpiredDescription }),
+      /* @__PURE__ */ jsx4(View, { ref: buttonRef, children: /* @__PURE__ */ jsx4(KidButton, { label: busy ? t.refreshingCode : t.refreshCode, onPress: () => void getNewCode() }) }),
+      failed ? /* @__PURE__ */ jsx4(AnnouncedAlert, { message: t.refreshCodeError }) : null
+    ] }) : /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx4(Text, { style: el("muted"), children: t.codeDescription }),
+      /* @__PURE__ */ jsx4(QrCode, { url: parentCode.url, label: t.qrCodeScreenReaderLabel }),
+      /* @__PURE__ */ jsx4(Text, { style: el("muted"), children: format(t.codeWebsite, { website: parentCode.website }) })
+    ] }),
+    /* @__PURE__ */ jsx4(View, { accessibilityLiveRegion: "polite", "aria-live": "polite", children: showExpired ? null : (
+      // Read out as "Code: K7M4XP"; only the code shows.
+      /* @__PURE__ */ jsx4(View, { ref: codeRef, accessible: true, accessibilityLabel: codeText, tabIndex: -1, testID: "kid-parent-code", children: /* @__PURE__ */ jsx4(Text, { ref: keepUntranslated, style: el("parentCode"), children: parentCode.code }) })
+    ) })
+  ] });
 }
 function KidAskAnAdult({ onSent } = {}) {
   const t = useKidStrings().askAnAdult;
@@ -836,7 +968,7 @@ function KidSessionVerifyAge({
     pass: KidSessionVerifyAgePass,
     error: KidSessionVerifyAgeError
   });
-  useEffect4(() => {
+  useEffect5(() => {
     controller?.start();
   }, [controller]);
   if (!controller || !state) return null;
@@ -898,7 +1030,10 @@ function KidAgeGate({ children }) {
     case "running":
       return /* @__PURE__ */ jsx5(Capture, {});
     case "pending":
-      return /* @__PURE__ */ jsx5(Fragment2, { children: slots.pending ?? null });
+      return /* @__PURE__ */ jsxs2(Fragment2, { children: [
+        /* @__PURE__ */ jsx5(KidAskAnAdult, {}),
+        slots.pending ?? null
+      ] });
     case "prohibited":
       return /* @__PURE__ */ jsx5(Fragment2, { children: slots.prohibited ?? null });
     case "fail":
@@ -911,9 +1046,13 @@ function KidAgeGate({ children }) {
 }
 
 // src/react/settings.tsx
-import { useEffect as useEffect5, useRef as useRef5, useState as useState3 } from "react";
+import { useEffect as useEffect6, useRef as useRef5, useState as useState4 } from "react";
 import { Switch, Text as Text2, TextInput as TextInput2, View as View2 } from "react-native";
 import { Fragment as Fragment3, jsx as jsx6, jsxs as jsxs3 } from "react/jsx-runtime";
+function isGrownupAsk(challenge, permissions) {
+  if (challenge.challengeKind) return challenge.challengeKind === "parentalConsent";
+  return challenge.permissions.length > 0 && challenge.permissions.every((name) => permissions.some((p) => p.name === name && p.managedBy === "GUARDIAN"));
+}
 function usePermissionName(name) {
   return useKidStrings().permissions[name]?.name ?? name;
 }
@@ -922,8 +1061,8 @@ function PlayerRow({ permission }) {
   const el = useEl();
   const v = useKidVariables();
   const { change } = useKidPermissionSettings();
-  const [busy, setBusy] = useState3(false);
-  const [failed, setFailed] = useState3(false);
+  const [busy, setBusy] = useState4(false);
+  const [failed, setFailed] = useState4(false);
   const name = format(t.enabledLabel, { permission: usePermissionName(permission.name) });
   async function toggle(enabled) {
     setBusy(true);
@@ -962,8 +1101,8 @@ function VerifyAgeRow({ permission, disabled }) {
   const t = strings.settings;
   const el = useEl();
   const { upgrade, challenge } = useKidPermissionSettings();
-  const [step, setStep] = useState3("verify");
-  const [failedCode, setFailedCode] = useState3();
+  const [step, setStep] = useState4("verify");
+  const [failedCode, setFailedCode] = useState4();
   const email = useRef5("");
   const name = format(t.enabledLabel, { permission: usePermissionName(permission.name) });
   const mine = challenge.challengeKind === "ageAssurance" && challenge.permissions.includes(permission.name);
@@ -1043,19 +1182,18 @@ function KidPermissionSettings() {
   const el = useEl();
   const v = useKidVariables();
   const { permissions, isLoaded, error, hasApproverEmail, upgrade, challenge } = useKidPermissionSettings();
-  const [stagedNames, setStaged] = useState3([]);
-  const [approverEmail, setApproverEmail] = useState3("");
-  const [failedCode, setFailedCode] = useState3();
-  const [asking, setAsking] = useState3(false);
-  const [askFailed, setAskFailed] = useState3(false);
-  const failed = settled(challenge.status);
-  useEffect5(() => {
-    setStaged((s) => restage(failed, challenge.challengeKind, challenge.permissions, s));
-  }, [failed, challenge.challengeKind, challenge.permissions]);
-  useEffect5(() => {
-    if (!keepsAskFailed(challenge.status)) setAskFailed(false);
-  }, [challenge.status, askFailed]);
-  useEffect5(() => {
+  const refreshParentCode = useSettingsController().refreshParentCode;
+  const [stagedNames, setStaged] = useState4([]);
+  const [approverEmail, setApproverEmail] = useState4("");
+  const codeEmail = useRef5("");
+  const { askEmailed, askError } = useSettingsState();
+  const [asking, setAsking] = useState4(false);
+  const askingNow = useRef5(false);
+  const grownupAsk = isGrownupAsk(challenge, permissions);
+  useEffect6(() => {
+    setStaged((s) => restage(challenge, grownupAsk, s));
+  }, [challenge, grownupAsk]);
+  useEffect6(() => {
     setStaged((s) => unstage(s, permissions));
   }, [permissions, stagedNames]);
   if (error && !isLoaded) return /* @__PURE__ */ jsx6(AnnouncedAlert, { message: t.error });
@@ -1064,29 +1202,26 @@ function KidPermissionSettings() {
   const inFlight2 = inFlight(challenge);
   const toggle = (name) => setStaged((s) => s.includes(name) ? s.filter((n) => n !== name) : [...s, name]);
   const needsEmail = !hasApproverEmail && !inFlight2;
+  const waiting2 = waiting(challenge);
+  const retryEmail = waiting2 && challenge.parentCode !== null && hasApproverEmail && !askEmailed;
   async function ask() {
-    if (staged.length === 0) return;
-    const names = staged;
+    const names = retryEmail ? challenge.permissions : staged;
+    if (names.length === 0 || askingNow.current) return;
+    askingNow.current = true;
     setStaged([]);
     setAsking(true);
-    const res = await upgrade(names, hasApproverEmail ? void 0 : approverEmail);
+    await upgrade(names, hasApproverEmail || !approverEmail ? void 0 : approverEmail);
+    askingNow.current = false;
     setAsking(false);
-    const next = afterAsk(res, names);
-    setFailedCode(next.failedCode);
-    if (!res.ok) {
-      setStaged(next.staged);
-      setAskFailed(next.askFailed);
-    }
   }
-  const waiting2 = waiting(challenge);
   const message = grownupMessage(
-    grownupFailure(challenge, askFailed, permissions),
+    grownupFailure(challenge, grownupAsk, askError !== null, permissions),
     hasApproverEmail,
-    failedCode,
+    askError?.code,
     t,
     strings.askAnAdult
   );
-  const ctaLabel = asking ? t.asking : waiting2 ? t.waiting : t.askGrownup;
+  const ctaLabel = asking ? t.asking : waiting2 && !retryEmail ? t.waiting : t.askGrownup;
   return /* @__PURE__ */ jsxs3(Fragment3, { children: [
     permissions.filter((p) => p.managedBy !== "PROHIBITED").map(
       (p) => permissionRow(p) === "guardian" ? /* @__PURE__ */ jsx6(
@@ -1125,9 +1260,26 @@ function KidPermissionSettings() {
         KidButton,
         {
           label: ctaLabel,
-          disabled: askDisabled(challenge, needsEmail, approverEmail),
+          disabled: askDisabled(challenge, retryEmail, asking),
           onPress: () => void ask()
         }
+      )
+    ] }) : null,
+    waiting2 && challenge.parentCode ? (
+      // Keyed by request, so a code card's own refresh result never lands on a newer request's card.
+      /* @__PURE__ */ jsx6(KidParentCode, { parentCode: challenge.parentCode, refresh: refreshParentCode }, challenge.challengeId)
+    ) : null,
+    waiting2 && challenge.parentCode && !hasApproverEmail && !askEmailed ? /* @__PURE__ */ jsxs3(Fragment3, { children: [
+      /* @__PURE__ */ jsx6(OrDivider, {}),
+      /* @__PURE__ */ jsx6(
+        ChallengeEmailForm,
+        {
+          strings: strings.askAnAdult,
+          name: "askAnAdult",
+          setEmail: (value) => codeEmail.current = value,
+          submit: () => upgrade(challenge.permissions, codeEmail.current)
+        },
+        challenge.challengeId
       )
     ] }) : null,
     message ? /* @__PURE__ */ jsx6(AnnouncedAlert, { message }) : null
@@ -1143,7 +1295,7 @@ function KidSettings() {
 }
 
 // src/version.ts
-var SDK_VERSION = "1.0.1";
+var SDK_VERSION = "1.1.0";
 export {
   DEFAULT_STRINGS,
   JURISDICTIONS,

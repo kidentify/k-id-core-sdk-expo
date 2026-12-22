@@ -17,7 +17,17 @@
     "submit": "Enviar o pedido",
     "submitting": "A enviar...",
     "error": "Não foi possível enviar o pedido. Tente novamente.",
-    "invalidEmail": "Não foi possível enviar o pedido. Verifique o endereço e tente novamente."
+    "invalidEmail": "Não foi possível enviar o pedido. Verifique o endereço e tente novamente.",
+    "codeTitle": "Está um adulto consigo?",
+    "codeDescription": "Peça a essa pessoa para digitalizar este código QR.",
+    "codeWebsite": "Ou vá a {website} e introduza este código:",
+    "codeLabel": "Código",
+    "qrCodeScreenReaderLabel": "Código QR para um adulto digitalizar",
+    "codeExpiredDescription": "Este código expirou.",
+    "refreshCode": "Obter um novo código",
+    "refreshingCode": "A obter um novo código...",
+    "refreshCodeError": "Não foi possível obter um novo código. Tente novamente.",
+    "or": "Ou"
   },
   "verifyAge": {
     "title": "Verifique a sua idade",

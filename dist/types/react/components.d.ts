@@ -1,5 +1,5 @@
 import { type ReactNode } from 'react';
-import { type AgeSignal, type KidError, type KidStrings, type PermissionName } from '../core/index';
+import { type AgeSignal, type KidError, type KidStrings, type ParentCode, type PermissionName } from '../core/index';
 import { type ElementName } from './styles';
 export type KidAgeMethod = 'date-of-birth' | 'age-slider';
 export declare function KidButton({ label, disabled, onPress, elements, accessibilityLabel, }: {
@@ -32,6 +32,11 @@ export declare function ChallengeEmailForm({ strings: t, name, setEmail: commitE
     onSent?: (info: {
         email: string;
     }) => void;
+}): import("react/jsx-runtime").JSX.Element;
+export declare function OrDivider(): import("react/jsx-runtime").JSX.Element;
+export declare function KidParentCode({ parentCode, refresh }: {
+    parentCode: ParentCode;
+    refresh: Submit;
 }): import("react/jsx-runtime").JSX.Element;
 export declare function KidAskAnAdult({ onSent }?: {
     onSent?: (info: {

@@ -17,7 +17,17 @@
     "submit": "傳送請求",
     "submitting": "傳送中...",
     "error": "無法傳送請求。請再試一次。",
-    "invalidEmail": "無法傳送請求。請檢查地址後再試一次。"
+    "invalidEmail": "無法傳送請求。請檢查地址後再試一次。",
+    "codeTitle": "大人在你身邊嗎？",
+    "codeDescription": "請大人掃描這個 QR 碼。",
+    "codeWebsite": "或前往 {website} 輸入這個驗證碼：",
+    "codeLabel": "驗證碼",
+    "qrCodeScreenReaderLabel": "供大人掃描的 QR 碼",
+    "codeExpiredDescription": "此驗證碼已過期。",
+    "refreshCode": "取得新驗證碼",
+    "refreshingCode": "正在取得新驗證碼...",
+    "refreshCodeError": "無法取得新驗證碼。請再試一次。",
+    "or": "或"
   },
   "verifyAge": {
     "title": "驗證你的年齡",

@@ -17,7 +17,17 @@
     "submit": "Hantar permintaan",
     "submitting": "Menghantar...",
     "error": "Kami tidak dapat menghantar permintaan. Sila cuba lagi.",
-    "invalidEmail": "Kami tidak dapat menghantar permintaan. Semak alamat dan cuba lagi."
+    "invalidEmail": "Kami tidak dapat menghantar permintaan. Semak alamat dan cuba lagi.",
+    "codeTitle": "Adakah orang dewasa bersama anda?",
+    "codeDescription": "Minta mereka mengimbas kod QR ini.",
+    "codeWebsite": "Atau pergi ke {website} dan masukkan kod ini:",
+    "codeLabel": "Kod",
+    "qrCodeScreenReaderLabel": "Kod QR untuk diimbas oleh orang dewasa",
+    "codeExpiredDescription": "Kod ini telah tamat tempoh.",
+    "refreshCode": "Dapatkan kod baharu",
+    "refreshingCode": "Mendapatkan kod baharu...",
+    "refreshCodeError": "Kami tidak dapat mendapatkan kod baharu. Sila cuba lagi.",
+    "or": "Atau"
   },
   "verifyAge": {
     "title": "Sahkan umur anda",

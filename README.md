@@ -140,11 +140,12 @@ reset.
     jurisdiction picker;
   - omitted: the widget shows the picker up front.
 - `age` - an `AgeSignal`: `{ dateOfBirth: 'YYYY-MM-DD' }` or `{ age: number }`. Provide it to skip age collection.
-- `email` - the parent's email for consent, or the player's own email for adult age verification. Provide it to skip
-  the ask-an-adult / verify-age step.
+- `email` - the parent's email for consent, or the player's own email for adult age verification. Provide it to skip the
+  ask-an-adult / verify-age step. The grownup's QR code and code still show.
 - `challengeId` / `sessionId` - resume an in-flight flow (persist them from the callbacks below and pass them back on
   the next mount; see [Resume after a restart](#resume-after-a-restart)).
-- `onChallenge(challengeId)` - fires once a challenge's email is sent; persist it for resume.
+- `onChallenge(challengeId)` - fires once a challenge's email is sent; persist it for resume. A challenge shown only as
+  a code is not reported and can't be resumed.
 - `onSession(sessionId)` - fires once the session is established; persist it for resume.
 - `onClaim(claimToken)` - fires once the age check has a result, passed or pending, with a one-time token for your
   backend.
@@ -157,7 +158,8 @@ the age gate. Mount it on your options screen.
 - `sessionId` - required string. The established session to manage (persist it from `onSession`).
 - `challengeId` - optional string. Resume a pending settings challenge (persist it from `onChallenge` and pass it back
   on the next mount).
-- `onChallenge(challengeId)` - fires once a settings challenge's email is sent; persist it for resume.
+- `onChallenge(challengeId)` - fires once a settings challenge's email is sent; persist it for resume. A request shown
+  only as a code is not reported and can't be resumed.
 
 ## Resume after a restart
 
@@ -203,9 +205,10 @@ age verification on an adults-only product) itself and swaps to the child slot m
 ```
 
 The widget draws the capture UI itself, but for the pending/pass/fail/prohibited/error states it renders whatever you
-put in the matching slot (and nothing if you leave one out) - so provide at least `<KidAgeGatePass>` to show your app
-on success, and add the others to handle those states. There is no reset: recover from `error` by remounting
-`<KidSessionProvider>`. Prefer to build your own screens? Skip the slots and drive it from `useKidAgeGate().status`.
+put in the matching slot (and nothing if you leave one out) - so provide at least `<KidAgeGatePass>` to show your app on
+success, and add the others to handle those states. While a parent's approval is pending, the grownup's QR code and code
+show above your pending slot. There is no reset: recover from `error` by remounting `<KidSessionProvider>`. Prefer to
+build your own screens? Skip the slots and drive it from `useKidAgeGate().status`.
 
 `<KidSettings>` is the all-in-one permission menu, inside `<KidSettingsProvider>`: it lists the session's permissions
 and runs the whole flow - player-managed permissions get an on/off control, guardian-managed ones are staged with a
@@ -238,8 +241,10 @@ step, and does nothing once you pass the matching provider prop. The callbacks o
   `methods` is your preferred order, intersected with what the jurisdiction approves (an unapproved input never
   renders); omit it to default to age-slider then date-of-birth. The date of birth is typed as `YYYY-MM-DD`. `onSubmit`
   fires with the collected `AgeSignal`.
-- `<KidAskAnAdult onSent?={(info: { email: string }) => void} />` - parent-email capture with a built-in send
-  (verified parental consent). `onSent` fires after the consent email goes out.
+- `<KidAskAnAdult onSent?={(info: { email: string }) => void} />` - the parent step (verified parental consent): a QR
+  code and a code a grownup who is with the player can use on their own phone, and the parent-email form with a built-in
+  send. The code stays until the grownup answers, even after the email goes out. `onSent` fires after the consent email
+  goes out; a grownup who approves by QR code or code passes the gate without it.
 - `<KidVerifyAge onSent?={(info: { email: string }) => void} />` - for an adults-only product: emails the player a
   link to verify their age on k-ID. `onSent` fires after the email goes out.
 
@@ -281,11 +286,13 @@ For the settings menu, `<KidPermissionSettings />` (inside `<KidSettingsProvider
 Hold each value in your own state and feed it as the matching `<KidSessionProvider>` prop; our components fill
 anything you omit. Read and drive the flow with hooks:
 
-- `useKidAgeGate()` -> `{ status, challengeId, challengeKind, sessionId, error, requirements, submit }`.
-  `requirements` carries the jurisdiction's `digitalConsentAge`, `civilAge`, `minimumAge` and `accessAge`. `status`
-  is `'running' | 'pending' | 'pass' | 'prohibited' | 'fail' | 'error'`. `challengeKind` is `'parentalConsent'` when
-  the email goes to a parent and `'ageAssurance'` when it goes to the player, or `null` before there is a challenge.
-  `submit()` sends the challenge email (only after the check has produced a challenge) and is re-callable to re-send.
+- `useKidAgeGate()` -> `{ status, challengeId, challengeKind, sessionId, error, requirements, submit, parentCode,
+  refreshParentCode }`. `requirements` carries the jurisdiction's `digitalConsentAge`, `civilAge`, `minimumAge` and
+  `accessAge`. `status` is `'running' | 'pending' | 'pass' | 'prohibited' | 'fail' | 'error'`. `challengeKind` is
+  `'parentalConsent'` when the email goes to a parent and `'ageAssurance'` when it goes to the player, or `null` before
+  there is a challenge. `submit()` sends the challenge email (only after the check has produced a challenge) and is
+  re-callable to re-send. `parentCode` is set from the moment the challenge exists until it is approved or ends, and is
+  `null` after a resume; see [A grownup with the player](#a-grownup-with-the-player).
 - `useKidSession()` -> `{ session, permissions, sessionId, isLoaded, ageVerification, verifyAge, refresh }`.
   `permissions` is a name -> enabled map; `ageVerification` is `{ verifiedAge, verifiedAt }` once the player has proven
   an age (`verifiedAge` counts birthdays since), else `null`; `refresh()` re-reads the session (cheap - an unchanged
@@ -302,20 +309,24 @@ anything you omit. Read and drive the flow with hooks:
 - `useKidChallenge()` -> `{ challengeId, status, expiresAt }` - the raw challenge status, for a custom waiting screen.
   `expiresAt` is only set when the challenge has a deadline, like Indonesia's 24-hour consent window, and is `null`
   otherwise. Once it passes, the flow moves to `fail`; remount the provider to ask again.
-- `useKidPermissionSettings()` (in `<KidSettingsProvider>`) ->
-  `{ permissions, isLoaded, error, change, hasApproverEmail, upgrade, challenge, refresh }`. Branch each
-  `permissions[]` entry on `managedBy`: `PLAYER` -> `change(name, enabled)` (opt-in/opt-out), except a `PLAYER` entry
-  with a `verifiedAgeThreshold` that is off: ask for it on its own with `upgrade([name])`, which turns it on when the
-  player's verified age already covers it and otherwise returns `invalid_request` because an age check is needed; call
-  it again with the player's own email (never the grownup's), `upgrade([name], playerEmail)`, and k-ID emails the
-  player a link to verify their age; `GUARDIAN` -> collect a set and `upgrade(names)` (one request, emailed to the
-  player's grownup); `PROHIBITED` -> hide it. When `hasApproverEmail` is false, ask for the grownup's email and pass it
-  as `upgrade(names, approverEmail)`; `<KidSettings>` does this for you. `challenge`
-  (`{ status, permissions, challengeId, challengeKind }`) is the in-flight ask, for a custom waiting view;
-  `challengeKind` is `'parentalConsent'` while it waits on the grownup and `'ageAssurance'` while it waits on the
-  player's own age check, and `null` until known. `challenge.status` is `'error'` when the request fails to send, and
-  `'fail'` when the challenge fails, expires, or passes with requested permissions still off. `change` / `upgrade`
-  return `{ ok, error? }` (see [Errors](#errors)).
+- `useKidPermissionSettings()` (in `<KidSettingsProvider>`) -> `{ permissions, isLoaded, error, change,
+  hasApproverEmail, upgrade, challenge, refreshParentCode, refresh }`. Branch each `permissions[]` entry on `managedBy`:
+  `PLAYER` -> `change(name, enabled)` (opt-in/opt-out), except a `PLAYER` entry with a `verifiedAgeThreshold` that is
+  off: ask for it on its own with `upgrade([name])`, which turns it on when the player's verified age already covers it
+  and otherwise returns `invalid_request` because an age check is needed; call it again with the player's own email
+  (never the grownup's), `upgrade([name], playerEmail)`, and k-ID emails the player a link to verify their age;
+  `GUARDIAN` -> collect a set and `upgrade(names)` (one request, emailed to the player's grownup); `PROHIBITED` -> hide
+  it. When `hasApproverEmail` is false, `upgrade(names)` without an email shows a code, and calling it again with an
+  email, `upgrade(names, approverEmail)`, sends the request too; `<KidSettings>` does this for you.
+  If the email fails for a request with a code, `upgrade` returns the error and the request stays pending with its
+  code; call it again with the same permissions to retry the email.
+  `challenge` (`{
+  status, permissions, challengeId, challengeKind, parentCode }`) is the in-flight ask, for a custom waiting view;
+  `parentCode` is set while it waits on the grownup and has a code (see [A grownup with the
+  player](#a-grownup-with-the-player)); `challengeKind` is `'parentalConsent'` while it waits on the grownup and
+  `'ageAssurance'` while it waits on the player's own age check, and `null` until known. `challenge.status` is
+  `'error'` when the request fails to send, and `'fail'` when the challenge fails, expires, or passes with requested
+  permissions still off. `change` / `upgrade` return `{ ok, error? }` (see [Errors](#errors)).
 
 Two steps `<KidCollectAge>` / `<KidAskAnAdult>` handle for you in Tiers 1-2, you drive yourself here:
 
@@ -324,6 +335,19 @@ Two steps `<KidCollectAge>` / `<KidAskAnAdult>` handle for you in Tiers 1-2, you
   -> `{ age }`).
 - Consent and adult verification: the `email` prop alone does not send. Once a challenge exists, set `email`, let it
   propagate, then call `submit()`.
+
+#### A grownup with the player
+
+A grownup who is with the player can approve on their own phone instead of waiting for the email. `parentCode`
+(`useKidAgeGate().parentCode`, or `challenge.parentCode` in settings) is a `ParentCode`: `{ code, url, website,
+expiresAt }`. To show it on your own screen:
+
+- Draw a QR code from `url` exactly as given, with any QR library. Don't change it: its `s=qr` tag is how k-ID counts
+  approvals that arrive by QR code.
+- Show `code` and tell the grownup to type it at `website`.
+- Check `expiresAt`. Once it has passed, call `refreshParentCode()` for a new code for the same request.
+
+Keep offering the email too.
 
 ## Styling
 
@@ -334,7 +358,7 @@ system font. `appearance.elements` overrides one element, keyed by name, with a 
 default. There are no class names or stylesheet.
 
 Element names, the `appearance.elements` keys: `card`, `title`, `label`, `input`, `button`, `muted`, `danger`, `row`,
-`pill` (`pillAsk` / `pillAdded`), `askForm`, `controlColumn`, `verifyAge`, and one per widget - `selectJurisdiction`,
+`pill` (`pillAsk` / `pillAdded`), `askForm`, `controlColumn`, `parentCode`, `verifyAge`, and one per widget - `selectJurisdiction`,
 `collectAge`, `askAnAdult`, `settings` (typed as `ElementName`, so your editor completes them).
 
 ```tsx

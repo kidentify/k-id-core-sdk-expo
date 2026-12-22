@@ -21,6 +21,7 @@ export {
   type PendingAsk,
   type SessionReread,
 } from './askWatcher'
+export { qrModules } from './parentCode'
 export { createSessionStore, type SessionStore } from './sessionStore'
 export {
   createVerifyAgeController,
@@ -39,6 +40,7 @@ export type {
   AgeGateStep,
   ChallengeKind,
   KidStatus,
+  ParentCode,
   Permission,
   RawChallengeStatus,
   Requirements,

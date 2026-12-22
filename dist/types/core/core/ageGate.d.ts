@@ -1,5 +1,5 @@
 import { type AgeSignal, type Client, type KidError, type PlatformAgeSignal } from '../client';
-import type { SessionStore } from './sessionStore';
+import { type SessionStore } from './sessionStore';
 import type { AgeGateState } from './types';
 import { type VerifyAgeController } from './verifyAge';
 export type AgeGateInputs = {
@@ -36,6 +36,11 @@ export interface AgeGateController {
     setEmail(email: string): void;
     /** Send the challenge email. Valid only after a challenge exists; re-callable to re-send a correction. */
     submit(): Promise<{
+        ok: boolean;
+        error?: KidError;
+    }>;
+    /** Replace an expired parent code with a new one for the same challenge. Valid only while `parentCode` is set. */
+    refreshParentCode(): Promise<{
         ok: boolean;
         error?: KidError;
     }>;

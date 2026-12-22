@@ -17,7 +17,17 @@
     "submit": "Envoyer la demande",
     "submitting": "Envoi en cours...",
     "error": "Nous n'avons pas pu envoyer la demande. Veuillez réessayer.",
-    "invalidEmail": "Nous n'avons pas pu envoyer la demande. Vérifiez l'adresse et réessayez."
+    "invalidEmail": "Nous n'avons pas pu envoyer la demande. Vérifiez l'adresse et réessayez.",
+    "codeTitle": "Un adulte est-il avec vous?",
+    "codeDescription": "Demandez-lui de numériser ce code QR.",
+    "codeWebsite": "Ou allez sur {website} et saisissez ce code :",
+    "codeLabel": "Code",
+    "qrCodeScreenReaderLabel": "Code QR à numériser par un adulte",
+    "codeExpiredDescription": "Ce code a expiré.",
+    "refreshCode": "Obtenir un nouveau code",
+    "refreshingCode": "Obtention d'un nouveau code...",
+    "refreshCodeError": "Nous n'avons pas pu obtenir de nouveau code. Veuillez réessayer.",
+    "or": "Ou"
   },
   "verifyAge": {
     "title": "Vérifier votre âge",

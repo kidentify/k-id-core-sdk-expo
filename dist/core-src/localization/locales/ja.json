@@ -17,7 +17,17 @@
     "submit": "リクエストを送信",
     "submitting": "送信中...",
     "error": "リクエストを送信できませんでした。もう一度お試しください。",
-    "invalidEmail": "リクエストを送信できませんでした。メールアドレスを確認して、もう一度お試しください。"
+    "invalidEmail": "リクエストを送信できませんでした。メールアドレスを確認して、もう一度お試しください。",
+    "codeTitle": "大人の人は一緒にいますか？",
+    "codeDescription": "大人の人にこのQRコードを読み取ってもらってください。",
+    "codeWebsite": "または、{website} でこのコードを入力してもらってください：",
+    "codeLabel": "コード",
+    "qrCodeScreenReaderLabel": "大人の人が読み取るQRコード",
+    "codeExpiredDescription": "このコードは有効期限が切れています。",
+    "refreshCode": "新しいコードを取得",
+    "refreshingCode": "新しいコードを取得しています...",
+    "refreshCodeError": "新しいコードを取得できませんでした。もう一度お試しください。",
+    "or": "または"
   },
   "verifyAge": {
     "title": "年齢確認",

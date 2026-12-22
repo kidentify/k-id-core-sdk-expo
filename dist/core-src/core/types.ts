@@ -20,6 +20,7 @@ export type ElementName =
   | 'pillAdded'
   | 'askForm'
   | 'controlColumn'
+  | 'parentCode'
   | 'verifyAge'
   | 'selectJurisdiction'
   | 'collectAge'
@@ -41,6 +42,18 @@ export type RawChallengeStatus = 'pending' | 'in-progress' | 'pass' | 'fail' | n
 export type AgeGateStep = 'jurisdiction' | 'age' | 'parentalConsent' | 'ageAssurance' | 'checking' | null
 
 export type ChallengeKind = 'parentalConsent' | 'ageAssurance'
+
+/** What a grownup who is with the player needs to open the challenge on their own phone. */
+export type ParentCode = {
+  /** The code the grownup types at `website`. */
+  code: string
+  /** The link to show as a QR code, exactly as received. */
+  url: string
+  /** The host of `url`, where the grownup types the code. */
+  website: string
+  /** When the code stops working; call `refreshParentCode()` once it has passed. */
+  expiresAt: string | null
+}
 
 export type Requirements = {
   shouldDisplay: boolean
@@ -65,8 +78,11 @@ export type AgeGateState = {
   rawChallengeStatus: RawChallengeStatus
   /** The challenge's deadline, or null when it has none. The flow moves to `fail` at this time. */
   expiresAt: string | null
+  /** Set while a parental consent challenge can be opened with a QR code or a code; null otherwise. */
+  parentCode: ParentCode | null
   requirements: Requirements | null
-  /** True when the email arrived via the KidSessionProvider prop, so <KidAskAnAdult> / <KidVerifyAge> self-suppress. */
+  /** True when the email arrived via the KidSessionProvider prop, so the email forms of <KidAskAnAdult> /
+   * <KidVerifyAge> self-suppress; the parent code still shows. */
   emailProvided: boolean
   /** Why the gate ended in `status === 'error'`: a k-ID API error as is, and any other failure as `unavailable`. */
   error: KidError | null

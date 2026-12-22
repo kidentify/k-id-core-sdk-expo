@@ -1,5 +1,6 @@
 import { localKidError, toKidError, type ChallengeStatus, type Client, type KidError, type Session } from '../client'
 import { createChallengeWatch } from './challengeStream'
+import type { SessionOrder } from './sessionStore'
 import type { KidStatus, RawChallengeStatus } from './types'
 
 const MIN_POLL_INTERVAL_MS = 30000
@@ -25,6 +26,11 @@ export type VerifyAgeOptions = {
   civilAge: () => Promise<number | undefined>
   /** Receives the session re-read once k-ID reports a pass. */
   onSession?: (session: Session) => void
+  /** The client's session order: the confirming read takes a ticket when sent, and reaches `onSession` only if no
+   * newer session read or write has committed meanwhile. */
+  order?: SessionOrder
+  /** Called when the confirming read was dropped as older than a commit, so the owner repairs it with a fresh read. */
+  onDropped?: () => void
   pollIntervalMs?: number
   now?: () => number
   setTimer?: (fn: () => void, ms: number) => unknown
@@ -136,9 +142,13 @@ export function createVerifyAgeController(options: VerifyAgeOptions): VerifyAgeC
     let verifiedAge: number | undefined
     let civilAge: number | undefined
     try {
+      const ticket = options.order?.take(sessionId)
       const read = await client.sessionGet(sessionId)
       if (id !== confirmation) return
-      if (read.session) onSession?.(read.session)
+      if (read.session) {
+        if (ticket === undefined || options.order?.admit(sessionId, ticket)) onSession?.(read.session)
+        else options.onDropped?.()
+      }
       verifiedAge = read.session?.ageVerification?.verifiedAge
       civilAge = await options.civilAge()
       if (id !== confirmation) return

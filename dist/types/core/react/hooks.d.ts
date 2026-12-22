@@ -1,6 +1,6 @@
 import { type AgeVerification, type KidError } from '../client';
 import type { SettingsChallengeState, VerifyAgeController, VerifyAgeState } from '../core';
-import type { ChallengeKind, KidStatus, Permission, PermissionName, RawChallengeStatus, Requirements, Session } from '../core/types';
+import type { ChallengeKind, KidStatus, ParentCode, Permission, PermissionName, RawChallengeStatus, Requirements, Session } from '../core/types';
 export type UseKidAgeGate = {
     status: KidStatus;
     challengeId: string | null;
@@ -11,6 +11,14 @@ export type UseKidAgeGate = {
     requirements: Requirements | null;
     /** Send the challenge email. Valid only after a challenge exists; re-callable to re-send a correction. */
     submit: () => Promise<{
+        ok: boolean;
+        error?: KidError;
+    }>;
+    /** What a grownup with the player needs to approve on their own phone: set from the moment the challenge exists
+     * until it is approved or ends; null after a resume. */
+    parentCode: ParentCode | null;
+    /** Replace an expired `parentCode` with a new one for the same challenge. Valid only while `parentCode` is set. */
+    refreshParentCode: () => Promise<{
         ok: boolean;
         error?: KidError;
     }>;
@@ -55,11 +63,15 @@ export type UseKidPermissionSettings = {
         ok: boolean;
         error?: KidError;
     }>;
-    /** Whether the session has an approver email. When false, collect one and pass it to `upgrade`. */
+    /** Whether the session has an approver email. When false, `upgrade` without an email shows a code instead; collect
+     * one and call `upgrade` again to email the request too. */
     hasApproverEmail: boolean;
-    /** Request grownup approval for one or more guardian-managed permissions in one request (one email). A permission
-     * with a `verifiedAgeThreshold` needs the player's own age check instead: without an email this returns
-     * `invalid_request` when that check is needed; call it again with the player's own email. */
+    /** Request grownup approval for one or more guardian-managed permissions in one request (one email). Without an
+     * email and with no linked one, the request carries a code a grownup with the player can use (`challenge.parentCode`);
+     * call it again with an email to send it. If the email fails for a request with a code, this returns the error and
+     * the request stays pending with its code; call it again with the same permissions to retry the email. A permission with a `verifiedAgeThreshold` needs the player's own age check
+     * instead: without an email this returns `invalid_request` when that check is needed; call it again with the
+     * player's own email. */
     upgrade: (names: PermissionName[], approverEmail?: string) => Promise<{
         ok: boolean;
         error?: KidError;
@@ -67,6 +79,11 @@ export type UseKidPermissionSettings = {
     /** The in-flight ask, for a custom waiting view; `challengeKind` says whether it waits on the grownup or on the
      * player's own age check. */
     challenge: SettingsChallengeState;
+    /** Replace an expired `challenge.parentCode` with a new one for the same request. Valid only while it is set. */
+    refreshParentCode: () => Promise<{
+        ok: boolean;
+        error?: KidError;
+    }>;
     refresh: () => Promise<void>;
 };
 export declare function useKidPermissionSettings(): UseKidPermissionSettings;

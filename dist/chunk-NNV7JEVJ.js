@@ -18,7 +18,17 @@ var en_default = {
     submit: "Send the request",
     submitting: "Sending...",
     error: "We could not send the request. Please try again.",
-    invalidEmail: "We could not send the request. Check the address and try again."
+    invalidEmail: "We could not send the request. Check the address and try again.",
+    codeTitle: "Is your grownup with you?",
+    codeDescription: "Ask them to scan this QR code.",
+    codeWebsite: "Or go to {website} and enter this code:",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "QR code for your grownup to scan",
+    codeExpiredDescription: "This code has expired.",
+    refreshCode: "Get a new code",
+    refreshingCode: "Getting a new code...",
+    refreshCodeError: "We could not get a new code. Please try again.",
+    or: "Or"
   },
   verifyAge: {
     title: "Verify your age",
@@ -336,4 +346,4 @@ var en = { ...en_default, permissions: en_default2 };
 export {
   en
 };
-//# sourceMappingURL=chunk-HNABDY3L.js.map
+//# sourceMappingURL=chunk-NNV7JEVJ.js.map

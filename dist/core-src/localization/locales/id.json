@@ -17,7 +17,17 @@
     "submit": "Kirim permintaan",
     "submitting": "Mengirim...",
     "error": "Kami tidak dapat mengirim permintaan. Silakan coba lagi.",
-    "invalidEmail": "Kami tidak dapat mengirim permintaan. Periksa alamatnya dan coba lagi."
+    "invalidEmail": "Kami tidak dapat mengirim permintaan. Periksa alamatnya dan coba lagi.",
+    "codeTitle": "Apakah ada orang dewasa bersama Anda?",
+    "codeDescription": "Minta mereka memindai kode QR ini.",
+    "codeWebsite": "Atau buka {website} dan masukkan kode ini:",
+    "codeLabel": "Kode",
+    "qrCodeScreenReaderLabel": "Kode QR untuk dipindai orang dewasa",
+    "codeExpiredDescription": "Kode ini sudah kedaluwarsa.",
+    "refreshCode": "Dapatkan kode baru",
+    "refreshingCode": "Mendapatkan kode baru...",
+    "refreshCodeError": "Kami tidak dapat memperoleh kode baru. Silakan coba lagi.",
+    "or": "Atau"
   },
   "verifyAge": {
     "title": "Verifikasi usia Anda",

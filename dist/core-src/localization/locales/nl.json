@@ -17,7 +17,17 @@
     "submit": "Verzoek versturen",
     "submitting": "Versturen...",
     "error": "We konden het verzoek niet versturen. Probeer het opnieuw.",
-    "invalidEmail": "We konden het verzoek niet versturen. Controleer het adres en probeer het opnieuw."
+    "invalidEmail": "We konden het verzoek niet versturen. Controleer het adres en probeer het opnieuw.",
+    "codeTitle": "Is er een volwassene bij u?",
+    "codeDescription": "Vraag die persoon om deze QR-code te scannen.",
+    "codeWebsite": "Of ga naar {website} en voer deze code in:",
+    "codeLabel": "Code",
+    "qrCodeScreenReaderLabel": "QR-code om te laten scannen door een volwassene",
+    "codeExpiredDescription": "Deze code is verlopen.",
+    "refreshCode": "Nieuwe code ophalen",
+    "refreshingCode": "Nieuwe code ophalen...",
+    "refreshCodeError": "We konden geen nieuwe code ophalen. Probeer het opnieuw.",
+    "or": "Of"
   },
   "verifyAge": {
     "title": "Verifieer uw leeftijd",

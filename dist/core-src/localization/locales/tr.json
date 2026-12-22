@@ -17,7 +17,17 @@
     "submit": "İsteği gönder",
     "submitting": "Gönderiliyor...",
     "error": "İstek gönderilemedi. Lütfen tekrar deneyin.",
-    "invalidEmail": "İstek gönderilemedi. Adresi kontrol edip tekrar deneyin."
+    "invalidEmail": "İstek gönderilemedi. Adresi kontrol edip tekrar deneyin.",
+    "codeTitle": "Yanınızda bir yetişkin var mı?",
+    "codeDescription": "Yetişkinden bu QR kodunu taramasını isteyin.",
+    "codeWebsite": "Veya {website} adresine gidip bu kodu girin:",
+    "codeLabel": "Kod",
+    "qrCodeScreenReaderLabel": "Bir yetişkinin tarayacağı QR kodu",
+    "codeExpiredDescription": "Bu kodun süresi doldu.",
+    "refreshCode": "Yeni kod al",
+    "refreshingCode": "Yeni kod alınıyor...",
+    "refreshCodeError": "Yeni kod alınamadı. Lütfen tekrar deneyin.",
+    "or": "Veya"
   },
   "verifyAge": {
     "title": "Yaşınızı doğrulayın",

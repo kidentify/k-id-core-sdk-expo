@@ -72,6 +72,15 @@ export type SendEmailResult = {
     ok: false;
     error: KidError;
 };
+/** A challenge's new code, its expiry and its link. */
+export type ChallengeOtp = Pick<Challenge, 'oneTimePassword' | 'otpExpiresAt' | 'url'>;
+export type GenerateOtpResult = {
+    ok: true;
+    otp: ChallengeOtp;
+} | {
+    ok: false;
+    error: KidError;
+};
 /** How an opened challenge stream ended: the server closed it (with its reconnect hint, if any), or the connection
  * dropped. */
 export type ChallengeStreamEnd = {
@@ -151,6 +160,8 @@ export interface Client {
     /** Send the consent request. Omit `email` to reach the challenge's existing approver (guardian upgrade on a
      * linked session). Re-callable to re-send to a still-pending challenge. */
     challengeSendEmail(challengeId: string, email?: string): Promise<SendEmailResult>;
+    /** Give a parental consent or session upgrade challenge a new code and link, once its code has expired. */
+    challengeGenerateOtp(challengeId: string): Promise<GenerateOtpResult>;
     /** Send a parent-invite challenge (VPL). Mirrors the wire; unused by the VPC flow. */
     challengeInviteParent(sessionId: string, parentEmail: string, playerName?: string): Promise<InviteParentResult>;
     /** Enable or disable a player-managed permission (opt-in/opt-out). User-recoverable failures return a code. */

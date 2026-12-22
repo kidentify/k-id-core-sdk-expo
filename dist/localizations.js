@@ -1,6 +1,6 @@
 import {
   en
-} from "./chunk-HNABDY3L.js";
+} from "./chunk-NNV7JEVJ.js";
 
 // ../core-sdk-js/src/localization/locales/ar.json
 var ar_default = {
@@ -22,7 +22,17 @@ var ar_default = {
     submit: "\u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0637\u0644\u0628",
     submitting: "\u062C\u0627\u0631\u064D \u0627\u0644\u0625\u0631\u0633\u0627\u0644...",
     error: "\u062A\u0639\u0630\u0631 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0637\u0644\u0628. \u0627\u0644\u0631\u062C\u0627\u0621 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
-    invalidEmail: "\u062A\u0639\u0630\u0631 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0637\u0644\u0628. \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649."
+    invalidEmail: "\u062A\u0639\u0630\u0631 \u0625\u0631\u0633\u0627\u0644 \u0627\u0644\u0637\u0644\u0628. \u062A\u062D\u0642\u0642 \u0645\u0646 \u0627\u0644\u0639\u0646\u0648\u0627\u0646 \u0648\u062D\u0627\u0648\u0644 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
+    codeTitle: "\u0647\u0644 \u0627\u0644\u0634\u062E\u0635 \u0627\u0644\u0628\u0627\u0644\u063A \u0645\u0639\u0643\u061F",
+    codeDescription: "\u0627\u0637\u0644\u0628 \u0645\u0646\u0647 \u0645\u0633\u062D \u0631\u0645\u0632 QR \u0647\u0630\u0627.",
+    codeWebsite: "\u0623\u0648 \u0627\u0646\u062A\u0642\u0644 \u0625\u0644\u0649 {website} \u0648\u0623\u062F\u062E\u0644 \u0647\u0630\u0627 \u0627\u0644\u0631\u0645\u0632:",
+    codeLabel: "\u0627\u0644\u0631\u0645\u0632",
+    qrCodeScreenReaderLabel: "\u0631\u0645\u0632 QR \u0644\u064A\u0645\u0633\u062D\u0647 \u0627\u0644\u0634\u062E\u0635 \u0627\u0644\u0628\u0627\u0644\u063A",
+    codeExpiredDescription: "\u0627\u0646\u062A\u0647\u062A \u0635\u0644\u0627\u062D\u064A\u0629 \u0647\u0630\u0627 \u0627\u0644\u0631\u0645\u0632.",
+    refreshCode: "\u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0631\u0645\u0632 \u062C\u062F\u064A\u062F",
+    refreshingCode: "\u062C\u0627\u0631\u064D \u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0631\u0645\u0632 \u062C\u062F\u064A\u062F...",
+    refreshCodeError: "\u062A\u0639\u0630\u0651\u0631 \u0639\u0644\u064A\u0646\u0627 \u0627\u0644\u062D\u0635\u0648\u0644 \u0639\u0644\u0649 \u0631\u0645\u0632 \u062C\u062F\u064A\u062F. \u064A\u064F\u0631\u062C\u0649 \u0627\u0644\u0645\u062D\u0627\u0648\u0644\u0629 \u0645\u0631\u0629 \u0623\u062E\u0631\u0649.",
+    or: "\u0623\u0648"
   },
   verifyAge: {
     title: "\u062A\u062D\u0642\u0642 \u0645\u0646 \u0639\u0645\u0631\u0643",
@@ -155,7 +165,17 @@ var de_default = {
     submit: "Anfrage senden",
     submitting: "Wird gesendet...",
     error: "Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.",
-    invalidEmail: "Die Anfrage konnte nicht gesendet werden. \xDCberpr\xFCfen Sie die Adresse und versuchen Sie es erneut."
+    invalidEmail: "Die Anfrage konnte nicht gesendet werden. \xDCberpr\xFCfen Sie die Adresse und versuchen Sie es erneut.",
+    codeTitle: "Ist eine erwachsene Person bei Ihnen?",
+    codeDescription: "Bitten Sie sie, diesen QR-Code zu scannen.",
+    codeWebsite: "Oder rufen Sie {website} auf und geben Sie diesen Code ein:",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "QR-Code zum Scannen f\xFCr die erwachsene Person",
+    codeExpiredDescription: "Dieser Code ist abgelaufen.",
+    refreshCode: "Neuen Code anfordern",
+    refreshingCode: "Neuer Code wird angefordert...",
+    refreshCodeError: "Wir konnten keinen neuen Code anfordern. Bitte versuchen Sie es erneut.",
+    or: "Oder"
   },
   verifyAge: {
     title: "Alter verifizieren",
@@ -288,7 +308,17 @@ var en_GB_default = {
     submit: "Send the request",
     submitting: "Sending...",
     error: "We could not send the request. Please try again.",
-    invalidEmail: "We could not send the request. Check the address and try again."
+    invalidEmail: "We could not send the request. Check the address and try again.",
+    codeTitle: "Is your grownup with you?",
+    codeDescription: "Ask them to scan this QR code.",
+    codeWebsite: "Or go to {website} and enter this code:",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "QR code for your grownup to scan",
+    codeExpiredDescription: "This code has expired.",
+    refreshCode: "Get a new code",
+    refreshingCode: "Getting a new code...",
+    refreshCodeError: "We could not get a new code. Please try again.",
+    or: "Or"
   },
   verifyAge: {
     title: "Verify your age",
@@ -421,7 +451,17 @@ var es_MX_default = {
     submit: "Enviar la solicitud",
     submitting: "Enviando...",
     error: "No pudimos enviar la solicitud. Por favor, int\xE9ntalo de nuevo.",
-    invalidEmail: "No pudimos enviar la solicitud. Revisa la direcci\xF3n e int\xE9ntalo de nuevo."
+    invalidEmail: "No pudimos enviar la solicitud. Revisa la direcci\xF3n e int\xE9ntalo de nuevo.",
+    codeTitle: "\xBFEst\xE1 un adulto contigo?",
+    codeDescription: "P\xEDdele que escanee este c\xF3digo QR.",
+    codeWebsite: "O ve a {website} e ingresa este c\xF3digo:",
+    codeLabel: "C\xF3digo",
+    qrCodeScreenReaderLabel: "C\xF3digo QR para que lo escanee un adulto",
+    codeExpiredDescription: "Este c\xF3digo expir\xF3.",
+    refreshCode: "Obtener un c\xF3digo nuevo",
+    refreshingCode: "Obteniendo un c\xF3digo nuevo...",
+    refreshCodeError: "No pudimos obtener un c\xF3digo nuevo. Int\xE9ntalo de nuevo.",
+    or: "O"
   },
   verifyAge: {
     title: "Verifica tu edad",
@@ -554,7 +594,17 @@ var es_default = {
     submit: "Enviar la solicitud",
     submitting: "Enviando...",
     error: "No pudimos enviar la solicitud. Int\xE9ntalo de nuevo.",
-    invalidEmail: "No pudimos enviar la solicitud. Revisa la direcci\xF3n e int\xE9ntalo de nuevo."
+    invalidEmail: "No pudimos enviar la solicitud. Revisa la direcci\xF3n e int\xE9ntalo de nuevo.",
+    codeTitle: "\xBFEst\xE1 un adulto contigo?",
+    codeDescription: "P\xEDdele que escanee este c\xF3digo QR.",
+    codeWebsite: "O ve a {website} e introduce este c\xF3digo:",
+    codeLabel: "C\xF3digo",
+    qrCodeScreenReaderLabel: "C\xF3digo QR para que lo escanee un adulto",
+    codeExpiredDescription: "Este c\xF3digo ha caducado.",
+    refreshCode: "Obtener un c\xF3digo nuevo",
+    refreshingCode: "Obteniendo un c\xF3digo nuevo...",
+    refreshCodeError: "No pudimos obtener un c\xF3digo nuevo. Int\xE9ntalo de nuevo.",
+    or: "O"
   },
   verifyAge: {
     title: "Verifica tu edad",
@@ -687,7 +737,17 @@ var fr_CA_default = {
     submit: "Envoyer la demande",
     submitting: "Envoi en cours...",
     error: "Nous n'avons pas pu envoyer la demande. Veuillez r\xE9essayer.",
-    invalidEmail: "Nous n'avons pas pu envoyer la demande. V\xE9rifiez l'adresse et r\xE9essayez."
+    invalidEmail: "Nous n'avons pas pu envoyer la demande. V\xE9rifiez l'adresse et r\xE9essayez.",
+    codeTitle: "Un adulte est-il avec vous?",
+    codeDescription: "Demandez-lui de num\xE9riser ce code QR.",
+    codeWebsite: "Ou allez sur {website} et saisissez ce code :",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "Code QR \xE0 num\xE9riser par un adulte",
+    codeExpiredDescription: "Ce code a expir\xE9.",
+    refreshCode: "Obtenir un nouveau code",
+    refreshingCode: "Obtention d'un nouveau code...",
+    refreshCodeError: "Nous n'avons pas pu obtenir de nouveau code. Veuillez r\xE9essayer.",
+    or: "Ou"
   },
   verifyAge: {
     title: "V\xE9rifier votre \xE2ge",
@@ -820,7 +880,17 @@ var fr_default = {
     submit: "Envoyer la demande",
     submitting: "Envoi en cours...",
     error: "Nous n'avons pas pu envoyer la demande. Veuillez r\xE9essayer.",
-    invalidEmail: "Nous n'avons pas pu envoyer la demande. V\xE9rifiez l'adresse et r\xE9essayez."
+    invalidEmail: "Nous n'avons pas pu envoyer la demande. V\xE9rifiez l'adresse et r\xE9essayez.",
+    codeTitle: "Un adulte est-il avec vous ?",
+    codeDescription: "Demandez-lui de scanner ce code QR.",
+    codeWebsite: "Ou allez sur {website} et saisissez ce code :",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "Code QR \xE0 scanner par un adulte",
+    codeExpiredDescription: "Ce code a expir\xE9.",
+    refreshCode: "Obtenir un nouveau code",
+    refreshingCode: "Obtention d'un nouveau code...",
+    refreshCodeError: "Nous n'avons pas pu obtenir de nouveau code. Veuillez r\xE9essayer.",
+    or: "Ou"
   },
   verifyAge: {
     title: "V\xE9rifier votre \xE2ge",
@@ -953,7 +1023,17 @@ var hi_default = {
     submit: "\u0905\u0928\u0941\u0930\u094B\u0927 \u092D\u0947\u091C\u0947\u0902",
     submitting: "\u092D\u0947\u091C\u093E \u091C\u093E \u0930\u0939\u093E \u0939\u0948...",
     error: "\u0939\u092E \u0905\u0928\u0941\u0930\u094B\u0927 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C \u0938\u0915\u0947\u0964 \u0915\u0943\u092A\u092F\u093E \u092A\u0941\u0928\u0903 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964",
-    invalidEmail: "\u0939\u092E \u0905\u0928\u0941\u0930\u094B\u0927 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C \u0938\u0915\u0947\u0964 \u092A\u0924\u093E \u091C\u093E\u0901\u091A\u0947\u0902 \u0914\u0930 \u092B\u093F\u0930 \u0938\u0947 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964"
+    invalidEmail: "\u0939\u092E \u0905\u0928\u0941\u0930\u094B\u0927 \u0928\u0939\u0940\u0902 \u092D\u0947\u091C \u0938\u0915\u0947\u0964 \u092A\u0924\u093E \u091C\u093E\u0901\u091A\u0947\u0902 \u0914\u0930 \u092B\u093F\u0930 \u0938\u0947 \u092A\u094D\u0930\u092F\u093E\u0938 \u0915\u0930\u0947\u0902\u0964",
+    codeTitle: "\u0915\u094D\u092F\u093E \u0915\u094B\u0908 \u092C\u0921\u093C\u093E \u0906\u092A\u0915\u0947 \u0938\u093E\u0925 \u0939\u0948?",
+    codeDescription: "\u0909\u0928\u0938\u0947 \u092F\u0939 QR \u0915\u094B\u0921 \u0938\u094D\u0915\u0948\u0928 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F \u0915\u0939\u0947\u0902\u0964",
+    codeWebsite: "\u092F\u093E {website} \u092A\u0930 \u091C\u093E\u0915\u0930 \u092F\u0939 \u0915\u094B\u0921 \u0926\u0930\u094D\u091C \u0915\u0930\u0947\u0902:",
+    codeLabel: "\u0915\u094B\u0921",
+    qrCodeScreenReaderLabel: "\u0915\u093F\u0938\u0940 \u092C\u0921\u093C\u0947 \u0915\u0947 \u0938\u094D\u0915\u0948\u0928 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093F\u090F QR \u0915\u094B\u0921",
+    codeExpiredDescription: "\u0907\u0938 \u0915\u094B\u0921 \u0915\u0940 \u0938\u092E\u092F-\u0938\u0940\u092E\u093E \u0916\u0924\u094D\u092E \u0939\u094B \u0917\u0908 \u0939\u0948\u0964",
+    refreshCode: "\u0928\u092F\u093E \u0915\u094B\u0921 \u092A\u093E\u090F\u0902",
+    refreshingCode: "\u0928\u092F\u093E \u0915\u094B\u0921 \u092A\u093E\u092F\u093E \u091C\u093E \u0930\u0939\u093E \u0939\u0948...",
+    refreshCodeError: "\u0939\u092E \u0928\u092F\u093E \u0915\u094B\u0921 \u0928\u0939\u0940\u0902 \u092A\u093E \u0938\u0915\u0947\u0964 \u0915\u0943\u092A\u092F\u093E \u092B\u093F\u0930 \u0938\u0947 \u0915\u094B\u0936\u093F\u0936 \u0915\u0930\u0947\u0902\u0964",
+    or: "\u092F\u093E"
   },
   verifyAge: {
     title: "\u0905\u092A\u0928\u0940 \u0909\u092E\u094D\u0930 \u0915\u0940 \u092A\u0941\u0937\u094D\u091F\u093F \u0915\u0930\u0947\u0902",
@@ -1086,7 +1166,17 @@ var id_default = {
     submit: "Kirim permintaan",
     submitting: "Mengirim...",
     error: "Kami tidak dapat mengirim permintaan. Silakan coba lagi.",
-    invalidEmail: "Kami tidak dapat mengirim permintaan. Periksa alamatnya dan coba lagi."
+    invalidEmail: "Kami tidak dapat mengirim permintaan. Periksa alamatnya dan coba lagi.",
+    codeTitle: "Apakah ada orang dewasa bersama Anda?",
+    codeDescription: "Minta mereka memindai kode QR ini.",
+    codeWebsite: "Atau buka {website} dan masukkan kode ini:",
+    codeLabel: "Kode",
+    qrCodeScreenReaderLabel: "Kode QR untuk dipindai orang dewasa",
+    codeExpiredDescription: "Kode ini sudah kedaluwarsa.",
+    refreshCode: "Dapatkan kode baru",
+    refreshingCode: "Mendapatkan kode baru...",
+    refreshCodeError: "Kami tidak dapat memperoleh kode baru. Silakan coba lagi.",
+    or: "Atau"
   },
   verifyAge: {
     title: "Verifikasi usia Anda",
@@ -1219,7 +1309,17 @@ var it_default = {
     submit: "Invia la richiesta",
     submitting: "Invio in corso...",
     error: "Non \xE8 stato possibile inviare la richiesta. Riprova.",
-    invalidEmail: "Non \xE8 stato possibile inviare la richiesta. Controlla l'indirizzo e riprova."
+    invalidEmail: "Non \xE8 stato possibile inviare la richiesta. Controlla l'indirizzo e riprova.",
+    codeTitle: "C'\xE8 un adulto con te?",
+    codeDescription: "Chiedigli di scansionare questo codice QR.",
+    codeWebsite: "Oppure vai su {website} e inserisci questo codice:",
+    codeLabel: "Codice",
+    qrCodeScreenReaderLabel: "Codice QR da far scansionare a un adulto",
+    codeExpiredDescription: "Questo codice \xE8 scaduto.",
+    refreshCode: "Ottieni un nuovo codice",
+    refreshingCode: "Recupero di un nuovo codice...",
+    refreshCodeError: "Non \xE8 stato possibile ottenere un nuovo codice. Riprova.",
+    or: "Oppure"
   },
   verifyAge: {
     title: "Verifica la tua et\xE0",
@@ -1352,7 +1452,17 @@ var ja_default = {
     submit: "\u30EA\u30AF\u30A8\u30B9\u30C8\u3092\u9001\u4FE1",
     submitting: "\u9001\u4FE1\u4E2D...",
     error: "\u30EA\u30AF\u30A8\u30B9\u30C8\u3092\u9001\u4FE1\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
-    invalidEmail: "\u30EA\u30AF\u30A8\u30B9\u30C8\u3092\u9001\u4FE1\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u3001\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002"
+    invalidEmail: "\u30EA\u30AF\u30A8\u30B9\u30C8\u3092\u9001\u4FE1\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u78BA\u8A8D\u3057\u3066\u3001\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
+    codeTitle: "\u5927\u4EBA\u306E\u4EBA\u306F\u4E00\u7DD2\u306B\u3044\u307E\u3059\u304B\uFF1F",
+    codeDescription: "\u5927\u4EBA\u306E\u4EBA\u306B\u3053\u306EQR\u30B3\u30FC\u30C9\u3092\u8AAD\u307F\u53D6\u3063\u3066\u3082\u3089\u3063\u3066\u304F\u3060\u3055\u3044\u3002",
+    codeWebsite: "\u307E\u305F\u306F\u3001{website} \u3067\u3053\u306E\u30B3\u30FC\u30C9\u3092\u5165\u529B\u3057\u3066\u3082\u3089\u3063\u3066\u304F\u3060\u3055\u3044\uFF1A",
+    codeLabel: "\u30B3\u30FC\u30C9",
+    qrCodeScreenReaderLabel: "\u5927\u4EBA\u306E\u4EBA\u304C\u8AAD\u307F\u53D6\u308BQR\u30B3\u30FC\u30C9",
+    codeExpiredDescription: "\u3053\u306E\u30B3\u30FC\u30C9\u306F\u6709\u52B9\u671F\u9650\u304C\u5207\u308C\u3066\u3044\u307E\u3059\u3002",
+    refreshCode: "\u65B0\u3057\u3044\u30B3\u30FC\u30C9\u3092\u53D6\u5F97",
+    refreshingCode: "\u65B0\u3057\u3044\u30B3\u30FC\u30C9\u3092\u53D6\u5F97\u3057\u3066\u3044\u307E\u3059...",
+    refreshCodeError: "\u65B0\u3057\u3044\u30B3\u30FC\u30C9\u3092\u53D6\u5F97\u3067\u304D\u307E\u305B\u3093\u3067\u3057\u305F\u3002\u3082\u3046\u4E00\u5EA6\u304A\u8A66\u3057\u304F\u3060\u3055\u3044\u3002",
+    or: "\u307E\u305F\u306F"
   },
   verifyAge: {
     title: "\u5E74\u9F62\u78BA\u8A8D",
@@ -1485,7 +1595,17 @@ var ko_default = {
     submit: "\uC694\uCCAD \uBCF4\uB0B4\uAE30",
     submitting: "\uBCF4\uB0B4\uB294 \uC911...",
     error: "\uC694\uCCAD\uC744 \uBCF4\uB0B4\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.",
-    invalidEmail: "\uC694\uCCAD\uC744 \uBCF4\uB0B4\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC8FC\uC18C\uB97C \uD655\uC778\uD558\uACE0 \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694."
+    invalidEmail: "\uC694\uCCAD\uC744 \uBCF4\uB0B4\uC9C0 \uBABB\uD588\uC5B4\uC694. \uC8FC\uC18C\uB97C \uD655\uC778\uD558\uACE0 \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.",
+    codeTitle: "\uC5B4\uB978\uC774 \uC606\uC5D0 \uACC4\uC2E0\uAC00\uC694?",
+    codeDescription: "\uC5B4\uB978\uC5D0\uAC8C \uC774 QR \uCF54\uB4DC\uB97C \uC2A4\uCE94\uD574 \uB2EC\uB77C\uACE0 \uD558\uC138\uC694.",
+    codeWebsite: "\uB610\uB294 {website}\uC5D0\uC11C \uC774 \uCF54\uB4DC\uB97C \uC785\uB825\uD558\uBA74 \uB3FC\uC694:",
+    codeLabel: "\uCF54\uB4DC",
+    qrCodeScreenReaderLabel: "\uC5B4\uB978\uC774 \uC2A4\uCE94\uD560 QR \uCF54\uB4DC",
+    codeExpiredDescription: "\uC774 \uCF54\uB4DC\uB294 \uB9CC\uB8CC\uB418\uC5C8\uC5B4\uC694.",
+    refreshCode: "\uC0C8 \uCF54\uB4DC \uBC1B\uAE30",
+    refreshingCode: "\uC0C8 \uCF54\uB4DC\uB97C \uBC1B\uB294 \uC911...",
+    refreshCodeError: "\uC0C8 \uCF54\uB4DC\uB97C \uBC1B\uC9C0 \uBABB\uD588\uC5B4\uC694. \uB2E4\uC2DC \uC2DC\uB3C4\uD574 \uC8FC\uC138\uC694.",
+    or: "\uB610\uB294"
   },
   verifyAge: {
     title: "\uC5F0\uB839 \uC778\uC99D",
@@ -1618,7 +1738,17 @@ var ms_default = {
     submit: "Hantar permintaan",
     submitting: "Menghantar...",
     error: "Kami tidak dapat menghantar permintaan. Sila cuba lagi.",
-    invalidEmail: "Kami tidak dapat menghantar permintaan. Semak alamat dan cuba lagi."
+    invalidEmail: "Kami tidak dapat menghantar permintaan. Semak alamat dan cuba lagi.",
+    codeTitle: "Adakah orang dewasa bersama anda?",
+    codeDescription: "Minta mereka mengimbas kod QR ini.",
+    codeWebsite: "Atau pergi ke {website} dan masukkan kod ini:",
+    codeLabel: "Kod",
+    qrCodeScreenReaderLabel: "Kod QR untuk diimbas oleh orang dewasa",
+    codeExpiredDescription: "Kod ini telah tamat tempoh.",
+    refreshCode: "Dapatkan kod baharu",
+    refreshingCode: "Mendapatkan kod baharu...",
+    refreshCodeError: "Kami tidak dapat mendapatkan kod baharu. Sila cuba lagi.",
+    or: "Atau"
   },
   verifyAge: {
     title: "Sahkan umur anda",
@@ -1751,7 +1881,17 @@ var nl_default = {
     submit: "Verzoek versturen",
     submitting: "Versturen...",
     error: "We konden het verzoek niet versturen. Probeer het opnieuw.",
-    invalidEmail: "We konden het verzoek niet versturen. Controleer het adres en probeer het opnieuw."
+    invalidEmail: "We konden het verzoek niet versturen. Controleer het adres en probeer het opnieuw.",
+    codeTitle: "Is er een volwassene bij u?",
+    codeDescription: "Vraag die persoon om deze QR-code te scannen.",
+    codeWebsite: "Of ga naar {website} en voer deze code in:",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "QR-code om te laten scannen door een volwassene",
+    codeExpiredDescription: "Deze code is verlopen.",
+    refreshCode: "Nieuwe code ophalen",
+    refreshingCode: "Nieuwe code ophalen...",
+    refreshCodeError: "We konden geen nieuwe code ophalen. Probeer het opnieuw.",
+    or: "Of"
   },
   verifyAge: {
     title: "Verifieer uw leeftijd",
@@ -1884,7 +2024,17 @@ var pt_BR_default = {
     submit: "Enviar a solicita\xE7\xE3o",
     submitting: "Enviando...",
     error: "N\xE3o foi poss\xEDvel enviar a solicita\xE7\xE3o. Tente novamente.",
-    invalidEmail: "N\xE3o foi poss\xEDvel enviar a solicita\xE7\xE3o. Verifique o endere\xE7o e tente novamente."
+    invalidEmail: "N\xE3o foi poss\xEDvel enviar a solicita\xE7\xE3o. Verifique o endere\xE7o e tente novamente.",
+    codeTitle: "Tem um adulto com voc\xEA?",
+    codeDescription: "Pe\xE7a para essa pessoa escanear este QR code.",
+    codeWebsite: "Ou acesse {website} e digite este c\xF3digo:",
+    codeLabel: "C\xF3digo",
+    qrCodeScreenReaderLabel: "QR code para um adulto escanear",
+    codeExpiredDescription: "Este c\xF3digo expirou.",
+    refreshCode: "Gerar um novo c\xF3digo",
+    refreshingCode: "Gerando um novo c\xF3digo...",
+    refreshCodeError: "N\xE3o foi poss\xEDvel gerar um novo c\xF3digo. Tente novamente.",
+    or: "Ou"
   },
   verifyAge: {
     title: "Verifique sua idade",
@@ -2017,7 +2167,17 @@ var pt_default = {
     submit: "Enviar o pedido",
     submitting: "A enviar...",
     error: "N\xE3o foi poss\xEDvel enviar o pedido. Tente novamente.",
-    invalidEmail: "N\xE3o foi poss\xEDvel enviar o pedido. Verifique o endere\xE7o e tente novamente."
+    invalidEmail: "N\xE3o foi poss\xEDvel enviar o pedido. Verifique o endere\xE7o e tente novamente.",
+    codeTitle: "Est\xE1 um adulto consigo?",
+    codeDescription: "Pe\xE7a a essa pessoa para digitalizar este c\xF3digo QR.",
+    codeWebsite: "Ou v\xE1 a {website} e introduza este c\xF3digo:",
+    codeLabel: "C\xF3digo",
+    qrCodeScreenReaderLabel: "C\xF3digo QR para um adulto digitalizar",
+    codeExpiredDescription: "Este c\xF3digo expirou.",
+    refreshCode: "Obter um novo c\xF3digo",
+    refreshingCode: "A obter um novo c\xF3digo...",
+    refreshCodeError: "N\xE3o foi poss\xEDvel obter um novo c\xF3digo. Tente novamente.",
+    or: "Ou"
   },
   verifyAge: {
     title: "Verifique a sua idade",
@@ -2150,7 +2310,17 @@ var ru_default = {
     submit: "\u041E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u043F\u0440\u043E\u0441",
     submitting: "\u041E\u0442\u043F\u0440\u0430\u0432\u043A\u0430...",
     error: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u043F\u0440\u043E\u0441. \u041F\u043E\u0436\u0430\u043B\u0443\u0439\u0441\u0442\u0430, \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443.",
-    invalidEmail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u043F\u0440\u043E\u0441. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0430\u0434\u0440\u0435\u0441 \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443."
+    invalidEmail: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043E\u0442\u043F\u0440\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u043F\u0440\u043E\u0441. \u041F\u0440\u043E\u0432\u0435\u0440\u044C\u0442\u0435 \u0430\u0434\u0440\u0435\u0441 \u0438 \u043F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u0435 \u043F\u043E\u043F\u044B\u0442\u043A\u0443.",
+    codeTitle: "\u0412\u0437\u0440\u043E\u0441\u043B\u044B\u0439 \u0440\u044F\u0434\u043E\u043C \u0441 \u0432\u0430\u043C\u0438?",
+    codeDescription: "\u041F\u043E\u043F\u0440\u043E\u0441\u0438\u0442\u0435 \u0432\u0437\u0440\u043E\u0441\u043B\u043E\u0433\u043E \u043E\u0442\u0441\u043A\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u044D\u0442\u043E\u0442 QR-\u043A\u043E\u0434.",
+    codeWebsite: "\u0418\u043B\u0438 \u043E\u0442\u043A\u0440\u043E\u0439\u0442\u0435 {website} \u0438 \u0432\u0432\u0435\u0434\u0438\u0442\u0435 \u044D\u0442\u043E\u0442 \u043A\u043E\u0434:",
+    codeLabel: "\u041A\u043E\u0434",
+    qrCodeScreenReaderLabel: "QR-\u043A\u043E\u0434, \u043A\u043E\u0442\u043E\u0440\u044B\u0439 \u0434\u043E\u043B\u0436\u0435\u043D \u043E\u0442\u0441\u043A\u0430\u043D\u0438\u0440\u043E\u0432\u0430\u0442\u044C \u0432\u0437\u0440\u043E\u0441\u043B\u044B\u0439",
+    codeExpiredDescription: "\u0421\u0440\u043E\u043A \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u044D\u0442\u043E\u0433\u043E \u043A\u043E\u0434\u0430 \u0438\u0441\u0442\u0451\u043A.",
+    refreshCode: "\u041F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u043D\u043E\u0432\u044B\u0439 \u043A\u043E\u0434",
+    refreshingCode: "\u041F\u043E\u043B\u0443\u0447\u0430\u0435\u043C \u043D\u043E\u0432\u044B\u0439 \u043A\u043E\u0434...",
+    refreshCodeError: "\u041D\u0435 \u0443\u0434\u0430\u043B\u043E\u0441\u044C \u043F\u043E\u043B\u0443\u0447\u0438\u0442\u044C \u043D\u043E\u0432\u044B\u0439 \u043A\u043E\u0434. \u041F\u043E\u043F\u0440\u043E\u0431\u0443\u0439\u0442\u0435 \u0435\u0449\u0451 \u0440\u0430\u0437.",
+    or: "\u0418\u043B\u0438"
   },
   verifyAge: {
     title: "\u041F\u043E\u0434\u0442\u0432\u0435\u0440\u0434\u0438\u0442\u0435 \u0432\u0430\u0448 \u0432\u043E\u0437\u0440\u0430\u0441\u0442",
@@ -2283,7 +2453,17 @@ var th_default = {
     submit: "\u0E2A\u0E48\u0E07\u0E04\u0E33\u0E02\u0E2D",
     submitting: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E2A\u0E48\u0E07...",
     error: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E2A\u0E48\u0E07\u0E04\u0E33\u0E02\u0E2D\u0E44\u0E14\u0E49 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
-    invalidEmail: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E2A\u0E48\u0E07\u0E04\u0E33\u0E02\u0E2D\u0E44\u0E14\u0E49 \u0E42\u0E1B\u0E23\u0E14\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E2D\u0E1A\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E41\u0E25\u0E49\u0E27\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07"
+    invalidEmail: "\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E2A\u0E48\u0E07\u0E04\u0E33\u0E02\u0E2D\u0E44\u0E14\u0E49 \u0E42\u0E1B\u0E23\u0E14\u0E15\u0E23\u0E27\u0E08\u0E2A\u0E2D\u0E1A\u0E17\u0E35\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E41\u0E25\u0E49\u0E27\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
+    codeTitle: "\u0E21\u0E35\u0E1C\u0E39\u0E49\u0E43\u0E2B\u0E0D\u0E48\u0E2D\u0E22\u0E39\u0E48\u0E01\u0E31\u0E1A\u0E04\u0E38\u0E13\u0E44\u0E2B\u0E21",
+    codeDescription: "\u0E02\u0E2D\u0E43\u0E2B\u0E49\u0E1C\u0E39\u0E49\u0E43\u0E2B\u0E0D\u0E48\u0E2A\u0E41\u0E01\u0E19\u0E04\u0E34\u0E27\u0E2D\u0E32\u0E23\u0E4C\u0E42\u0E04\u0E49\u0E14\u0E19\u0E35\u0E49",
+    codeWebsite: "\u0E2B\u0E23\u0E37\u0E2D\u0E44\u0E1B\u0E17\u0E35\u0E48 {website} \u0E41\u0E25\u0E49\u0E27\u0E1B\u0E49\u0E2D\u0E19\u0E23\u0E2B\u0E31\u0E2A\u0E19\u0E35\u0E49:",
+    codeLabel: "\u0E23\u0E2B\u0E31\u0E2A",
+    qrCodeScreenReaderLabel: "\u0E04\u0E34\u0E27\u0E2D\u0E32\u0E23\u0E4C\u0E42\u0E04\u0E49\u0E14\u0E2A\u0E33\u0E2B\u0E23\u0E31\u0E1A\u0E43\u0E2B\u0E49\u0E1C\u0E39\u0E49\u0E43\u0E2B\u0E0D\u0E48\u0E2A\u0E41\u0E01\u0E19",
+    codeExpiredDescription: "\u0E23\u0E2B\u0E31\u0E2A\u0E19\u0E35\u0E49\u0E2B\u0E21\u0E14\u0E2D\u0E32\u0E22\u0E38\u0E41\u0E25\u0E49\u0E27",
+    refreshCode: "\u0E23\u0E31\u0E1A\u0E23\u0E2B\u0E31\u0E2A\u0E43\u0E2B\u0E21\u0E48",
+    refreshingCode: "\u0E01\u0E33\u0E25\u0E31\u0E07\u0E23\u0E31\u0E1A\u0E23\u0E2B\u0E31\u0E2A\u0E43\u0E2B\u0E21\u0E48...",
+    refreshCodeError: "\u0E40\u0E23\u0E32\u0E44\u0E21\u0E48\u0E2A\u0E32\u0E21\u0E32\u0E23\u0E16\u0E23\u0E31\u0E1A\u0E23\u0E2B\u0E31\u0E2A\u0E43\u0E2B\u0E21\u0E48\u0E44\u0E14\u0E49 \u0E42\u0E1B\u0E23\u0E14\u0E25\u0E2D\u0E07\u0E2D\u0E35\u0E01\u0E04\u0E23\u0E31\u0E49\u0E07",
+    or: "\u0E2B\u0E23\u0E37\u0E2D"
   },
   verifyAge: {
     title: "\u0E22\u0E37\u0E19\u0E22\u0E31\u0E19\u0E2D\u0E32\u0E22\u0E38\u0E02\u0E2D\u0E07\u0E04\u0E38\u0E13",
@@ -2416,7 +2596,17 @@ var tr_default = {
     submit: "\u0130ste\u011Fi g\xF6nder",
     submitting: "G\xF6nderiliyor...",
     error: "\u0130stek g\xF6nderilemedi. L\xFCtfen tekrar deneyin.",
-    invalidEmail: "\u0130stek g\xF6nderilemedi. Adresi kontrol edip tekrar deneyin."
+    invalidEmail: "\u0130stek g\xF6nderilemedi. Adresi kontrol edip tekrar deneyin.",
+    codeTitle: "Yan\u0131n\u0131zda bir yeti\u015Fkin var m\u0131?",
+    codeDescription: "Yeti\u015Fkinden bu QR kodunu taramas\u0131n\u0131 isteyin.",
+    codeWebsite: "Veya {website} adresine gidip bu kodu girin:",
+    codeLabel: "Kod",
+    qrCodeScreenReaderLabel: "Bir yeti\u015Fkinin tarayaca\u011F\u0131 QR kodu",
+    codeExpiredDescription: "Bu kodun s\xFCresi doldu.",
+    refreshCode: "Yeni kod al",
+    refreshingCode: "Yeni kod al\u0131n\u0131yor...",
+    refreshCodeError: "Yeni kod al\u0131namad\u0131. L\xFCtfen tekrar deneyin.",
+    or: "Veya"
   },
   verifyAge: {
     title: "Ya\u015F\u0131n\u0131z\u0131 do\u011Frulay\u0131n",
@@ -2549,7 +2739,17 @@ var zh_Hant_default = {
     submit: "\u50B3\u9001\u8ACB\u6C42",
     submitting: "\u50B3\u9001\u4E2D...",
     error: "\u7121\u6CD5\u50B3\u9001\u8ACB\u6C42\u3002\u8ACB\u518D\u8A66\u4E00\u6B21\u3002",
-    invalidEmail: "\u7121\u6CD5\u50B3\u9001\u8ACB\u6C42\u3002\u8ACB\u6AA2\u67E5\u5730\u5740\u5F8C\u518D\u8A66\u4E00\u6B21\u3002"
+    invalidEmail: "\u7121\u6CD5\u50B3\u9001\u8ACB\u6C42\u3002\u8ACB\u6AA2\u67E5\u5730\u5740\u5F8C\u518D\u8A66\u4E00\u6B21\u3002",
+    codeTitle: "\u5927\u4EBA\u5728\u4F60\u8EAB\u908A\u55CE\uFF1F",
+    codeDescription: "\u8ACB\u5927\u4EBA\u6383\u63CF\u9019\u500B QR \u78BC\u3002",
+    codeWebsite: "\u6216\u524D\u5F80 {website} \u8F38\u5165\u9019\u500B\u9A57\u8B49\u78BC\uFF1A",
+    codeLabel: "\u9A57\u8B49\u78BC",
+    qrCodeScreenReaderLabel: "\u4F9B\u5927\u4EBA\u6383\u63CF\u7684 QR \u78BC",
+    codeExpiredDescription: "\u6B64\u9A57\u8B49\u78BC\u5DF2\u904E\u671F\u3002",
+    refreshCode: "\u53D6\u5F97\u65B0\u9A57\u8B49\u78BC",
+    refreshingCode: "\u6B63\u5728\u53D6\u5F97\u65B0\u9A57\u8B49\u78BC...",
+    refreshCodeError: "\u7121\u6CD5\u53D6\u5F97\u65B0\u9A57\u8B49\u78BC\u3002\u8ACB\u518D\u8A66\u4E00\u6B21\u3002",
+    or: "\u6216"
   },
   verifyAge: {
     title: "\u9A57\u8B49\u4F60\u7684\u5E74\u9F61",
@@ -2682,7 +2882,17 @@ var zh_default = {
     submit: "\u53D1\u9001\u8BF7\u6C42",
     submitting: "\u6B63\u5728\u53D1\u9001...",
     error: "\u65E0\u6CD5\u53D1\u9001\u8BF7\u6C42\u3002\u8BF7\u91CD\u8BD5\u3002",
-    invalidEmail: "\u65E0\u6CD5\u53D1\u9001\u8BF7\u6C42\u3002\u8BF7\u68C0\u67E5\u5730\u5740\u540E\u91CD\u8BD5\u3002"
+    invalidEmail: "\u65E0\u6CD5\u53D1\u9001\u8BF7\u6C42\u3002\u8BF7\u68C0\u67E5\u5730\u5740\u540E\u91CD\u8BD5\u3002",
+    codeTitle: "\u5927\u4EBA\u5728\u4F60\u8EAB\u8FB9\u5417\uFF1F",
+    codeDescription: "\u8BF7\u5927\u4EBA\u626B\u63CF\u8FD9\u4E2A\u4E8C\u7EF4\u7801\u3002",
+    codeWebsite: "\u6216\u8005\u524D\u5F80 {website} \u8F93\u5165\u8FD9\u4E2A\u9A8C\u8BC1\u7801\uFF1A",
+    codeLabel: "\u9A8C\u8BC1\u7801",
+    qrCodeScreenReaderLabel: "\u4F9B\u5927\u4EBA\u626B\u63CF\u7684\u4E8C\u7EF4\u7801",
+    codeExpiredDescription: "\u6B64\u9A8C\u8BC1\u7801\u5DF2\u8FC7\u671F\u3002",
+    refreshCode: "\u83B7\u53D6\u65B0\u9A8C\u8BC1\u7801",
+    refreshingCode: "\u6B63\u5728\u83B7\u53D6\u65B0\u9A8C\u8BC1\u7801...",
+    refreshCodeError: "\u65E0\u6CD5\u83B7\u53D6\u65B0\u9A8C\u8BC1\u7801\u3002\u8BF7\u91CD\u8BD5\u3002",
+    or: "\u6216"
   },
   verifyAge: {
     title: "\u9A8C\u8BC1\u4F60\u7684\u5E74\u9F84",

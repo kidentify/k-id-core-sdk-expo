@@ -17,7 +17,17 @@
     "submit": "Invia la richiesta",
     "submitting": "Invio in corso...",
     "error": "Non è stato possibile inviare la richiesta. Riprova.",
-    "invalidEmail": "Non è stato possibile inviare la richiesta. Controlla l'indirizzo e riprova."
+    "invalidEmail": "Non è stato possibile inviare la richiesta. Controlla l'indirizzo e riprova.",
+    "codeTitle": "C'è un adulto con te?",
+    "codeDescription": "Chiedigli di scansionare questo codice QR.",
+    "codeWebsite": "Oppure vai su {website} e inserisci questo codice:",
+    "codeLabel": "Codice",
+    "qrCodeScreenReaderLabel": "Codice QR da far scansionare a un adulto",
+    "codeExpiredDescription": "Questo codice è scaduto.",
+    "refreshCode": "Ottieni un nuovo codice",
+    "refreshingCode": "Recupero di un nuovo codice...",
+    "refreshCodeError": "Non è stato possibile ottenere un nuovo codice. Riprova.",
+    "or": "Oppure"
   },
   "verifyAge": {
     "title": "Verifica la tua età",

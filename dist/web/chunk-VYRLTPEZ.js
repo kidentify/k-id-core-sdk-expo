@@ -1,7 +1,3 @@
-import {
-  en
-} from "./chunk-HNABDY3L.js";
-
 // ../core-sdk-js/src/clientTrust.ts
 var webCrypto = {
   sha256: async (data) => new Uint8Array(await crypto.subtle.digest("SHA-256", new Uint8Array(data))),
@@ -408,11 +404,11 @@ function createClient(options = {}) {
     return trusted(path, { method: "GET", headers });
   }
   return {
-    async ageGateCheck(age, jurisdiction, platformAgeSignal2) {
+    async ageGateCheck(age, jurisdiction, platformAgeSignal) {
       const body = {
         ...age,
         ...jurisdiction ? { jurisdiction } : {},
-        ...platformAgeSignal2 ? { platformAgeSignal: platformAgeSignal2 } : {}
+        ...platformAgeSignal ? { platformAgeSignal } : {}
       };
       const { ok, status, data } = await post(
         "/age-gate/check",
@@ -535,6 +531,15 @@ function createClient(options = {}) {
         error: kidError(status, data, { notFound: "challengeNotFound", invalid: "challengeResolved" })
       };
     },
+    async challengeGenerateOtp(challengeId) {
+      const body = { challengeId };
+      const { ok, status, data } = await post("/challenge/generate-otp", body);
+      if (!ok) return { ok: false, error: kidError(status, data, { notFound: "challengeNotFound" }) };
+      return {
+        ok: true,
+        otp: { oneTimePassword: data.oneTimePassword, otpExpiresAt: data.otpExpiresAt, url: data.url }
+      };
+    },
     async challengeInviteParent(sessionId, parentEmail, playerName) {
       const body = { sessionId, parentEmail, ...playerName ? { playerName } : {} };
       const { ok, status, data } = await post(
@@ -609,6 +614,351 @@ function createClient(options = {}) {
     }
   };
 }
+
+// ../core-sdk-js/src/localization/locales/en.json
+var en_default = {
+  jurisdiction: {
+    label: "Where are you located?",
+    placeholder: "Select your location",
+    submit: "Continue",
+    subdivisionName: "{country} ({subdivision})"
+  },
+  age: {
+    dateOfBirthLabel: "Your date of birth",
+    ageLabel: "How old are you? ({age})",
+    submit: "Continue"
+  },
+  askAnAdult: {
+    title: "A grownup needs to say yes",
+    description: "Enter their email and we will send them a request to approve your access.",
+    emailPlaceholder: "grownup@example.com",
+    submit: "Send the request",
+    submitting: "Sending...",
+    error: "We could not send the request. Please try again.",
+    invalidEmail: "We could not send the request. Check the address and try again.",
+    codeTitle: "Is your grownup with you?",
+    codeDescription: "Ask them to scan this QR code.",
+    codeWebsite: "Or go to {website} and enter this code:",
+    codeLabel: "Code",
+    qrCodeScreenReaderLabel: "QR code for your grownup to scan",
+    codeExpiredDescription: "This code has expired.",
+    refreshCode: "Get a new code",
+    refreshingCode: "Getting a new code...",
+    refreshCodeError: "We could not get a new code. Please try again.",
+    or: "Or"
+  },
+  verifyAge: {
+    title: "Verify your age",
+    description: "Enter your email and we will send you a link to verify your age.",
+    emailPlaceholder: "you@example.com",
+    submit: "Send the link",
+    submitting: "Sending...",
+    error: "We could not send the link. Please try again.",
+    invalidEmail: "We could not send the link. Check the address and try again."
+  },
+  settings: {
+    title: "Permissions",
+    enabledLabel: "{permission}",
+    on: "On",
+    off: "Off",
+    ask: "Ask",
+    added: "Added",
+    granted: "Granted",
+    askGrownup: "Ask your grownup",
+    asking: "Asking your grownup",
+    waiting: "Waiting for your grownup to approve",
+    verifying: "Check your email to verify your age",
+    error: "Something went wrong. Please try again.",
+    ageCheckFailed: "We could not verify your age.",
+    grownupDeclined: "Your grownup did not approve this request."
+  },
+  subdivisions: {
+    "AU-ACT": "Australian Capital Territory",
+    "AU-NSW": "New South Wales",
+    "AU-NT": "Northern Territory",
+    "AU-QLD": "Queensland",
+    "AU-SA": "South Australia",
+    "AU-TAS": "Tasmania",
+    "AU-VIC": "Victoria",
+    "AU-WA": "Western Australia",
+    "CA-AB": "Alberta",
+    "CA-BC": "British Columbia",
+    "CA-MB": "Manitoba",
+    "CA-NB": "New Brunswick",
+    "CA-NS": "Nova Scotia",
+    "CA-ON": "Ontario",
+    "CA-QC": "Quebec",
+    "CA-SK": "Saskatchewan",
+    "PS-GZA": "Gaza Strip",
+    "PS-WBK": "West Bank",
+    "AE-AZ": "Abu Dhabi",
+    "AE-AJ": "Ajman",
+    "AE-DU": "Dubai",
+    "AE-FU": "Fujairah",
+    "AE-RK": "Ras al-Khaimah",
+    "AE-SH": "Sharjah",
+    "AE-UQ": "Umm al-Quwain",
+    "GB-SCT": "Scotland",
+    "US-AL": "Alabama",
+    "US-AK": "Alaska",
+    "US-AS": "American Samoa",
+    "US-AZ": "Arizona",
+    "US-AR": "Arkansas",
+    "US-CA": "California",
+    "US-CO": "Colorado",
+    "US-CT": "Connecticut",
+    "US-DE": "Delaware",
+    "US-DC": "District of Columbia",
+    "US-FL": "Florida",
+    "US-GA": "Georgia",
+    "US-GU": "Guam",
+    "US-HI": "Hawaii",
+    "US-ID": "Idaho",
+    "US-IL": "Illinois",
+    "US-IN": "Indiana",
+    "US-IA": "Iowa",
+    "US-KS": "Kansas",
+    "US-KY": "Kentucky",
+    "US-LA": "Louisiana",
+    "US-ME": "Maine",
+    "US-MD": "Maryland",
+    "US-MA": "Massachusetts",
+    "US-MI": "Michigan",
+    "US-MN": "Minnesota",
+    "US-MS": "Mississippi",
+    "US-MO": "Missouri",
+    "US-MT": "Montana",
+    "US-NE": "Nebraska",
+    "US-NV": "Nevada",
+    "US-NH": "New Hampshire",
+    "US-NJ": "New Jersey",
+    "US-NM": "New Mexico",
+    "US-NY": "New York",
+    "US-NC": "North Carolina",
+    "US-ND": "North Dakota",
+    "US-MP": "Northern Mariana Islands",
+    "US-OH": "Ohio",
+    "US-OK": "Oklahoma",
+    "US-OR": "Oregon",
+    "US-PA": "Pennsylvania",
+    "US-PR": "Puerto Rico",
+    "US-RI": "Rhode Island",
+    "US-SC": "South Carolina",
+    "US-SD": "South Dakota",
+    "US-TN": "Tennessee",
+    "US-TX": "Texas",
+    "US-UT": "Utah",
+    "US-VT": "Vermont",
+    "US-VI": "Virgin Islands",
+    "US-VA": "Virginia",
+    "US-WA": "Washington",
+    "US-WV": "West Virginia",
+    "US-WI": "Wisconsin",
+    "US-WY": "Wyoming"
+  }
+};
+
+// ../core-sdk-js/src/localization/permissions/en.json
+var en_default2 = {
+  multiplayer: {
+    name: "Online Multiplayer"
+  },
+  "leaderboard-and-rankings": {
+    name: "Leaderboard and Rankings"
+  },
+  "join-groups": {
+    name: "Join Groups"
+  },
+  "public-profile": {
+    name: "Public Profile"
+  },
+  "custom-avatar": {
+    name: "Custom Avatar"
+  },
+  "custom-username": {
+    name: "Custom Username"
+  },
+  "text-chat-private": {
+    name: "Text Chat (Private)"
+  },
+  "text-chat-public": {
+    name: "Text Chat (Public)"
+  },
+  "voice-chat": {
+    name: "Voice Chat"
+  },
+  "video-chat": {
+    name: "Video Chat"
+  },
+  "online-status": {
+    name: "Online Status"
+  },
+  "public-friend-list": {
+    name: "Public Friend List"
+  },
+  "send-accept-friend-requests": {
+    name: "Send Accept Friend Requests"
+  },
+  "link-to-third-party-chat": {
+    name: "Link to Third Party Chat"
+  },
+  "virtual-events": {
+    name: "Virtual Events"
+  },
+  "personalized-recommendations": {
+    name: "Personalized Recommendations"
+  },
+  "targeted-ads": {
+    name: "Targeted Ads"
+  },
+  profiling: {
+    name: "Profiling"
+  },
+  "push-notifications": {
+    name: "Push Notifications"
+  },
+  "share-to-social-media": {
+    name: "Share to Social Media"
+  },
+  "direct-marketing": {
+    name: "Direct Marketing"
+  },
+  forums: {
+    name: "Forums"
+  },
+  "in-game-purchases": {
+    name: "In-App Purchases"
+  },
+  "loot-boxes-paid-cosmetic-only": {
+    name: "Loot Boxes Paid Cosmetic Only"
+  },
+  "loot-boxes-paid-gameplay-impacting": {
+    name: "Loot Boxes Paid Usage Impacting"
+  },
+  "loot-boxes-kompu-gacha": {
+    name: "Loot Boxes Kompu Gacha"
+  },
+  "loot-boxes-paid-open-loop": {
+    name: "Loot Boxes Paid Open Loop"
+  },
+  "send-gifts": {
+    name: "Send Gifts"
+  },
+  "simulated-gambling": {
+    name: "Simulated Gambling"
+  },
+  "virtual-property-ownership": {
+    name: "Virtual Property Ownership"
+  },
+  "camera-access": {
+    name: "Camera Access"
+  },
+  "share-game-clips-screenshots": {
+    name: "Share App Clips Screenshots"
+  },
+  "photo-video-sharing": {
+    name: "Photo Video Sharing"
+  },
+  "real-time-location-sharing": {
+    name: "Precise Location Sharing"
+  },
+  mods: {
+    name: "User-Generated Content"
+  },
+  "gameplay-streaming": {
+    name: "Streaming"
+  },
+  "gameplay-recording": {
+    name: "Recording"
+  },
+  "link-to-third-party-streaming-app": {
+    name: "Link to Third-Party Streaming App"
+  },
+  "ai-chat": {
+    name: "AI Chat"
+  },
+  "ai-voice-mode": {
+    name: "AI Voice Mode"
+  },
+  "ai-memory": {
+    name: "AI Memory"
+  },
+  "ai-media-generation": {
+    name: "AI Media Generation"
+  },
+  "ai-model-training": {
+    name: "AI Model Training"
+  },
+  "ai-companion-chatbot": {
+    name: "AI Companion Chatbot"
+  },
+  "ai-media-upload": {
+    name: "AI Media Upload"
+  },
+  "ai-text-chat": {
+    name: "AI Text Chat"
+  },
+  "ai-image-generation": {
+    name: "AI Image Generation"
+  },
+  "ai-video-generation": {
+    name: "AI Video Generation"
+  },
+  "ai-web-browsing": {
+    name: "AI Web Browsing"
+  },
+  "ai-code-execution": {
+    name: "AI Code Execution"
+  },
+  "ai-tool-use": {
+    name: "AI Tool Use"
+  },
+  "ai-custom-models": {
+    name: "AI Custom Models"
+  },
+  "ai-generated-avatars": {
+    name: "AI Generated Avatars"
+  },
+  "augmented-reality": {
+    name: "Augmented Reality"
+  },
+  "mature-language": {
+    name: "Mature Language"
+  },
+  "motion-data": {
+    name: "Motion Data"
+  },
+  "ai-chatbot": {
+    name: "AI Chatbot"
+  },
+  pvp: {
+    name: "PvP"
+  },
+  "chat-rooms-public": {
+    name: "Chat Rooms (Public)"
+  },
+  "link-to-social-media-account": {
+    name: "Link to Social Media Account"
+  },
+  auctions: {
+    name: "Auctions"
+  },
+  "virtual-marketplace": {
+    name: "Virtual Marketplace"
+  },
+  "contextual-ads": {
+    name: "Contextual Ads"
+  },
+  "restricted-advertising-content": {
+    name: "Restricted Advertising Content"
+  },
+  "disable-safety-prompts": {
+    name: "Disable Safety Prompts"
+  }
+};
+
+// ../core-sdk-js/src/localization/en.ts
+var en = { ...en_default, permissions: en_default2 };
 
 // ../core-sdk-js/src/strings.ts
 var DEFAULT_STRINGS = en;
@@ -1029,6 +1379,58 @@ function createChallengeWatch(options) {
   };
 }
 
+// ../core-sdk-js/src/core/parentCode.ts
+import { encode } from "uqr";
+function parentCodeOf(challenge) {
+  const { oneTimePassword: code, url } = challenge;
+  if (!code || !url) return null;
+  let website;
+  try {
+    website = new URL(url).host;
+  } catch {
+    return null;
+  }
+  return { code, url, website, expiresAt: challenge.otpExpiresAt ?? null };
+}
+function qrModules(url) {
+  return encode(url, { ecc: "M", border: 0 }).data;
+}
+
+// ../core-sdk-js/src/core/sessionStore.ts
+function createSessionOrder() {
+  const sent = /* @__PURE__ */ new Map();
+  const committed = /* @__PURE__ */ new Map();
+  return {
+    take(sessionId) {
+      const ticket = (sent.get(sessionId) ?? 0) + 1;
+      sent.set(sessionId, ticket);
+      return ticket;
+    },
+    admit(sessionId, ticket) {
+      if (ticket <= (committed.get(sessionId) ?? 0)) return false;
+      committed.set(sessionId, ticket);
+      return true;
+    }
+  };
+}
+function createSessionStore() {
+  const latest = /* @__PURE__ */ new Map();
+  const listeners = /* @__PURE__ */ new Set();
+  return {
+    publish(session) {
+      if (latest.get(session.sessionId) === session) return;
+      latest.set(session.sessionId, session);
+      for (const l of listeners) l(session);
+    },
+    current: (sessionId) => latest.get(sessionId) ?? null,
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    },
+    order: createSessionOrder()
+  };
+}
+
 // ../core-sdk-js/src/core/verifyAge.ts
 var MIN_POLL_INTERVAL_MS = 3e4;
 var MAX_POLL_BACKOFF_MS = 3e5;
@@ -1119,9 +1521,13 @@ function createVerifyAgeController(options) {
     let verifiedAge;
     let civilAge;
     try {
+      const ticket = options.order?.take(sessionId);
       const read = await client.sessionGet(sessionId);
       if (id !== confirmation) return;
-      if (read.session) onSession?.(read.session);
+      if (read.session) {
+        if (ticket === void 0 || options.order?.admit(sessionId, ticket)) onSession?.(read.session);
+        else options.onDropped?.();
+      }
       verifiedAge = read.session?.ageVerification?.verifiedAge;
       civilAge = await options.civilAge();
       if (id !== confirmation) return;
@@ -1321,9 +1727,13 @@ function createAgeGateController(options) {
   let checkAttempts = 0;
   let warnedLock = false;
   let etag = null;
+  const order = options.sessions?.order ?? createSessionOrder();
+  let refreshing = null;
+  let repairing = false;
+  let repairAgain = false;
   let backoff = interval;
   let timer = null;
-  const platformAgeSignal2 = options.platformAgeSignal ?? client.platformAgeSignal;
+  const platformAgeSignal = options.platformAgeSignal ?? client.platformAgeSignal;
   let platformAsked = false;
   let askingPlatform = false;
   let platformSignal = null;
@@ -1349,6 +1759,7 @@ function createAgeGateController(options) {
     claimToken: null,
     rawChallengeStatus: initial.challengeId ? "pending" : null,
     expiresAt: null,
+    parentCode: null,
     requirements: null,
     emailProvided: initial.email !== void 0,
     error: null
@@ -1373,6 +1784,9 @@ function createAgeGateController(options) {
           etag = null;
           commit({ session });
         },
+        order,
+        // A dropped confirming read is repaired here, so the session it may have missed still reaches the gate.
+        onDropped: () => repair(sessionId),
         pollIntervalMs: options.pollIntervalMs,
         now: options.now,
         setTimer: options.setTimer,
@@ -1414,7 +1828,7 @@ function createAgeGateController(options) {
     if (needJurisdiction()) return "jurisdiction";
     if (challengeId) return challengeKind === "ageAssurance" ? "ageAssurance" : "parentalConsent";
     if (!checked && effectiveAge() === void 0 && platformSignal === null) {
-      return platformAgeSignal2 && !platformAsked ? "checking" : "age";
+      return platformAgeSignal && !platformAsked ? "checking" : "age";
     }
     return "checking";
   }
@@ -1424,6 +1838,7 @@ function createAgeGateController(options) {
   function commit(patch) {
     const prev = state.session;
     const next = { ...state, ...patch };
+    if (next.status !== "running" && next.status !== "pending") next.parentCode = null;
     state = { ...next, step: computeStep(next) };
     syncVerifyAge();
     emit();
@@ -1455,9 +1870,12 @@ function createAgeGateController(options) {
     scheduleWithinDeadline(stream.start(state.challengeId) ? Infinity : delay);
   }
   function rearm() {
-    if (polling || timer !== null || stream.active || !state.challengeId || state.status !== "pending") return;
+    if (polling || timer !== null || stream.active || !state.challengeId || !watching()) return;
     backoff = interval;
     watch(0);
+  }
+  function watching() {
+    return state.status === "pending" || state.status === "running" && state.parentCode !== null;
   }
   function scheduleWithinDeadline(delay) {
     if (state.expiresAt) {
@@ -1490,7 +1908,7 @@ function createAgeGateController(options) {
     });
   }
   function maybeAskPlatform(requirements) {
-    const ask = platformAgeSignal2;
+    const ask = platformAgeSignal;
     if (!ask || platformAsked) return;
     platformAsked = true;
     const gates = platformAgeGates(requirements);
@@ -1527,9 +1945,10 @@ function createAgeGateController(options) {
         return;
       }
       if (res.status === "PASS") {
+        const minted = res.session ? admitRead(res.session.sessionId, order.take(res.session.sessionId), { session: res.session, etag: null }) : null;
         commit({
           status: "pass",
-          session: res.session ?? null,
+          session: minted,
           sessionId: res.session?.sessionId ?? null,
           challengeId: null,
           claimToken: res.claimToken ?? null
@@ -1543,8 +1962,10 @@ function createAgeGateController(options) {
           challengeId: res.challenge.challengeId,
           challengeKind: kind,
           rawChallengeStatus: "pending",
-          claimToken: res.claimToken ?? null
+          claimToken: res.claimToken ?? null,
+          parentCode: kind === "parentalConsent" ? parentCodeOf(res.challenge) : null
         });
+        if (state.parentCode) watch(interval);
         return;
       }
       fail(
@@ -1587,6 +2008,8 @@ function createAgeGateController(options) {
     }
     const res = await client.challengeSendEmail(challengeId, email).catch((e) => ({ ok: false, error: toKidError(e) }));
     if (res.ok) {
+      const live = state.challengeId === challengeId && (state.status === "running" || state.status === "pending");
+      if (!live) return { ok: true };
       backoff = interval;
       commit({ status: "pending", rawChallengeStatus: "pending" });
       watch(interval);
@@ -1594,6 +2017,29 @@ function createAgeGateController(options) {
     }
     console.error("[k-ID] could not send the challenge email", res.error);
     return { ok: false, error: res.error };
+  }
+  function refreshParentCode() {
+    const challengeId = state.challengeId;
+    if (!challengeId || !state.parentCode)
+      return Promise.resolve({ ok: false, error: localKidError("invalid_request") });
+    if (refreshing?.challengeId === challengeId) return refreshing.result;
+    const result = requestParentCode(challengeId).finally(() => {
+      if (refreshing?.result === result) refreshing = null;
+    });
+    refreshing = { challengeId, result };
+    return result;
+  }
+  async function requestParentCode(challengeId) {
+    const res = await client.challengeGenerateOtp(challengeId).catch((e) => ({ ok: false, error: toKidError(e) }));
+    if (!res.ok) {
+      console.error("[k-ID] could not get a new parent code", res.error);
+      return res;
+    }
+    const parentCode = parentCodeOf(res.otp);
+    if (parentCode && state.challengeId === challengeId && (state.status === "running" || state.status === "pending")) {
+      commit({ parentCode });
+    }
+    return { ok: true };
   }
   async function poll() {
     timer = null;
@@ -1609,6 +2055,8 @@ function createAgeGateController(options) {
     if (!challengeId) return;
     try {
       const status = await client.challengeGetStatus(challengeId);
+      const live = state.challengeId === challengeId && (state.status === "running" || state.status === "pending");
+      if (!live) return;
       backoff = interval;
       if (await handleStatus(status)) scheduleWithinDeadline(stream.active ? Infinity : interval);
     } catch (e) {
@@ -1626,9 +2074,9 @@ function createAgeGateController(options) {
       const sessionId = status.sessionId ?? state.sessionId ?? null;
       let session = state.session;
       if (sessionId) {
+        const ticket = order.take(sessionId);
         const read = await client.sessionGet(sessionId);
-        etag = read.etag;
-        session = read.session ?? session;
+        session = admitRead(sessionId, ticket, read) ?? session;
       }
       stopTimer();
       stream.stop();
@@ -1650,24 +2098,62 @@ function createAgeGateController(options) {
     commit({ rawChallengeStatus: raw, expiresAt: status.expiresAt ?? null });
     return true;
   }
-  async function refreshSession() {
-    const sessionId = state.sessionId;
-    if (!sessionId) return;
+  function admitRead(sessionId, ticket, read) {
+    if (!read.session) return null;
+    if (order.admit(sessionId, ticket)) {
+      etag = read.etag;
+      return read.session;
+    }
+    queueMicrotask(() => repair(sessionId));
+    return options.sessions?.current(sessionId) ?? (state.sessionId === sessionId ? state.session : null);
+  }
+  function repair(sessionId) {
+    if (repairing) {
+      repairAgain = true;
+      return;
+    }
+    repairing = true;
+    void (async () => {
+      try {
+        do {
+          repairAgain = false;
+          try {
+            await readSession(sessionId);
+          } catch (e) {
+            console.error("[k-ID] could not re-read the session", e);
+          }
+        } while (repairAgain);
+      } finally {
+        repairing = false;
+      }
+    })();
+  }
+  async function readSession(sessionId) {
+    const ticket = order.take(sessionId);
     const read = await client.sessionGet(sessionId, etag ?? void 0).catch((e) => {
       throw toKidError(e);
     });
-    if (read.notModified) return;
+    if (read.notModified || !read.session) return;
+    if (!order.admit(sessionId, ticket)) {
+      repair(sessionId);
+      return;
+    }
     etag = read.etag;
-    if (read.session) commit({ session: read.session });
+    if (state.sessionId === sessionId) commit({ session: read.session });
+  }
+  async function refreshSession() {
+    const sessionId = state.sessionId;
+    if (sessionId) await readSession(sessionId);
   }
   async function resume() {
     if (initial.sessionId) {
       try {
+        const ticket = order.take(initial.sessionId);
         const read = await client.sessionGet(initial.sessionId);
-        etag = read.etag;
-        if (read.session) {
-          commit({ status: "pass", rawChallengeStatus: "pass", session: read.session, sessionId: initial.sessionId });
-          fetchSessionRequirements(read.session);
+        const session = admitRead(initial.sessionId, ticket, read);
+        if (session) {
+          commit({ status: "pass", rawChallengeStatus: "pass", session, sessionId: initial.sessionId });
+          fetchSessionRequirements(session);
           return;
         }
         fail("error", "resumed session not found");
@@ -1741,7 +2227,8 @@ function createAgeGateController(options) {
       emit();
     },
     submit,
-    refreshSession,
+    refreshParentCode,
+    refreshSession: () => refreshSession(),
     declarationFailed(error) {
       commit({ status: "error", error: toKidError(error) });
     },
@@ -1778,6 +2265,8 @@ function createAskWatcher(options) {
   const rereads = /* @__PURE__ */ new Map();
   const streamed = /* @__PURE__ */ new Map();
   const fallbackDelays = /* @__PURE__ */ new Map();
+  const generations = /* @__PURE__ */ new Map();
+  const refreshing = /* @__PURE__ */ new Map();
   const listeners = /* @__PURE__ */ new Set();
   function emit() {
     for (const l of listeners) l();
@@ -1830,11 +2319,19 @@ function createAskWatcher(options) {
   async function reread(sessionId) {
     const attached = rereads.get(sessionId);
     if (attached) return attached();
+    const store = options.sessions;
     try {
-      const read = await client.sessionGet(sessionId);
-      if (!read.session) return "gone";
-      options.sessions?.publish(read.session);
-      return read.session;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const ticket = store?.order.take(sessionId) ?? 0;
+        const read = await client.sessionGet(sessionId);
+        if (!read.session) return "gone";
+        if (!store) return read.session;
+        if (store.order.admit(sessionId, ticket)) {
+          store.publish(read.session);
+          return read.session;
+        }
+      }
+      return store?.current(sessionId) ?? null;
     } catch (e) {
       console.error("[k-ID] could not load the session", e);
       return null;
@@ -1914,14 +2411,54 @@ function createAskWatcher(options) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    watch(sessionId, challengeId, permissions, delay, challengeKind = null) {
-      asks.set(sessionId, { status: "pending", challengeId, permissions, challengeKind });
+    watch(sessionId, challengeId, permissions, delay, challengeKind = null, parentCode = null, emailed = true) {
+      asks.set(sessionId, {
+        status: "pending",
+        challengeId,
+        permissions,
+        challengeKind,
+        parentCode,
+        emailed,
+        sendError: null
+      });
       const p = pollingFor(sessionId);
       p.backoff = interval;
       p.granted = false;
       stopTimer(p);
       emit();
       watchAsk(sessionId, delay ?? interval);
+    },
+    begin(sessionId) {
+      const generation = (generations.get(sessionId) ?? 0) + 1;
+      generations.set(sessionId, generation);
+      emit();
+      return generation;
+    },
+    owns: (sessionId, generation) => generations.get(sessionId) === generation,
+    refreshParentCode(sessionId, challengeId) {
+      const running = refreshing.get(challengeId);
+      if (running) return running;
+      const refresh = (async () => {
+        const res = await client.challengeGenerateOtp(challengeId).catch((e) => ({ ok: false, error: toKidError(e) }));
+        if (!res.ok) {
+          console.error("[k-ID] could not get a new parent code", res.error);
+          return res;
+        }
+        const parentCode = parentCodeOf(res.otp);
+        if (parentCode && asks.get(sessionId)?.challengeId === challengeId) update(sessionId, { parentCode });
+        return { ok: true };
+      })().finally(() => refreshing.delete(challengeId));
+      refreshing.set(challengeId, refresh);
+      return refresh;
+    },
+    setSendError(sessionId, challengeId, sendError) {
+      if (asks.get(sessionId)?.challengeId === challengeId) update(sessionId, { sendError });
+    },
+    markEmailed(sessionId, challengeId) {
+      const ask = asks.get(sessionId);
+      if (ask?.challengeId !== challengeId || ask.status !== "pending") return false;
+      update(sessionId, { emailed: true, sendError: null });
+      return true;
     },
     clear(sessionId) {
       const p = polling.get(sessionId);
@@ -1957,6 +2494,11 @@ function createAskWatcher(options) {
 
 // ../core-sdk-js/src/core/settings.ts
 var PLAYER_EMAIL_NEEDED = "The player's email is needed to verify their age.";
+var GROWNUP_EMAIL_NEEDED = "The grownup's email is needed to send the request.";
+var NO_PARENT_CODE = "There is no code to replace.";
+function samePermissions(a, b) {
+  return a.length === b.length && a.every((name) => b.includes(name));
+}
 function createSettingsController(options) {
   const { client, initial, onChallenge } = options;
   const asks = options.asks ?? createAskWatcher({
@@ -1971,28 +2513,40 @@ function createSettingsController(options) {
   let started = false;
   let resumed = false;
   let etag = null;
+  const order = options.sessions?.order ?? createSessionOrder();
+  let rereading = false;
+  let rereadAgain = false;
   let unsubscribeSessions = null;
   let unsubscribeAsks = null;
   let detachAsks = null;
-  let local = initial.challengeId ? { status: "pending", permissions: [], challengeId: initial.challengeId, challengeKind: null } : null;
+  let local = initial.challengeId ? { status: "pending", permissions: [], challengeId: initial.challengeId, challengeKind: null, parentCode: null } : null;
+  let localGeneration = null;
+  let localError = null;
   let state = {
     session: null,
     isLoaded: false,
     error: null,
-    challenge: challengeState()
+    challenge: challengeState(),
+    askEmailed: askEmailed(),
+    askError: askError()
   };
+  function shownLocal() {
+    return local && (localGeneration === null || asks.owns(initial.sessionId, localGeneration)) ? local : null;
+  }
   function challengeState() {
-    if (local) return local;
+    const shown = shownLocal();
+    if (shown) return shown;
     const ask = asks.get(initial.sessionId);
     if (ask) {
       return {
         status: ask.status,
         permissions: ask.permissions,
         challengeId: ask.challengeId,
-        challengeKind: ask.challengeKind
+        challengeKind: ask.challengeKind,
+        parentCode: ask.status === "pending" ? ask.parentCode : null
       };
     }
-    return { status: "idle", permissions: [], challengeId: null, challengeKind: null };
+    return { status: "idle", permissions: [], challengeId: null, challengeKind: null, parentCode: null };
   }
   const listeners = /* @__PURE__ */ new Set();
   function emit() {
@@ -2011,7 +2565,9 @@ function createSettingsController(options) {
     const satisfied = (names) => names.length > 0 && names.every((name) => on.has(name));
     if (local?.status === "error" && satisfied(local.permissions)) {
       local = null;
-      state = { ...state, challenge: challengeState() };
+      localGeneration = null;
+      localError = null;
+      state = { ...state, challenge: challengeState(), askEmailed: askEmailed(), askError: askError() };
     }
     const ask = asks.get(initial.sessionId);
     if (ask?.status === "fail" && satisfied(ask.permissions)) asks.clear(initial.sessionId);
@@ -2025,14 +2581,51 @@ function createSettingsController(options) {
     const cached = state.session ? options.sessions?.current(initial.sessionId) : null;
     if (cached) adoptSession(cached);
   }
-  function syncChallenge() {
-    commit({ challenge: challengeState() });
+  function askEmailed() {
+    const ask = shownLocal() ? null : asks.get(initial.sessionId);
+    return ask?.status === "pending" && ask.emailed;
   }
-  function setLocal(next) {
+  function askError() {
+    const shown = shownLocal();
+    if (shown) return shown.status === "error" ? localError : null;
+    const ask = asks.get(initial.sessionId);
+    return ask?.status === "pending" ? ask.sendError : null;
+  }
+  function syncChallenge() {
+    commit({ challenge: challengeState(), askEmailed: askEmailed(), askError: askError() });
+  }
+  function setLocal(generation, next, error = null) {
     local = next;
+    localGeneration = generation;
+    localError = error;
     syncChallenge();
   }
+  function commitSession(ticket, session, nextEtag) {
+    if (!order.admit(initial.sessionId, ticket)) {
+      void readAgain();
+      return false;
+    }
+    etag = nextEtag;
+    commit({ session, isLoaded: true, error: null });
+    return true;
+  }
+  async function readAgain() {
+    if (rereading) {
+      rereadAgain = true;
+      return;
+    }
+    rereading = true;
+    try {
+      do {
+        rereadAgain = false;
+        await loadSession();
+      } while (rereadAgain);
+    } finally {
+      rereading = false;
+    }
+  }
   async function loadSession() {
+    const ticket = order.take(initial.sessionId);
     try {
       const read = await client.sessionGet(initial.sessionId, etag ?? void 0);
       if (read.notModified) return state.session;
@@ -2040,9 +2633,7 @@ function createSettingsController(options) {
         commit({ error: read.notFound ?? toKidError(void 0) });
         return "gone";
       }
-      etag = read.etag;
-      commit({ session: read.session, isLoaded: true, error: null });
-      return read.session;
+      return commitSession(ticket, read.session, read.etag) ? read.session : state.session;
     } catch (e) {
       console.error("[k-ID] could not load the session", e);
       commit({ error: toKidError(e) });
@@ -2070,46 +2661,95 @@ function createSettingsController(options) {
           asks.watch(initial.sessionId, initial.challengeId, [], 0);
         }
         local = null;
+        localGeneration = null;
       }
       syncChallenge();
     },
     async change(name, enabled) {
+      const ticket = order.take(initial.sessionId);
       const res = await client.sessionChange(initial.sessionId, name, enabled);
       if (!res.ok) return { ok: false, error: res.error };
-      etag = null;
-      commit({ session: res.session, isLoaded: true, error: null });
+      commitSession(ticket, res.session, null);
       return { ok: true };
     },
     async upgrade(names, approverEmail) {
-      asks.clear(initial.sessionId);
-      setLocal({ status: "sending", permissions: names, challengeId: null, challengeKind: null });
+      const sessionId = initial.sessionId;
+      const generation = asks.begin(sessionId);
+      const owns = () => asks.owns(sessionId, generation);
+      const shown = asks.get(sessionId);
+      const emailTo = approverEmail || state.session?.hasApproverEmail !== false;
+      if (emailTo && shown?.status === "pending" && !shown.emailed && samePermissions(shown.permissions, names)) {
+        asks.setSendError(sessionId, shown.challengeId, null);
+        const sent = await client.challengeSendEmail(shown.challengeId, approverEmail || void 0).catch((e) => ({ ok: false, error: toKidError(e) }));
+        if (!sent.ok) {
+          console.error("[k-ID] could not send the challenge email", sent.error);
+          if (owns() && !approverEmail) asks.setSendError(sessionId, shown.challengeId, sent.error);
+          return { ok: false, error: sent.error };
+        }
+        if (owns() && asks.markEmailed(sessionId, shown.challengeId)) onChallenge?.(shown.challengeId);
+        return { ok: true };
+      }
+      asks.clear(sessionId);
+      setLocal(generation, {
+        status: "sending",
+        permissions: names,
+        challengeId: null,
+        challengeKind: null,
+        parentCode: null
+      });
       let challengeKind = null;
+      const fail = (challengeId, error) => {
+        if (owns())
+          setLocal(
+            generation,
+            { status: "error", permissions: names, challengeId, challengeKind, parentCode: null },
+            error
+          );
+        return { ok: false, error };
+      };
+      const watch = (challengeId, parentCode, emailed, sendError) => {
+        if (!owns()) return;
+        local = null;
+        asks.watch(sessionId, challengeId, names, void 0, challengeKind, parentCode, emailed);
+        if (sendError) asks.setSendError(sessionId, challengeId, sendError);
+      };
       try {
-        const { challenge } = await client.sessionUpgrade(initial.sessionId, names);
+        const { challenge } = await client.sessionUpgrade(sessionId, names);
         if (!challenge) {
           await loadSession();
-          setLocal(null);
+          if (owns()) setLocal(generation, null);
           return { ok: true };
         }
         challengeKind = settingsChallengeKindOf(challenge.type);
         if (challengeKind === "ageAssurance" && !approverEmail) {
-          setLocal({ status: "error", permissions: names, challengeId: null, challengeKind });
-          return { ok: false, error: new KidError(0, "invalid_request", PLAYER_EMAIL_NEEDED, void 0) };
+          return fail(null, new KidError(0, "invalid_request", PLAYER_EMAIL_NEEDED, void 0));
+        }
+        const parentCode = challengeKind === "parentalConsent" ? parentCodeOf(challenge) : null;
+        if (!approverEmail && state.session?.hasApproverEmail === false) {
+          if (!parentCode) return fail(null, new KidError(0, "invalid_request", GROWNUP_EMAIL_NEEDED, void 0));
+          watch(challenge.challengeId, parentCode, false, null);
+          return { ok: true };
         }
         const sent = await client.challengeSendEmail(challenge.challengeId, approverEmail);
         if (!sent.ok) {
-          setLocal({ status: "error", permissions: names, challengeId: challenge.challengeId, challengeKind });
+          if (parentCode) watch(challenge.challengeId, parentCode, false, sent.error);
+          else fail(challenge.challengeId, sent.error);
           return { ok: false, error: sent.error };
         }
-        onChallenge?.(challenge.challengeId);
-        local = null;
-        asks.watch(initial.sessionId, challenge.challengeId, names, void 0, challengeKind);
+        if (owns()) onChallenge?.(challenge.challengeId);
+        watch(challenge.challengeId, parentCode, true, null);
         return { ok: true };
       } catch (e) {
         console.error("[k-ID] could not start the settings challenge", e);
-        setLocal({ status: "error", permissions: names, challengeId: null, challengeKind });
-        return { ok: false, error: toKidError(e) };
+        return fail(null, toKidError(e));
       }
+    },
+    refreshParentCode() {
+      const ask = asks.get(initial.sessionId);
+      if (!ask?.parentCode || ask.status !== "pending") {
+        return Promise.resolve({ ok: false, error: new KidError(0, "invalid_request", NO_PARENT_CODE, void 0) });
+      }
+      return asks.refreshParentCode(initial.sessionId, ask.challengeId);
     },
     async refresh() {
       await loadSession();
@@ -2123,24 +2763,6 @@ function createSettingsController(options) {
       unsubscribeSessions?.();
       unsubscribeSessions = null;
       started = false;
-    }
-  };
-}
-
-// ../core-sdk-js/src/core/sessionStore.ts
-function createSessionStore() {
-  const latest = /* @__PURE__ */ new Map();
-  const listeners = /* @__PURE__ */ new Set();
-  return {
-    publish(session) {
-      if (latest.get(session.sessionId) === session) return;
-      latest.set(session.sessionId, session);
-      for (const l of listeners) l(session);
-    },
-    current: (sessionId) => latest.get(sessionId) ?? null,
-    subscribe(listener) {
-      listeners.add(listener);
-      return () => listeners.delete(listener);
     }
   };
 }
@@ -2160,239 +2782,213 @@ function isLiveKey(publishableKey) {
   return publishableKey.startsWith("kgp_live_");
 }
 
-// src/deviceKey.ts
-import { p256 } from "@noble/curves/nist.js";
-import { sha256 } from "@noble/hashes/sha2.js";
-import { getRandomValues } from "expo-crypto";
-import { AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY, getItemAsync, setItemAsync } from "expo-secure-store";
-function base64url2(bytes) {
-  let binary = "";
-  for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+// ../core-sdk-js/src/browser/deviceKey.ts
+async function generateKey() {
+  const pair = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]);
+  const { kty, crv, x, y } = await crypto.subtle.exportKey("jwk", pair.publicKey);
+  return { privateKey: pair.privateKey, publicJwk: { kty, crv, x, y } };
 }
-function secureRandomBytes(length) {
-  return getRandomValues(new Uint8Array(length));
+function isStoredKey(value) {
+  const key = value;
+  return key?.privateKey instanceof CryptoKey && key.privateKey.type === "private" && key.privateKey.algorithm.name === "ECDSA" && typeof key.publicJwk?.x === "string" && typeof key.publicJwk.y === "string";
 }
-function fromBase64url(text) {
-  const binary = atob(text.replace(/-/g, "+").replace(/_/g, "/"));
-  return Uint8Array.from(binary, (c) => c.charCodeAt(0));
+var DB_NAME = "k-id-core";
+var DB_STORE = "device-keys";
+var DB_KEY = "dpop";
+function settled(req) {
+  return new Promise((resolve, reject) => {
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
 }
-var newSecret = () => p256.utils.randomSecretKey(secureRandomBytes(48));
-function deviceKey(secret) {
-  const point = p256.getPublicKey(secret, false);
-  return {
-    publicJwk: {
-      kty: "EC",
-      crv: "P-256",
-      x: base64url2(point.subarray(1, 33)),
-      y: base64url2(point.subarray(33, 65))
-    },
-    sign: async (data) => p256.sign(data, secret, { prehash: true, format: "compact" })
-  };
+function keyStoreFactory() {
+  try {
+    return globalThis.indexedDB ?? void 0;
+  } catch {
+    return void 0;
+  }
 }
-var STORED_KEY = "dpop";
-var STORE_OPTIONS = {
-  keychainService: "com.k-id.core.deviceKey",
-  keychainAccessible: AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY
-};
-async function loadDeviceKey() {
+function openKeyStore(factory) {
+  return new Promise((resolve, reject) => {
+    const req = factory.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(DB_STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+async function readStoredKey(db) {
+  return settled(db.transaction(DB_STORE, "readonly").objectStore(DB_STORE).get(DB_KEY));
+}
+async function loadKey() {
+  const factory = keyStoreFactory();
+  if (!factory) return generateKey();
+  let db;
   let stored;
   try {
-    stored = await getItemAsync(STORED_KEY, STORE_OPTIONS);
+    db = await openKeyStore(factory);
+    stored = await readStoredKey(db);
   } catch {
-    return deviceKey(newSecret());
+    db?.close();
+    return generateKey();
   }
-  if (stored) {
+  try {
+    if (isStoredKey(stored)) return stored;
+    const fresh = await generateKey();
     try {
-      return deviceKey(fromBase64url(stored));
+      const keys = db.transaction(DB_STORE, "readwrite").objectStore(DB_STORE);
+      await settled(stored === void 0 ? keys.add(fresh, DB_KEY) : keys.put(fresh, DB_KEY));
+      return fresh;
     } catch {
+      const winner = await readStoredKey(db).catch(() => void 0);
+      return isStoredKey(winner) ? winner : fresh;
     }
+  } finally {
+    db.close();
   }
-  const secret = newSecret();
-  await setItemAsync(STORED_KEY, base64url2(secret), STORE_OPTIONS).catch(() => {
-  });
-  return deviceKey(secret);
 }
-function createStoredKeyProvider() {
-  let key = null;
+function createWebCryptoKeyProvider() {
+  let shared = null;
   return {
     getKey() {
-      key ??= loadDeviceKey().catch((err) => {
-        key = null;
+      shared ??= (async () => {
+        const { privateKey, publicJwk } = await loadKey();
+        return {
+          publicJwk,
+          async sign(data) {
+            return new Uint8Array(
+              await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, privateKey, data)
+            );
+          }
+        };
+      })().catch((err) => {
+        shared = null;
         throw err;
       });
-      return key;
+      return shared;
     }
   };
 }
-var storedKeyProvider = createStoredKeyProvider();
-var expoCrypto = {
-  sha256: async (data) => sha256(data),
-  randomBytes: secureRandomBytes
-};
+var webCryptoKeyProvider = createWebCryptoKeyProvider();
 
-// src/client.ts
-import { applicationId } from "expo-application";
-import { Platform as Platform2 } from "react-native";
+// ../core-sdk-js/src/browser/page.ts
+function pageBaseURI() {
+  return typeof document === "undefined" ? void 0 : document.baseURI;
+}
 
-// src/attestation.ts
-import { requireOptionalNativeModule } from "expo";
-function base64(bytes) {
-  let binary = "";
-  for (const b of bytes) binary += String.fromCharCode(b);
-  return btoa(binary);
-}
-function appAttest(native) {
-  return {
-    platform: "ios",
-    async evidence(clientDataHash) {
-      if (!native.isAppAttestSupported()) return null;
-      const hash = base64(clientDataHash);
-      try {
-        const keyId = native.loadAppAttestKeyId();
-        if (keyId) return { platform: "ios", keyId, assertion: await native.generateAppAttestAssertion(keyId, hash) };
-        const fresh = await native.generateAppAttestKey();
-        return { platform: "ios", keyId: fresh, attestation: await native.attestAppAttestKey(fresh, hash) };
-      } catch {
-        native.saveAppAttestKeyId(null);
-        return null;
-      }
-    },
-    minted(sent, verified) {
-      if (verified) {
-        if (sent.attestation) native.saveAppAttestKeyId(sent.keyId ?? null);
-        return;
-      }
-      if (sent.keyId) native.saveAppAttestKeyId(null);
-      console.warn(
-        "[k-ID] App Attest failed. Register the app's Team ID in Kai and use the production App Attest environment."
-      );
-    }
+// ../core-sdk-js/src/browser/recaptcha.ts
+var RECAPTCHA_SCRIPT = "https://www.google.com/recaptcha/enterprise.js?render=";
+var CHECK_TIMEOUT_MS = 3e4;
+var vendorGlobals = globalThis;
+var scripts = /* @__PURE__ */ new Map();
+function loadScript(src) {
+  const cached = scripts.get(src);
+  if (cached) return cached;
+  const element = document.createElement("script");
+  element.src = src;
+  element.async = true;
+  const load = {
+    element,
+    loaded: false,
+    done: new Promise((resolve, reject) => {
+      element.onload = () => {
+        load.loaded = true;
+        resolve();
+      };
+      element.onerror = () => {
+        forgetScript(src, load);
+        reject(new Error(`Could not load ${src}`));
+      };
+    })
   };
+  scripts.set(src, load);
+  document.head.appendChild(element);
+  return load;
 }
-function keyAttestation(native) {
-  return {
-    platform: "android",
-    async evidence(clientDataHash) {
-      const chain = await native.keyAttestationChain(base64(clientDataHash)).catch(() => null);
-      return chain ? { platform: "android", attestationChain: chain } : null;
-    },
-    minted(_sent, verified) {
-      if (verified) return;
-      console.warn("[k-ID] Key Attestation failed. Register the app's signing certificate in Kai.");
-    }
-  };
+function forgetScript(src, load) {
+  if (scripts.get(src) === load) scripts.delete(src);
+  load.element.remove();
 }
-var noNativeModule = (platform) => ({
-  platform,
-  minted(_sent, verified) {
-    if (verified) return;
-    console.warn(
-      "[k-ID] Attestation needs a development build (npx expo run:ios or run:android, or EAS Build); Expo Go mints basic trust. Use a test key while developing."
+function withTimeout(work) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error("Bot check timed out")), CHECK_TIMEOUT_MS);
+    work.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (err) => {
+        clearTimeout(timer);
+        reject(err);
+      }
     );
-  }
-});
-function deviceAttestation(platform, liveKey) {
-  if (!liveKey) return { platform };
-  const native = requireOptionalNativeModule("KidAttestation");
-  if (!native) return noNativeModule(platform);
-  return platform === "ios" ? appAttest(native) : keyAttestation(native);
-}
-
-// src/declareIcon.ts
-var LOCAL_HOST2 = /^(localhost|.*\.localhost|.*\.local|.*\.test|\[.*\]|\d+\.\d+\.\d+\.\d+)$/i;
-var iconReader = (fetchImpl) => async (iconUrl) => {
-  if (iconUrl.startsWith("data:") || iconUrl.trim() === "") return iconUrl;
-  const host = /^https:\/\/([^/:?#]+)/i.exec(iconUrl)?.[1];
-  if (host && !LOCAL_HOST2.test(host)) return iconUrl;
-  const res = await fetchImpl(iconUrl);
-  if (!res.ok) throw new Error(`Could not read the app icon at ${iconUrl} (${res.status}).`);
-  const blob = await res.blob();
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result));
-    reader.onerror = () => reject(new Error(`Could not read the app icon at ${iconUrl}.`));
-    reader.readAsDataURL(blob);
   });
+}
+async function recaptchaToken(hint) {
+  const src = RECAPTCHA_SCRIPT + encodeURIComponent(hint.siteKey);
+  const script = loadScript(src);
+  let abandoned = false;
+  try {
+    return await withTimeout(
+      script.done.then(() => {
+        if (abandoned) throw new Error("Bot check abandoned");
+        const enterprise = vendorGlobals.grecaptcha?.enterprise;
+        if (!enterprise) throw new Error("reCAPTCHA Enterprise did not load");
+        return new Promise((resolve, reject) => {
+          enterprise.ready(() => {
+            enterprise.execute(hint.siteKey, { action: hint.action ?? "" }).then(resolve, reject);
+          });
+        });
+      })
+    );
+  } catch (err) {
+    if (!script.loaded) forgetScript(src, script);
+    throw err;
+  } finally {
+    abandoned = true;
+  }
+}
+var scriptBotCheck = {
+  async token(hint) {
+    if (typeof document === "undefined") throw new Error("A bot check needs a page");
+    return recaptchaToken(hint);
+  }
 };
 
-// src/eventStream.ts
-var xhrEventStream = (url, headers, signal, onHeaders, onText) => {
-  return new Promise((resolve, reject) => {
-    if (signal.aborted) {
-      reject(new Error("stream aborted"));
-      return;
-    }
-    const xhr = new XMLHttpRequest();
-    let seen = 0;
-    const flush = () => {
-      const text = xhr.responseText ?? "";
-      if (text.length > seen) {
-        onText(text.slice(seen));
-        seen = text.length;
-      }
-    };
-    const abort = () => xhr.abort();
-    const settle = (finish) => {
-      signal.removeEventListener("abort", abort);
-      finish();
-    };
-    xhr.open("GET", url);
-    for (const [name, value] of Object.entries(headers)) xhr.setRequestHeader(name, value);
-    xhr.onreadystatechange = () => {
-      if (xhr.readyState === XMLHttpRequest.HEADERS_RECEIVED) {
-        onHeaders(xhr.status, xhr.getResponseHeader("content-type"));
-      }
-    };
-    xhr.onprogress = flush;
-    xhr.onload = () => settle(() => {
-      flush();
-      resolve({ status: xhr.status, text: xhr.responseText ?? "" });
-    });
-    xhr.onerror = () => settle(() => reject(new Error("stream failed")));
-    xhr.onabort = () => settle(() => reject(new Error("stream aborted")));
-    xhr.ontimeout = () => settle(() => reject(new Error("stream timed out")));
-    signal.addEventListener("abort", abort);
-    xhr.send();
-  });
-};
-
-// src/platformAgeSignal.ts
-import { requireOptionalNativeModule as requireOptionalNativeModule2 } from "expo";
-import { Platform } from "react-native";
-function platformAgeSignal() {
-  if (Platform.OS === "android") {
-    const native2 = requireOptionalNativeModule2("KidAgeSignals");
-    if (!native2) return void 0;
-    return () => native2.requestAgeSignal().catch(() => null);
-  }
-  if (Platform.OS !== "ios") return void 0;
-  const native = requireOptionalNativeModule2("KidAgeRange");
-  if (!native?.isSupported()) return void 0;
-  return (ageGates) => native.requestAgeRange(ageGates).catch(() => null);
-}
-
-// src/client.ts
-function createClient2({ publishableKey, baseUrl, appId, fetchImpl, deviceKeys, locale }) {
-  const id = appId === void 0 ? applicationId : appId;
-  const doFetch = fetchImpl ?? fetch.bind(globalThis);
+// src/client.web.ts
+function createClient2({ publishableKey, baseUrl, fetchImpl, deviceKeys, locale }) {
   return createClient({
     publishableKey,
     baseUrl,
-    fetchImpl: doFetch,
-    deviceKeys: deviceKeys ?? storedKeyProvider,
-    headers: id ? { "Kid-App-Id": id } : {},
-    attestation: deviceAttestation(
-      Platform2.OS === "android" ? "android" : "ios",
-      !!publishableKey?.startsWith("kgp_live_")
-    ),
-    crypto: expoCrypto,
-    eventStream: xhrEventStream,
-    readIcon: iconReader(doFetch),
-    platformAgeSignal: platformAgeSignal(),
-    forbidden: "unauthorizedApp",
+    fetchImpl,
+    deviceKeys: deviceKeys ?? webCryptoKeyProvider,
+    botCheck: scriptBotCheck,
+    baseURI: pageBaseURI,
     locale
   });
+}
+
+// src/react/focus.ts
+function refreshedCodeFocus(where) {
+  return where.web && where.focusOnButton ? "focus" : "announce";
+}
+
+// src/react/qr.ts
+function qrRuns(url) {
+  const modules = qrModules(url);
+  const runs = [];
+  modules.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      if (!row[x]) {
+        x++;
+        continue;
+      }
+      const start = x;
+      while (x < row.length && row[x]) x++;
+      runs.push({ x: start, y, length: x - start });
+    }
+  });
+  return { cells: modules.length, runs };
 }
 
 // src/react/settingsState.ts
@@ -2418,18 +3014,13 @@ function unstage(staged, permissions) {
   const off = staged.filter((name) => !isOn(permissions, name));
   return off.length === staged.length ? staged : off;
 }
-function settled(status) {
+function settled2(status) {
   return status === "error" || status === "fail";
 }
-function restage(failed, challengeKind, asked, staged) {
-  return failed && challengeKind === "parentalConsent" && staged.length === 0 ? asked : staged;
-}
-function afterAsk(res, asked) {
-  if (res.ok) return { staged: [], askFailed: false };
-  return { staged: asked, askFailed: true, failedCode: res.error?.code };
-}
-function keepsAskFailed(status) {
-  return status === "error";
+function restage(challenge, grownupAsk, staged) {
+  if (staged.length > 0) return staged;
+  const again = challenge.status === "error" && grownupAsk || challenge.status === "fail" && challenge.challengeKind === "parentalConsent";
+  return again ? challenge.permissions : staged;
 }
 function inFlight(challenge) {
   return challenge.status === "sending" || challenge.status === "pending";
@@ -2440,12 +3031,11 @@ function isAdded(challenge, staged, name) {
 function waiting(challenge) {
   return challenge.status === "pending" && challenge.challengeKind !== "ageAssurance";
 }
-function askDisabled(challenge, needsEmail, approverEmail) {
-  return inFlight(challenge) || needsEmail && !approverEmail;
+function askDisabled(challenge, retryEmail, asking) {
+  return inFlight(challenge) && !retryEmail || asking;
 }
-function grownupFailure(challenge, askFailed, permissions) {
-  const failed = settled(challenge.status);
-  const shown = askFailed || failed && challenge.challengeKind === "parentalConsent" || challenge.status === "fail" && challenge.challengeKind === null;
+function grownupFailure(challenge, grownupAsk, askError, permissions) {
+  const shown = (grownupAsk || challenge.status === "fail" && challenge.challengeKind === null) && (settled2(challenge.status) || askError);
   if (!shown || challenge.permissions.every((name) => isOn(permissions, name))) return null;
   return challenge.status === "fail" ? "declined" : "failed";
 }
@@ -2460,14 +3050,13 @@ function announces(announced, message) {
 }
 
 export {
-  createDPoPProof,
   KidError,
   localKidError,
+  createSessionStore,
   resumableChallengeId,
   createAgeGateController,
   createAskWatcher,
   createSettingsController,
-  createSessionStore,
   DEFAULT_STRINGS,
   mergeStrings,
   textDirection,
@@ -2478,19 +3067,16 @@ export {
   isRetryableDeclareError,
   declareRetryDelayMs,
   isLiveKey,
-  createStoredKeyProvider,
-  storedKeyProvider,
-  expoCrypto,
   createClient2 as createClient,
+  refreshedCodeFocus,
+  qrRuns,
   verifyAgeStep,
   permissionRow,
   ageCheckFailed,
   verifyAgeAlert,
   unstage,
-  settled,
+  settled2 as settled,
   restage,
-  afterAsk,
-  keepsAskFailed,
   inFlight,
   isAdded,
   waiting,
@@ -2499,4 +3085,4 @@ export {
   grownupMessage,
   announces
 };
-//# sourceMappingURL=chunk-OBTP65O3.js.map
+//# sourceMappingURL=chunk-VYRLTPEZ.js.map

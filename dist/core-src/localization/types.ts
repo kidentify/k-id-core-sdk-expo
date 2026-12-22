@@ -24,6 +24,17 @@ export type KidStrings = {
     submitting: string
     error: string
     invalidEmail: string
+    codeTitle: string
+    codeDescription: string
+    /** `{website}` is where the grownup types the code. */
+    codeWebsite: string
+    codeLabel: string
+    qrCodeScreenReaderLabel: string
+    codeExpiredDescription: string
+    refreshCode: string
+    refreshingCode: string
+    refreshCodeError: string
+    or: string
   }
   verifyAge: {
     title: string

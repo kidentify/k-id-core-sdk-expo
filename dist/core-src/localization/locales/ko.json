@@ -17,7 +17,17 @@
     "submit": "요청 보내기",
     "submitting": "보내는 중...",
     "error": "요청을 보내지 못했어요. 다시 시도해 주세요.",
-    "invalidEmail": "요청을 보내지 못했어요. 주소를 확인하고 다시 시도해 주세요."
+    "invalidEmail": "요청을 보내지 못했어요. 주소를 확인하고 다시 시도해 주세요.",
+    "codeTitle": "어른이 옆에 계신가요?",
+    "codeDescription": "어른에게 이 QR 코드를 스캔해 달라고 하세요.",
+    "codeWebsite": "또는 {website}에서 이 코드를 입력하면 돼요:",
+    "codeLabel": "코드",
+    "qrCodeScreenReaderLabel": "어른이 스캔할 QR 코드",
+    "codeExpiredDescription": "이 코드는 만료되었어요.",
+    "refreshCode": "새 코드 받기",
+    "refreshingCode": "새 코드를 받는 중...",
+    "refreshCodeError": "새 코드를 받지 못했어요. 다시 시도해 주세요.",
+    "or": "또는"
   },
   "verifyAge": {
     "title": "연령 인증",

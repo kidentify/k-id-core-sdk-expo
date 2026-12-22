@@ -163,6 +163,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/challenge/generate-otp": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Gives a parental consent or session upgrade challenge a new code and link, for when its code has expired.
+         * @description An email already sent for the challenge keeps working. The challenge's own deadline does not move.
+         */
+        post: operations["generateChallengeOtp"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/challenge/invite-parent": {
         parameters: {
             query?: never;
@@ -299,6 +319,15 @@ export interface components {
             challengeId: string;
             /** @description The challenge type. */
             type?: string;
+            /** @description The code a parent types at asktoplay.com to open this challenge on their own device. Present on a parental consent or session upgrade challenge. */
+            oneTimePassword?: string;
+            /**
+             * Format: date-time
+             * @description When oneTimePassword and url stop working. Present with oneTimePassword.
+             */
+            otpExpiresAt?: string;
+            /** @description The link a parent opens, or scans as a QR code, to open this challenge on their own device. Present with oneTimePassword. Show it unchanged. */
+            url?: string;
         };
         ChallengeStatus: {
             /** @description PENDING, IN_PROGRESS, PASS or FAIL. */
@@ -368,6 +397,21 @@ export interface components {
              * @description When the link in the email stops working. Present for an age-assurance challenge. Every link from `/age-gate/check`, `/session/upgrade` and `/challenge/send-email` ends at the same time; if the previous expiry had passed, the email's link gets a new one.
              */
             urlExpiresAt?: string;
+        };
+        GenerateChallengeOtpRequest: {
+            /** Format: uuid */
+            challengeId: string;
+        };
+        GenerateChallengeOtpResponse: {
+            /** @description The code a parent types at asktoplay.com to open this challenge on their own device. */
+            oneTimePassword: string;
+            /**
+             * Format: date-time
+             * @description When oneTimePassword and url stop working.
+             */
+            otpExpiresAt: string;
+            /** @description The link a parent opens, or scans as a QR code, to open this challenge on their own device. Show it unchanged. */
+            url: string;
         };
         InviteParentRequest: {
             /** Format: uuid */
@@ -652,6 +696,30 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["SendEmailResponse"];
+                };
+            };
+        };
+    };
+    generateChallengeOtp: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GenerateChallengeOtpRequest"];
+            };
+        };
+        responses: {
+            /** @description The new code and link */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GenerateChallengeOtpResponse"];
                 };
             };
         };

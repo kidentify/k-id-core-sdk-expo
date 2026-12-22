@@ -1,4 +1,5 @@
 import { type Client, type KidError, type Session } from '../client';
+import type { SessionOrder } from './sessionStore';
 import type { KidStatus, RawChallengeStatus } from './types';
 export type VerifyAgeStep = 'checking' | 'email' | null;
 export type VerifyAgeState = {
@@ -18,6 +19,11 @@ export type VerifyAgeOptions = {
     civilAge: () => Promise<number | undefined>;
     /** Receives the session re-read once k-ID reports a pass. */
     onSession?: (session: Session) => void;
+    /** The client's session order: the confirming read takes a ticket when sent, and reaches `onSession` only if no
+     * newer session read or write has committed meanwhile. */
+    order?: SessionOrder;
+    /** Called when the confirming read was dropped as older than a commit, so the owner repairs it with a fresh read. */
+    onDropped?: () => void;
     pollIntervalMs?: number;
     now?: () => number;
     setTimer?: (fn: () => void, ms: number) => unknown;
